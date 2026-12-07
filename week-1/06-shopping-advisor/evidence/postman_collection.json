@@ -1,0 +1,236 @@
+{
+  "info": {
+    "name": "Week 1 - 06-shopping-advisor",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "health - Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:4006/health"
+      }
+    },
+    {
+      "name": "price_macbook_air - Acceptance 1 - internal price lookup (expect INR 90,000, no web search)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4006/shopping/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"prompt\":\"Price of MacBook Air?\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "laptops_under_60000 - Acceptance 2 - laptops at or under INR 60,000 (Lenovo, ASUS, Dell; disclose Dell is out of stock)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4006/shopping/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"prompt\":\"Which laptops are available under or equal to INR 60,000?\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "dell_available - Acceptance 3 - stock check (Dell Inspiron is out of stock)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4006/shopping/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"prompt\":\"Is Dell Inspiron available?\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "recommend_16gb - Acceptance 4 - recommendation (ASUS Vivobook)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4006/shopping/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"prompt\":\"Recommend an available 16GB laptop within INR 60,000\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "compare_asus_online - Acceptance 5 - store vs online comparison (internal tool + Tavily, model uncertainty disclosed)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4006/shopping/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"prompt\":\"Compare ASUS Vivobook with online prices\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "laptop_and_accessories - Acceptance 6 - laptop plus accessories within a budget (multiple lookups)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4006/shopping/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"prompt\":\"I want a laptop and accessories within INR 60,000. What can I buy?\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "operating_system - Acceptance 7 - general knowledge (direct answer, no tools)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4006/shopping/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"prompt\":\"What is an operating system?\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "brief_example - Brief example prompt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4006/shopping/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"prompt\":\"I am a software engineering student looking for a laptop within 60000 with at least 16GB RAM. What should I buy from your store?\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "bonus_bundle - Bonus - bundle price (calculate_bundle_price)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4006/shopping/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"prompt\":\"Can I buy an ASUS Vivobook, a Logitech Mouse and a Mechanical Keyboard together within INR 60,000?\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "empty_prompt - Validation - empty prompt (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4006/shopping/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"prompt\":\"   \"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -70,12 +70,13 @@ Optional fields use `.optional()`, never `.default()`, which breaks Gemini tool 
 - **Name matching.** Names are normalised (lower-case, punctuation stripped, spaces collapsed). Exact match first, then a unique partial match; several partial matches return `ambiguous` with candidates (for example "book" matches ASUS Vivobook and MacBook Air).
 - **Tavily error-as-data.** Tavily reports failures and empty results as data (`{ "error": ... }` or empty `results`) instead of throwing. Each `tavily_search` call is judged from its ToolMessage: success means no `error` and a non-empty `results` array.
 - **URL guard.** Every http(s) URL in the final text (trailing `.,;:)]>"'` stripped) is compared, after normalisation (lower-case host, no trailing slash, no fragment), with the URLs returned by `tavily_search` in the same request. Others become `[link removed: not returned by search]`, and the count is logged.
+- **Retrieved sources attached.** If at least one search succeeded but no retrieved URL is left in the answer (for example the model wrote "[1]" style citations), the guard appends `Sources (retrieved by search):` with up to 5 of the URLs Tavily actually returned.
 - **Search-failure note.** If `tavily_search` was called and every call failed, the text gets: "Note: the external price search failed, so no online prices could be verified. Store prices above come from our catalogue." The request still returns 200 because the store data is valid.
 - **Tool errors.** A thrown tool error is converted into a short ToolMessage; no stack trace reaches the model or the client.
 
 ## Tests
 
-`npm test` runs 49 offline tests (Node test runner): catalogue functions (MacBook Air 90000, laptops at or below 60000, inclusive budget, 16GB filter, unknown and ambiguous products, bundle maths and stock flags), `tool.invoke` with valid and invalid arguments, agent flows with a scripted fake model and a fake `tavily_search` (internal-only, comparison, fabricated link stripped, error-as-data and empty results, note appended), and HTTP validation plus 502 paths.
+`npm test` runs 52 offline tests (Node test runner): catalogue functions (MacBook Air 90000, laptops at or below 60000, inclusive budget, 16GB filter, unknown and ambiguous products, bundle maths and stock flags), `tool.invoke` with valid and invalid arguments, agent flows with a scripted fake model and a fake `tavily_search` (internal-only, comparison, fabricated link stripped, error-as-data and empty results, note appended, retrieved sources appended when the answer cites search without links), and HTTP validation plus 502 paths.
 
 ## Acceptance table
 
@@ -94,9 +95,30 @@ Optional fields use `.optional()`, never `.default()`, which breaks Gemini tool 
 
 ## Live results
 
-<!-- LIVE-RESULTS -->
+Run on 8 Dec 2026 against real Gemini (`gemini-3.5-flash-lite`) and real Tavily search, sent from Postman. Screenshots: [`evidence/screenshots/`](evidence/screenshots/). Server log with every tool call, Tavily result and link-guard decision: [`evidence/logs/live-run.log`](evidence/logs/live-run.log).
+
+| # | Prompt | Status | Tool calls (from the log) | Answer (excerpt) | Verdict | Screenshot |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Price of MacBook Air? | 200 | `search_product` (no web search) | "store price of the MacBook Air is INR 90,000" | Pass | [01](evidence/screenshots/01-price_macbook_air.png) |
+| 2 | Laptops under or equal to INR 60,000? | 200 | `filter_products {laptop, maxPrice 60000}` | Lenovo IdeaPad (in stock), ASUS Vivobook (in stock), Dell Inspiron (out of stock) | Pass | [02](evidence/screenshots/02-laptops_under_60000.png) |
+| 3 | Is Dell Inspiron available? | 200 | `check_stock` | "currently out of stock" | Pass | [03](evidence/screenshots/03-dell_available.png) |
+| 4 | Available 16GB laptop within INR 60,000 | 200 | `filter_products {minRamGB 16, maxPrice 60000}` | Recommends ASUS Vivobook (INR 55,000, in stock); says Dell is out of stock | Pass (see note) | [04](evidence/screenshots/04-recommend_16gb.png) |
+| 5 | Compare ASUS Vivobook with online prices | 200 | `search_product`, `tavily_search` | Store price INR 55,000 vs online range with real asus.com and cashkr.com links; says exact like-for-like comparison depends on the configuration | Pass | [05](evidence/screenshots/05-compare_asus_online.png) |
+| 6 | Laptop and accessories within INR 60,000 | 200 | 2x `filter_products`, 4x `calculate_bundle_price` | Budget-checked bundles from store data; Dell flagged out of stock | Pass | [06](evidence/screenshots/06-laptop_and_accessories.png) |
+| 7 | What is an operating system? | 200 | none | Direct general answer | Pass | [07](evidence/screenshots/07-operating_system.png) |
+| 8 | Brief example (student, 60000, 16GB) | 200 | `filter_products` | ASUS Vivobook recommended; Dell mentioned as out of stock | Pass | [08](evidence/screenshots/08-brief_example.png) |
+| 9 | Bonus: ASUS + mouse + keyboard within INR 60,000? | 200 | `calculate_bundle_price` | "Yes ... within your INR 60,000 budget" (55,000 + 1,500 + 3,500 = 60,000, computed in JS) | Pass | [09](evidence/screenshots/09-bonus_bundle.png) |
+| 10 | Extra: blank prompt | 400 | none | `prompt must not be empty` | Pass | [10](evidence/screenshots/10-empty_prompt.png) |
+
+Internal questions (rows 1-4, 6, 8, 9) never called Tavily; web search ran only for the explicit online comparison.
+
+Notes, kept honest:
+- Row 4: the wording "The Dell Inspiron ... is also available at INR 60,000, but it is currently out of stock" uses "available" loosely, but it states the stock status and recommends only the in-stock ASUS.
+- **What the live runs changed.** In the first pass, row 5 cited "[1]" and "[2]" without URLs. The guard now appends the retrieved links whenever a search succeeded but no retrieved URL is in the answer. The re-run (after the "guard fix" marker in the log) contains real retrieved links.
 
 ## Evidence
 
-- `evidence/screenshots/` - response screenshots
-- `evidence/logs/` - terminal logs showing real tool execution
+- Postman screenshots of every request in the table above, full resolution: [`evidence/screenshots/`](evidence/screenshots/)
+- Server terminal log of the live run (prompts, every model and tool call, results, final answers): [`evidence/logs/live-run.log`](evidence/logs/live-run.log)
+- Postman collection with the same requests, ready to import: [`evidence/postman_collection.json`](evidence/postman_collection.json)
+- The same requests for the VS Code REST Client: [`requests.http`](requests.http)
