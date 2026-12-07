@@ -27,6 +27,23 @@ No API keys are committed anywhere in the history.
 
 ## Weeks
 
-| Week | Topic | Folder |
+| Week | Topic | Assignments | Status | Folder |
+| --- | --- | --- | --- | --- |
+| 1 | LLM apps and agents with Gemini, LangChain, Tavily and custom tools | 6 | All acceptance cases and bonuses run live; 202 offline tests pass | [week-1/](week-1/) |
+
+## Week 1 at a glance
+
+| # | Assignment | What it does |
 | --- | --- | --- |
-| 1 | LLM apps and agents with Gemini, LangChain, Tavily and custom tools | [week-1/](week-1/) |
+| 01 | [Customer Support Assistant](week-1/01-customer-support/) | Drafts policy-grounded support replies in three tones with the native Gemini SDK |
+| 02 | [Interview Feedback System](week-1/02-interview-evaluator/) | Scores interview answers 0-10 with feedback, using LangChain `llm.invoke()` |
+| 03 | [Career Research Assistant](week-1/03-career-research/) | Agent researches the job market with Tavily and builds a grounded N-week roadmap |
+| 04 | [University Helpdesk Agent](week-1/04-university-helpdesk/) | Agent answers policy questions only from a custom lookup tool |
+| 05 | [Smart Expense Assistant](week-1/05-expense-assistant/) | Agent answers spending questions; all maths and write permission enforced in code |
+| 06 | [Shopping Advisor](week-1/06-shopping-advisor/) | Agent combines catalogue tools with web price research and verified links |
+
+Results, evidence and run instructions: [week-1/README.md](week-1/README.md).
+
+## Where the evidence is
+
+Every assignment folder has `evidence/screenshots/` (Postman, one per request), `evidence/logs/live-run.log` (terminal log with every tool call) and `evidence/postman_collection.json`. Each assignment README links every screenshot from its results table.
