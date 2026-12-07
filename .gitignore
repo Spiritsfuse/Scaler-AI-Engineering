@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Secrets: real keys live only in local .env files
+.env
+.env.*
+!.env.example
+
+# Personal study notes (kept locally, never pushed)
+.private/
+
+# Logs produced while developing (curated evidence logs live in evidence/logs/)
+npm-debug.log*
+*.tmp.log
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
