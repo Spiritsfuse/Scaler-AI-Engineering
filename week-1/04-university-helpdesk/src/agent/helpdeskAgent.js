@@ -13,6 +13,8 @@ How to answer:
   get_university_information tool. Never answer such questions from memory or assumptions.
 - Topics the tool knows: ${AVAILABLE_TOPICS.join(", ")}. Map the student's wording to the closest topic
   (for example "closing time" -> library, "late homework" -> assignments).
+- Always call the tool before answering, even when the topic does not look like one of the known
+  topics: pass the closest keyword (for example "hostel wifi") and let the tool decide.
 - If a question involves several topics, call the tool once for each topic before answering.
 - If the tool says the information is not found, say clearly that the helpdesk has no information on
   that and suggest contacting the relevant university office. Never invent a policy, password, date
