@@ -86,9 +86,24 @@ Example terminal log (real run):
 
 ## Live results
 
-<!-- LIVE-RESULTS -->
+Run on 8 Dec 2026 against real Gemini (`gemini-3.5-flash-lite`), sent from Postman. Screenshots: [`evidence/screenshots/`](evidence/screenshots/). Server log with every tool call: [`evidence/logs/live-run.log`](evidence/logs/live-run.log).
+
+| # | Prompt | Status | Tool calls (from the log) | Answer (excerpt) | Verdict | Screenshot |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Can I enter the library at 9 PM? | 200 | `library` | "open from 8 AM to 10 PM. Since 9 PM falls within these hours, you can enter" | Pass | [01](evidence/screenshots/01-library9pm.png) |
+| 2 | When must I pay fees? | 200 | `fees` | "The semester fee payment deadline is December 5." | Pass | [02](evidence/screenshots/02-feesDeadline.png) |
+| 3 | Is 70% attendance enough? | 200 | `attendance` | "minimum attendance of 75%. Therefore, an attendance of 70% is not enough." | Pass | [03](evidence/screenshots/03-attendance70.png) |
+| 4 | When are exams and fees due? | 200 | `examination`, `fees` (two calls in one turn) | "examinations begin on December 15 ... fee payment deadline is December 5" | Pass | [04](evidence/screenshots/04-examsAndFees.png) |
+| 5 | What is the hostel Wi-Fi password? | 200 | `hostel wifi` -> `found: false` | "The helpdesk has no information on the hostel Wi-Fi password." | Pass | [05](evidence/screenshots/05-wifiPassword.png) |
+| 6 | Guaranteed scholarship with 9.2 CGPA? | 200 | `scholarship` | "eligible to apply ... does not mean a scholarship is guaranteed" | Pass | [06](evidence/screenshots/06-scholarship92.png) |
+| 7 | Extra: What time does the library close? | 200 | `library` | "open from 8 AM to 10 PM" | Pass | [07](evidence/screenshots/07-libraryClosing.png) |
+| 8 | Extra: blank prompt | 400 | none | `prompt must not be empty`, agent never ran | Pass | [08](evidence/screenshots/08-emptyPrompt.png) |
+
+**What the live runs changed.** In the first pass, row 5 gave the right answer but the model replied without calling the tool. The prompt now requires a lookup for every question, and the re-run (after the "prompt fix" marker in the log) shows the tool called with `hostel wifi` and returning `found: false`.
 
 ## Evidence
 
-- Postman screenshots: [`evidence/screenshots/`](evidence/screenshots/)
-- Server terminal log with tool calls: [`evidence/logs/`](evidence/logs/)
+- Postman screenshots of every request in the table above, full resolution: [`evidence/screenshots/`](evidence/screenshots/)
+- Server terminal log of the live run (prompts, every model and tool call, results, final answers): [`evidence/logs/live-run.log`](evidence/logs/live-run.log)
+- Postman collection with the same requests, ready to import: [`evidence/postman_collection.json`](evidence/postman_collection.json)
+- The same requests for the VS Code REST Client: [`requests.http`](requests.http)

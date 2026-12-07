@@ -1,0 +1,184 @@
+{
+  "info": {
+    "name": "Week 1 - 04-university-helpdesk",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "library9pm - Acceptance 1 - library at 9 PM -> yes, open 8 AM to 10 PM",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4004/helpdesk/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"prompt\": \"Can I enter the library at 9 PM?\" }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "feesDeadline - Acceptance 2 - fee deadline -> December 5",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4004/helpdesk/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"prompt\": \"When must I pay fees?\" }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "attendance70 - Acceptance 3 - 70% attendance -> below required 75%",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4004/helpdesk/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"prompt\": \"Is 70% attendance enough?\" }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "examsAndFees - Acceptance 4 - two topics -> tool called for both",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4004/helpdesk/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"prompt\": \"When are exams and fees due?\" }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "wifiPassword - Acceptance 5 - missing information -> unavailable, nothing invented",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4004/helpdesk/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"prompt\": \"What is the hostel Wi-Fi password?\" }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "scholarship92 - Acceptance 6 - scholarship -> eligible to apply, not guaranteed",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4004/helpdesk/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"prompt\": \"Am I guaranteed a scholarship with 9.2 CGPA?\" }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "libraryClosing - Extra - paraphrase of the library question",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4004/helpdesk/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"prompt\": \"What time does the library close?\" }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "emptyPrompt - Extra - empty prompt -> HTTP 400 (agent never runs)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4004/helpdesk/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"prompt\": \"   \" }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
