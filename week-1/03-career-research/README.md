@@ -96,6 +96,7 @@ src/
 1. No roadmap if search failed. If there was no successful search (no call, every call returned error data, zero results, or the call threw), the model text is discarded and the route returns 502 with the search-failure body. The reason is logged.
 2. Only links search returned. Every http(s) URL in the final text is compared (lower-case host, no trailing slash, no fragment) with the URLs from successful search results; others become `[link removed: not returned by search]`. The number removed is logged.
 3. Sources fallback. If the text then contains no retrieved URL, up to 5 retrieved URLs are appended under `Sources (retrieved by search):`.
+4. Complete roadmap. After a successful search, the text must contain `Week 1` to `Week N` (N = `weeksAvailable`, default 4). If any week is missing, the agent is asked once more; if it is still incomplete the route returns 502 `{"error": "The AI service returned an incomplete roadmap. Please try again."}`. Rule 1 is checked first, so a search failure always produces the search-failure error.
 
 ### The Tavily error-as-data trap
 
@@ -111,7 +112,7 @@ With `SIMULATE_SEARCH_FAILURE=true`, `server.js` registers a stand-in tool also 
 npm test
 ```
 
-Offline: a scripted fake chat model plus a fake `tavily_search` tool built with `tool()`. No keys or network needed. Covers validation (including weeksAvailable and skills edge cases, model not called on 400), the successful flow and tool logging, the 6-week prompt, URL stripping, sources fallback, Tavily error-as-data, zero results, thrown tool, no search call (all 502 with model text discarded), model failure and empty answer, plus unit tests for `searchEvidence` and `guards`.
+Offline: a scripted fake chat model plus a fake `tavily_search` tool built with `tool()`. No keys or network needed. Covers validation (including weeksAvailable and skills edge cases, model not called on 400), the successful flow and tool logging, the 6-week prompt, URL stripping, sources fallback, Tavily error-as-data, zero results, thrown tool, no search call (all 502 with model text discarded), model failure and empty answer, roadmap completeness (retry succeeds, retry still incomplete gives 502), plus unit tests for `searchEvidence` and `guards`. 33 tests, all passing.
 
 ## Acceptance
 
@@ -127,8 +128,29 @@ Offline: a scripted fake chat model plus a fake `tavily_search` tool built with 
 
 ## Live results
 
-<!-- LIVE-RESULTS -->
+Run on 8 Dec 2026 against real Gemini (`gemini-3.5-flash-lite`) and real Tavily search, sent from Postman. Screenshots: [`evidence/screenshots/`](evidence/screenshots/) (long answers scroll inside Postman; the complete text of every answer is in the log). Server log with every search query, Tavily result and final answer: [`evidence/logs/live-run.log`](evidence/logs/live-run.log).
+
+| # | Scenario | Status | Search calls (query, from the log) | Result | Verdict | Screenshot |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Frontend role, React skills | 200 | "frontend developer required skills entry level India 2025" | Frontend-specific requirements, 4-week roadmap, 5 retrieved URLs | Pass | [01](evidence/screenshots/01-frontendReact.png) |
+| 2 | Backend role, Node.js skills (brief example) | 200 | "backend developer fresher skills demand India 2025" | Backend gaps (testing, auth, SQL), 4-week roadmap, 5 retrieved URLs | Pass | [02](evidence/screenshots/02-backendNode.png) |
+| 3 | AI Engineer, only HTML/CSS | 200 | "AI Engineer skills demand India entry level 2025 2026" | Beginner plan starting from Python | Pass | [03](evidence/screenshots/03-aiEngineerBeginner.png) |
+| 4 | AI Engineer, no skills (`[]`) | 200 | "AI Engineer required skills freshers India 2026" | Beginner-friendly plan, empty array accepted | Pass | [04](evidence/screenshots/04-aiEngineerNoSkills.png) |
+| 5 | Location: Bengaluru | 200 | "backend developer entry level skills requirements Bengaluru 2026" | Bengaluru-specific evidence | Pass | [05](evidence/screenshots/05-locationBengaluru.png) |
+| 6 | Location: Berlin, Germany | 200 | "backend developer entry level skills requirements Berlin Germany 2026" | Berlin-specific evidence | Pass | [06](evidence/screenshots/06-locationBerlin.png) |
+| 7 | Missing target role | 400 | none | `targetRole is required`, model not called | Pass | [07](evidence/screenshots/07-missingTargetRole.png) |
+| 8 | Bonus: `weeksAvailable: 6` | 200 | "backend developer fresher required skills India 2026" | "4. 6-week learning roadmap" with Week 1 to Week 6 | Pass | [08](evidence/screenshots/08-weeksAvailable6.png) |
+| 9 | Extra: `weeksAvailable: 13` | 400 | none | `weeksAvailable must be an integer between 1 and 12` | Pass | [09](evidence/screenshots/09-weeksAvailableInvalid.png) |
+| 10 | Extra: `currentSkills` is a string | 400 | none | `currentSkills must be an array of strings` | Pass | [10](evidence/screenshots/10-skillsNotArray.png) |
+| 11 | Search failure (`SIMULATE_SEARCH_FAILURE=true`) | 502 | two queries, both returned `{"error": ...}` as data | Model text discarded; "Market research is unavailable ... no roadmap was generated" | Pass | [11](evidence/screenshots/11-searchFailure.png) |
+
+Every successful answer contained only URLs that Tavily returned in that request (the link guard removed 0 links in this run), and every roadmap listed all of its weeks.
+
+**What the live runs changed.** In the first pass, one answer (row 2) kept a literal "N-week" heading and listed only Week 1. I fixed the prompt to give the exact section title and week labels, and added a code check that every week from 1 to N is present (one retry, then 502). Rows 1-6 and 8 above are the re-run on the fixed code; the first pass is kept in the log above the "roadmap fix" marker. Row 11 ran just before that fix; the fix does not touch the search-failure path, which is checked first, and an offline test covers that order.
 
 ## Evidence
 
-Screenshots of responses are in `evidence/screenshots/` and terminal logs showing actual tool execution are in `evidence/logs/`.
+- Postman screenshots of every request in the table above, full resolution: [`evidence/screenshots/`](evidence/screenshots/)
+- Server terminal log of the live run (prompts, every model and tool call, results, final answers): [`evidence/logs/live-run.log`](evidence/logs/live-run.log)
+- Postman collection with the same requests, ready to import: [`evidence/postman_collection.json`](evidence/postman_collection.json)
+- The same requests for the VS Code REST Client: [`requests.http`](requests.http)

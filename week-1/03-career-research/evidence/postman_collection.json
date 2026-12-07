@@ -1,0 +1,258 @@
+{
+  "info": {
+    "name": "Week 1 - 03-career-research",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "health - Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:4003/health"
+      }
+    },
+    {
+      "name": "frontendReact - 1. Frontend role, React skills -> frontend-specific roadmap",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4003/career/analyze",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"Frontend Developer\",\n  \"currentSkills\": [\"HTML\", \"CSS\", \"JavaScript\", \"React\"],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "backendNode - 2. Backend role, Node.js skills -> backend-specific roadmap (the brief example)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4003/career/analyze",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"Backend Developer\",\n  \"currentSkills\": [\"JavaScript\", \"Node.js\", \"Express\", \"MongoDB\"],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "aiEngineerBeginner - 3. AI Engineer with no AI skills -> beginner-friendly plan",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4003/career/analyze",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"AI Engineer\",\n  \"currentSkills\": [\"HTML\", \"CSS\"],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "aiEngineerNoSkills - 3b. AI Engineer with an empty skills array (allowed)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4003/career/analyze",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"AI Engineer\",\n  \"currentSkills\": [],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "locationBengaluru - 4a. Different location: Bengaluru",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4003/career/analyze",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"Backend Developer\",\n  \"currentSkills\": [\"JavaScript\", \"Node.js\", \"Express\", \"MongoDB\"],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"Bengaluru\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "locationBerlin - 4b. Different location: Berlin, Germany (compare the research with 4a)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4003/career/analyze",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"Backend Developer\",\n  \"currentSkills\": [\"JavaScript\", \"Node.js\", \"Express\", \"MongoDB\"],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"Berlin, Germany\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "missingTargetRole - 5. Missing target role -> HTTP 400",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4003/career/analyze",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"currentSkills\": [\"JavaScript\"],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "weeksAvailable6 - 6. Bonus: weeksAvailable = 6 -> six-week roadmap",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4003/career/analyze",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"Backend Developer\",\n  \"currentSkills\": [\"JavaScript\", \"Node.js\"],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\",\n  \"weeksAvailable\": 6\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "weeksAvailableInvalid - 6b. Bonus validation: weeksAvailable = 13 -> HTTP 400",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4003/career/analyze",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"Backend Developer\",\n  \"currentSkills\": [\"JavaScript\"],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\",\n  \"weeksAvailable\": 13\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "skillsNotArray - 7. currentSkills not an array -> HTTP 400",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4003/career/analyze",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"Backend Developer\",\n  \"currentSkills\": \"Node.js\",\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "searchFailure - 8. Search failure -> HTTP 502, no roadmap",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4003/career/analyze",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"Backend Developer\",\n  \"currentSkills\": [\"JavaScript\", \"Node.js\", \"Express\", \"MongoDB\"],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
