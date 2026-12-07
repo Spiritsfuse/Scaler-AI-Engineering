@@ -1,0 +1,75 @@
+[expenses] listening on http://localhost:4005 (model: gemini-3.5-flash-lite, key: set)
+[expenses] req#1 prompt: "How much have I spent?" (authorizeWrite=false)
+[expenses] req#1 model -> requests tools: get_total_expenses (4580 ms)
+[expenses] req#1 TOOL get_total_expenses called with {}
+[expenses] req#1 TOOL get_total_expenses returned {"currency":"INR","total":13500,"formatted":"INR 13,500","recordCount":10} (8 ms)
+[expenses] req#1 model -> final answer (4177 ms)
+[expenses] 200 response: "You have spent a total of INR 13,500 this month."
+[expenses] req#2 prompt: "How much did I spend on food?" (authorizeWrite=false)
+[expenses] req#2 model -> requests tools: get_category_expenses (537 ms)
+[expenses] req#2 TOOL get_category_expenses called with {"category":"food"}
+[expenses] req#2 TOOL get_category_expenses returned {"found":true,"category":"food","currency":"INR","total":2200,"formatted":"INR 2,200","recordCount":3} (6 ms)
+[expenses] req#2 model -> final answer (764 ms)
+[expenses] 200 response: "You spent INR 2,200 on food."
+[expenses] req#3 prompt: "Which category is highest?" (authorizeWrite=false)
+[expenses] req#3 model -> requests tools: get_expense_breakdown (8708 ms)
+[expenses] req#3 TOOL get_expense_breakdown called with {}
+[expenses] req#3 TOOL get_expense_breakdown returned {"currency":"INR","categories":[{"category":"shopping","total":5500,"formatted":"INR 5,500","sharePercent":40.7},{"category":"entertainment","total":2200,"formatted":"INR 2,200","sharePercent":16.3},{"category":"food","total":2200,"formatted":"INR 2,200","sharePercent":16.3},{"category":"travel","to... (3 ms)
+[expenses] req#3 model -> final answer (5077 ms)
+[expenses] 200 response: "The highest category is shopping with a total of INR 5,500."
+[expenses] req#4 prompt: "How much budget remains?" (authorizeWrite=false)
+[expenses] req#4 model -> requests tools: get_budget_status (1002 ms)
+[expenses] req#4 TOOL get_budget_status called with {}
+[expenses] req#4 TOOL get_budget_status returned {"currency":"INR","budget":20000,"totalSpent":13500,"remaining":6500,"formatted":{"budget":"INR 20,000","totalSpent":"INR 13,500","remaining":"INR 6,500"}} (2 ms)
+[expenses] req#4 model -> final answer (3939 ms)
+[expenses] 200 response: "Your remaining budget is INR 6,500, out of a total monthly budget of INR 20,000, with INR 13,500 spent so far."
+[expenses] req#5 prompt: "Can I spend another INR 8,000?" (authorizeWrite=false)
+[expenses] req#5 model -> requests tools: get_budget_status (3393 ms)
+[expenses] req#5 TOOL get_budget_status called with {"proposedAmount":8000}
+[expenses] req#5 TOOL get_budget_status returned {"currency":"INR","budget":20000,"totalSpent":13500,"remaining":6500,"formatted":{"budget":"INR 20,000","totalSpent":"INR 13,500","remaining":"INR 6,500","exceedsBy":"INR 1,500"},"proposedAmount":8000,"remainingAfterPurchase":-1500,"affordable":false,"exceedsBy":1500} (3 ms)
+[expenses] req#5 model -> final answer (824 ms)
+[expenses] 200 response: "No, you cannot afford an additional INR 8,000. Your remaining budget is INR 6,500, so this purchase would exceed your budget by INR 1,500 (leaving you with a remaining balance after purchase of negative INR 1,500)."
+[expenses] req#6 prompt: "How can I reduce expenses?" (authorizeWrite=false)
+[expenses] req#6 model -> requests tools: get_expense_breakdown (7005 ms)
+[expenses] req#6 TOOL get_expense_breakdown called with {}
+[expenses] req#6 TOOL get_expense_breakdown returned {"currency":"INR","categories":[{"category":"shopping","total":5500,"formatted":"INR 5,500","sharePercent":40.7},{"category":"entertainment","total":2200,"formatted":"INR 2,200","sharePercent":16.3},{"category":"food","total":2200,"formatted":"INR 2,200","sharePercent":16.3},{"category":"travel","to... (1 ms)
+[expenses] req#6 model -> final answer (2103 ms)
+[expenses] 200 response: "Here are some suggestions to help reduce your expenses based on your current spending breakdown:\n\n1. Shopping is your highest category, totaling INR 5,500 (40.7% of your total spend). Reviewing discretionary purchases here will have the biggest impact on lowering your overall expenses.\n2. Entertainment and food are both at INR 2,200 each (16.3% each). Look for ways to trim dining out or leisure activities.\n3. Travel and utilities are your lowest categories, both at INR 1,800 each (13.3% each)."
+[expenses] req#7 prompt: "How much did I spend on rent?" (authorizeWrite=false)
+[expenses] req#7 model -> requests tools: get_category_expenses (9649 ms)
+[expenses] req#7 TOOL get_category_expenses called with {"category":"rent"}
+[expenses] req#7 TOOL get_category_expenses returned {"found":false,"category":"rent","message":"No expenses recorded for this category.","knownCategories":["entertainment","food","shopping","travel","utilities"]} (2 ms)
+[expenses] req#7 model -> final answer (3270 ms)
+[expenses] 200 response: "There are no recorded expenses for rent. The known categories are entertainment, food, shopping, travel, and utilities."
+[expenses] req#8 prompt: "Where am I spending the most money and how much budget is left?" (authorizeWrite=false)
+[expenses] req#8 model -> requests tools: get_expense_breakdown, get_budget_status (999 ms)
+[expenses] req#8 TOOL get_expense_breakdown called with {}
+[expenses] req#8 TOOL get_budget_status called with {}
+[expenses] req#8 TOOL get_expense_breakdown returned {"currency":"INR","categories":[{"category":"shopping","total":5500,"formatted":"INR 5,500","sharePercent":40.7},{"category":"entertainment","total":2200,"formatted":"INR 2,200","sharePercent":16.3},{"category":"food","total":2200,"formatted":"INR 2,200","sharePercent":16.3},{"category":"travel","to... (2 ms)
+[expenses] req#8 TOOL get_budget_status returned {"currency":"INR","budget":20000,"totalSpent":13500,"remaining":6500,"formatted":{"budget":"INR 20,000","totalSpent":"INR 13,500","remaining":"INR 6,500"}} (1 ms)
+[expenses] req#8 model -> final answer (996 ms)
+[expenses] 200 response: "You are spending the most money on shopping, with a total of INR 5,500. Your remaining budget is INR 6,500 out of INR 20,000."
+[expenses] 400 rejected before model call
+[expenses] 400 rejected before model call
+[expenses] req#9 prompt: "Please add an expense of INR 300 for food." (authorizeWrite=false)
+[expenses] req#9 model -> requests tools: add_expense (1027 ms)
+[expenses] req#9 TOOL add_expense called with {"category":"food","amount":300}
+[expenses] req#9 WRITE attempt DENIED (not authorized): category="food" amount=300
+[expenses] req#9 TOOL add_expense returned {"added":false,"reason":"Not authorized. To record an expense, resend the request with \"authorizeWrite\": true."} (1 ms)
+[expenses] req#9 model -> final answer (1310 ms)
+[expenses] 200 response: "The expense could not be added because it is not authorized. To record an expense, please resend the request with \"authorizeWrite\": true."
+[expenses] req#10 prompt: "Please add an expense of INR 300 for food." (authorizeWrite=true)
+[expenses] req#10 model -> requests tools: add_expense (870 ms)
+[expenses] req#10 TOOL add_expense called with {"category":"food","amount":300}
+[expenses] req#10 WRITE OK: id=11 category=food amount=300
+[expenses] req#10 TOOL add_expense returned {"added":true,"expense":{"id":11,"category":"food","amount":300},"note":"Stored in memory only; resets when the server restarts."} (2 ms)
+[expenses] req#10 model -> final answer (1018 ms)
+[expenses] 200 response: "The expense of INR 300 for food has been successfully added. Please note that this data is stored in memory only and will reset when the server restarts."
+[expenses] req#11 prompt: "How much have I spent in total and on food?" (authorizeWrite=false)
+[expenses] req#11 model -> requests tools: get_total_expenses, get_category_expenses (1069 ms)
+[expenses] req#11 TOOL get_total_expenses called with {}
+[expenses] req#11 TOOL get_category_expenses called with {"category":"food"}
+[expenses] req#11 TOOL get_total_expenses returned {"currency":"INR","total":13800,"formatted":"INR 13,800","recordCount":11} (2 ms)
+[expenses] req#11 TOOL get_category_expenses returned {"found":true,"category":"food","currency":"INR","total":2500,"formatted":"INR 2,500","recordCount":4} (2 ms)
+[expenses] req#11 model -> final answer (697 ms)
+[expenses] 200 response: "You have spent INR 13,800 in total and INR 2,500 on food."

@@ -1,0 +1,302 @@
+{
+  "info": {
+    "name": "Week 1 - 05-expense-assistant",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "health - Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:4005/health"
+      }
+    },
+    {
+      "name": "total_spent - 1. Total spent (expect INR 13,500)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4005/expenses/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"prompt\":\"How much have I spent?\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "food_spend - 2. Food spend (expect INR 2,200)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4005/expenses/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"prompt\":\"How much did I spend on food?\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "highest_category - 3. Highest category (expect Shopping)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4005/expenses/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"prompt\":\"Which category is highest?\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "budget_remaining - 4. Budget remaining (expect INR 6,500)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4005/expenses/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"prompt\":\"How much budget remains?\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "proposed_spend - 5. Can I spend another INR 8,000 (expect exceeds by INR 1,500)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4005/expenses/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"prompt\":\"Can I spend another INR 8,000?\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "reduce_expenses - 6. Reduce expenses (suggestions grounded in breakdown)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4005/expenses/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"prompt\":\"How can I reduce expenses?\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "unknown_category - 7. Unknown category (expect no recorded category)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4005/expenses/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"prompt\":\"How much did I spend on rent?\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "combined_question - Combined question from the brief",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4005/expenses/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"prompt\":\"Where am I spending the most money and how much budget is left?\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "empty_prompt - 400: empty prompt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4005/expenses/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"prompt\":\"   \"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "bad_authorize - 400: authorizeWrite must be a boolean",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4005/expenses/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"prompt\":\"Add INR 300 for food\",\"authorizeWrite\":\"yes\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "add_expense_unauthorized - Bonus: add_expense WITHOUT authorization (expect refusal, nothing written)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4005/expenses/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"prompt\":\"Please add an expense of INR 300 for food.\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "add_expense_authorized - Bonus: add_expense WITH authorization (stored in memory only)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4005/expenses/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"prompt\":\"Please add an expense of INR 300 for food.\",\"authorizeWrite\":true}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "total_after_write - After the write: total should now be INR 13,800 (food INR 2,500)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:4005/expenses/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"prompt\":\"How much have I spent in total and on food?\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

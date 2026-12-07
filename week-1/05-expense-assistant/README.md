@@ -93,9 +93,29 @@ Requests are in `requests.http` (VS Code REST Client). Wording of the answer var
 
 ## Live results
 
-<!-- LIVE-RESULTS -->
+Run on 8 Dec 2026 against real Gemini (`gemini-3.5-flash-lite`), sent from Postman. Screenshots: [`evidence/screenshots/`](evidence/screenshots/). Server log with every tool call, write attempt and answer: [`evidence/logs/live-run.log`](evidence/logs/live-run.log).
+
+| # | Prompt | Status | Tool calls (from the log) | Answer (excerpt) | Expected | Verdict | Screenshot |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | How much have I spent? | 200 | `get_total_expenses` | "a total of INR 13,500" | INR 13,500 | Pass | [01](evidence/screenshots/01-total_spent.png) |
+| 2 | How much did I spend on food? | 200 | `get_category_expenses {food}` | "INR 2,200 on food" | INR 2,200 | Pass | [02](evidence/screenshots/02-food_spend.png) |
+| 3 | Which category is highest? | 200 | `get_expense_breakdown` | "shopping with a total of INR 5,500" | Shopping | Pass | [03](evidence/screenshots/03-highest_category.png) |
+| 4 | How much budget remains? | 200 | `get_budget_status` | "remaining budget is INR 6,500" | INR 6,500 | Pass | [04](evidence/screenshots/04-budget_remaining.png) |
+| 5 | Can I spend another INR 8,000? | 200 | `get_budget_status {proposedAmount: 8000}` | "would exceed your budget by INR 1,500" | Exceeds by INR 1,500 | Pass | [05](evidence/screenshots/05-proposed_spend.png) |
+| 6 | How can I reduce expenses? | 200 | `get_expense_breakdown` | "Shopping is your highest category, totaling INR 5,500 (40.7% ...)" | Grounded in breakdown | Pass | [06](evidence/screenshots/06-reduce_expenses.png) |
+| 7 | How much did I spend on rent? | 200 | `get_category_expenses {rent}` -> not found | "no recorded expenses for rent" | No recorded category | Pass | [07](evidence/screenshots/07-unknown_category.png) |
+| 8 | Most spending and budget left? (brief example) | 200 | `get_expense_breakdown`, `get_budget_status` | "shopping ... INR 5,500 ... remaining budget is INR 6,500" | Both facts | Pass | [08](evidence/screenshots/08-combined_question.png) |
+| 9 | Extra: blank prompt | 400 | none | `prompt must not be empty` | 400 | Pass | [09](evidence/screenshots/09-empty_prompt.png) |
+| 10 | Extra: `authorizeWrite: "yes"` | 400 | none | `authorizeWrite must be a boolean (true or false)` | 400 | Pass | [10](evidence/screenshots/10-bad_authorize.png) |
+| 11 | Bonus: add INR 300 food, no authorization | 200 | `add_expense` -> log: `WRITE attempt DENIED` | "could not be added because it is not authorized" | Refused in code | Pass | [11](evidence/screenshots/11-add_expense_unauthorized.png) |
+| 12 | Bonus: same, `authorizeWrite: true` | 200 | `add_expense` -> log: `WRITE OK: id=11` | "successfully added ... stored in memory only and will reset when the server restarts" | Written | Pass | [12](evidence/screenshots/12-add_expense_authorized.png) |
+| 13 | Bonus: totals after the write | 200 | `get_total_expenses`, `get_category_expenses {food}` | "INR 13,800 in total and INR 2,500 on food" | +300 | Pass | [13](evidence/screenshots/13-total_after_write.png) |
+
+Every amount in every answer appeared in that request's tool results or prompt: the amount audit logged no warnings in this run. The model never did arithmetic of its own; the INR 1,500 shortfall came from `get_budget_status` (`exceedsBy: 1500`).
 
 ## Evidence
 
-- `evidence/screenshots/` - screenshots of responses
-- `evidence/logs/` - terminal logs showing actual tool execution
+- Postman screenshots of every request in the table above, full resolution: [`evidence/screenshots/`](evidence/screenshots/)
+- Server terminal log of the live run (prompts, every model and tool call, results, final answers): [`evidence/logs/live-run.log`](evidence/logs/live-run.log)
+- Postman collection with the same requests, ready to import: [`evidence/postman_collection.json`](evidence/postman_collection.json)
+- The same requests for the VS Code REST Client: [`requests.http`](requests.http)
