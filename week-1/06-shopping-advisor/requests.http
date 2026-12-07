@@ -1,0 +1,75 @@
+@baseUrl = http://localhost:4006
+
+### Health
+# @name health
+GET {{baseUrl}}/health
+
+### Acceptance 1 - internal price lookup (expect INR 90,000, no web search)
+# @name price_macbook_air
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{"prompt":"Price of MacBook Air?"}
+
+### Acceptance 2 - laptops at or under INR 60,000 (Lenovo, ASUS, Dell; disclose Dell is out of stock)
+# @name laptops_under_60000
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{"prompt":"Which laptops are available under or equal to INR 60,000?"}
+
+### Acceptance 3 - stock check (Dell Inspiron is out of stock)
+# @name dell_available
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{"prompt":"Is Dell Inspiron available?"}
+
+### Acceptance 4 - recommendation (ASUS Vivobook)
+# @name recommend_16gb
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{"prompt":"Recommend an available 16GB laptop within INR 60,000"}
+
+### Acceptance 5 - store vs online comparison (internal tool + Tavily, model uncertainty disclosed)
+# @name compare_asus_online
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{"prompt":"Compare ASUS Vivobook with online prices"}
+
+### Acceptance 6 - laptop plus accessories within a budget (multiple lookups)
+# @name laptop_and_accessories
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{"prompt":"I want a laptop and accessories within INR 60,000. What can I buy?"}
+
+### Acceptance 7 - general knowledge (direct answer, no tools)
+# @name operating_system
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{"prompt":"What is an operating system?"}
+
+### Brief example prompt
+# @name brief_example
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{"prompt":"I am a software engineering student looking for a laptop within 60000 with at least 16GB RAM. What should I buy from your store?"}
+
+### Bonus - bundle price (calculate_bundle_price)
+# @name bonus_bundle
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{"prompt":"Can I buy an ASUS Vivobook, a Logitech Mouse and a Mechanical Keyboard together within INR 60,000?"}
+
+### Validation - empty prompt (400)
+# @name empty_prompt
+POST {{baseUrl}}/shopping/chat
+Content-Type: application/json
+
+{"prompt":"   "}
