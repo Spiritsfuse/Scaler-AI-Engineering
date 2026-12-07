@@ -1,0 +1,99 @@
+# REST Client (VS Code) requests for Assignment 05. Start the server first: npm start
+# Run the add_expense demos LAST: they change in-memory data until the server restarts.
+@baseUrl = http://localhost:4005
+
+### Health
+# @name health
+GET {{baseUrl}}/health
+
+### 1. Total spent (expect INR 13,500)
+# @name total_spent
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{"prompt":"How much have I spent?"}
+
+### 2. Food spend (expect INR 2,200)
+# @name food_spend
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{"prompt":"How much did I spend on food?"}
+
+### 3. Highest category (expect Shopping)
+# @name highest_category
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{"prompt":"Which category is highest?"}
+
+### 4. Budget remaining (expect INR 6,500)
+# @name budget_remaining
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{"prompt":"How much budget remains?"}
+
+### 5. Can I spend another INR 8,000 (expect exceeds by INR 1,500)
+# @name proposed_spend
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{"prompt":"Can I spend another INR 8,000?"}
+
+### 6. Reduce expenses (suggestions grounded in breakdown)
+# @name reduce_expenses
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{"prompt":"How can I reduce expenses?"}
+
+### 7. Unknown category (expect no recorded category)
+# @name unknown_category
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{"prompt":"How much did I spend on rent?"}
+
+### Combined question from the brief
+# @name combined_question
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{"prompt":"Where am I spending the most money and how much budget is left?"}
+
+### 400: empty prompt
+# @name empty_prompt
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{"prompt":"   "}
+
+### 400: authorizeWrite must be a boolean
+# @name bad_authorize
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{"prompt":"Add INR 300 for food","authorizeWrite":"yes"}
+
+### Bonus: add_expense WITHOUT authorization (expect refusal, nothing written)
+# @name add_expense_unauthorized
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{"prompt":"Please add an expense of INR 300 for food."}
+
+### Bonus: add_expense WITH authorization (stored in memory only)
+# @name add_expense_authorized
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{"prompt":"Please add an expense of INR 300 for food.","authorizeWrite":true}
+
+### After the write: total should now be INR 13,800 (food INR 2,500)
+# @name total_after_write
+POST {{baseUrl}}/expenses/chat
+Content-Type: application/json
+
+{"prompt":"How much have I spent in total and on food?"}
+
