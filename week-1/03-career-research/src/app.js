@@ -1,6 +1,7 @@
 import express from "express";
 import { analyzeSchema, toValidationError } from "./validation.js";
-import { applyGuards, SEARCH_UNAVAILABLE_MESSAGE } from "./agent/guards.js";
+import { applyGuards, missingRoadmapWeeks, SEARCH_UNAVAILABLE_MESSAGE } from "./agent/guards.js";
+import { DEFAULT_WEEKS } from "./validation.js";
 
 /**
  * Builds the Express app around an injected agent (`ask(profile) -> {text, toolCalls, evidence}`),
@@ -21,7 +22,22 @@ export function createApp({ agent, logger = console }) {
     }
 
     try {
-      const { text, evidence } = await agent.ask(parsed.data);
+      const weeks = parsed.data.weeksAvailable ?? DEFAULT_WEEKS;
+      let { text, evidence } = await agent.ask(parsed.data);
+
+      // Rule 4: every roadmap week must be present. Retry the agent once, then give up with 502.
+      const needsRoadmap = (t, ev) => Boolean(t) && ev?.successfulSearches > 0;
+      let missing = needsRoadmap(text, evidence) ? missingRoadmapWeeks(text, weeks) : [];
+      if (missing.length > 0) {
+        logger.error(`[career] roadmap incomplete (missing week ${missing.join(", ")}); retrying once`);
+        ({ text, evidence } = await agent.ask(parsed.data));
+        missing = needsRoadmap(text, evidence) ? missingRoadmapWeeks(text, weeks) : [];
+        if (missing.length > 0) {
+          logger.error(`[career] 502 roadmap still incomplete (missing week ${missing.join(", ")})`);
+          return res.status(502).json({ error: "The AI service returned an incomplete roadmap. Please try again." });
+        }
+      }
+
       if (!text) {
         logger.error("[career] 502 agent returned no final text");
         return res.status(502).json({ error: "The AI service returned an empty answer. Please try again." });

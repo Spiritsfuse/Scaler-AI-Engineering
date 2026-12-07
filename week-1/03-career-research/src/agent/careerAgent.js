@@ -26,7 +26,8 @@ Answer format: plain text (no markdown tables), with exactly these numbered sect
 1. Current market requirements (from search)
 2. Existing strengths
 3. Skill gaps and priorities
-4. N-week learning roadmap (list Week 1 .. Week N, where N is the roadmap length given by the student's request)
+4. Learning roadmap: use the exact title and number of weeks given in the request, and write one entry
+   for EVERY week ("Week 1: ...", "Week 2: ..." and so on up to the last week). Never skip or merge weeks.
 5. Project recommendations
 6. Sources (only URLs returned by tavily_search)
 If the student has no relevant skills, make the plan beginner-friendly.`;
@@ -40,7 +41,7 @@ export function buildUserMessage(profile) {
     "<<<PROFILE",
     JSON.stringify(rest, null, 2),
     "PROFILE>>>",
-    `Roadmap length: ${weeks}-week learning roadmap (Week 1 to Week ${weeks}).`,
+    `Roadmap length: ${weeks} weeks. Title section 4 exactly "4. ${weeks}-week learning roadmap" and write ${weeks} entries: ${Array.from({ length: weeks }, (_, i) => `Week ${i + 1}`).join(", ")}.`,
   ].join("\n");
 }
 

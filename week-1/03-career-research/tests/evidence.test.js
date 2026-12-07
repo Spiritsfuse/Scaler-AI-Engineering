@@ -63,3 +63,11 @@ test("applyGuards refuses when there was no successful search", () => {
   assert.equal(failed.ok, false);
   assert.match(failed.reason, /2 search call/);
 });
+
+import { missingRoadmapWeeks } from "../src/agent/guards.js";
+
+test("missingRoadmapWeeks lists absent weeks and does not confuse Week 1 with Week 10", () => {
+  assert.deepEqual(missingRoadmapWeeks("Week 1: a\nWeek 2: b\nWeek 4: d", 4), [3]);
+  assert.deepEqual(missingRoadmapWeeks("Week 10: x", 1), [1]);
+  assert.deepEqual(missingRoadmapWeeks("Week 1: a Week 2: b", 2), []);
+});

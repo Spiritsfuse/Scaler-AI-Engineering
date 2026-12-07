@@ -19,6 +19,11 @@ Node.js and SQL are repeated (https://jobs.example.com/backend-india).
 3. Skill gaps and priorities
 4. 4-week learning roadmap
 Week 1: SQL
+Week 2: REST
+Week 3: Testing
+Week 4: Deploy
+Week 5: Docker
+Week 6: Review
 5. Project recommendations
 6. Sources
 - https://jobs.example.com/backend-india/`;
@@ -136,7 +141,7 @@ describe("code-enforced grounding rules", () => {
   });
 
   test("sources are appended when the answer has no retrieved URL", async () => {
-    const model = new ScriptedChatModel([SEARCH, { text: "1. Current market requirements\nNode.js is common." }]);
+    const model = new ScriptedChatModel([SEARCH, { text: "1. Current market requirements\nNode.js is common.\nWeek 1: a\nWeek 2: b\nWeek 3: c\nWeek 4: d" }]);
     const ctx = await start(model, fakeSearchTool(GOOD_RESULTS));
     try {
       const { body } = await ctx.post(VALID);
@@ -198,6 +203,35 @@ describe("upstream failures", () => {
     const ctx = await start(model, fakeSearchTool(GOOD_RESULTS));
     try {
       assert.equal((await ctx.post(VALID)).status, 502);
+    } finally {
+      ctx.server.close();
+    }
+  });
+});
+
+describe("roadmap completeness (code-enforced)", () => {
+  const PARTIAL = "1. Current market requirements (from search)\n4. 4-week learning roadmap\nWeek 1: SQL\n5. Project recommendations";
+
+  test("an incomplete roadmap triggers exactly one retry, which can succeed", async () => {
+    const model = new ScriptedChatModel([SEARCH, { text: PARTIAL }, SEARCH, { text: ANSWER }]);
+    const ctx = await start(model, fakeSearchTool(GOOD_RESULTS));
+    try {
+      const { status, body } = await ctx.post(VALID);
+      assert.equal(status, 200);
+      assert.match(body.response, /Week 4: Deploy/);
+      assert.equal(model.seen.length, 4);
+    } finally {
+      ctx.server.close();
+    }
+  });
+
+  test("a roadmap still incomplete after the retry returns 502", async () => {
+    const model = new ScriptedChatModel([SEARCH, { text: PARTIAL }, SEARCH, { text: PARTIAL }]);
+    const ctx = await start(model, fakeSearchTool(GOOD_RESULTS));
+    try {
+      const { status, body } = await ctx.post(VALID);
+      assert.equal(status, 502);
+      assert.doesNotMatch(JSON.stringify(body), /Week 1/);
     } finally {
       ctx.server.close();
     }

@@ -64,3 +64,12 @@ export function applyGuards(text, evidence) {
   const withSources = ensureSources(stripped.text, evidence.urls);
   return { ok: true, text: withSources.text, removed: stripped.removed, appended: withSources.appended };
 }
+
+/** Rule 4: the roadmap must contain an entry for every week 1..weeks (checked in code, not trusted to the model). */
+export function missingRoadmapWeeks(text, weeks) {
+  const missing = [];
+  for (let w = 1; w <= weeks; w += 1) {
+    if (!new RegExp(`\\bWeek ${w}\\b`).test(text)) missing.push(w);
+  }
+  return missing;
+}
