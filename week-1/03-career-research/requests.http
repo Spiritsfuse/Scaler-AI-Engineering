@@ -1,0 +1,146 @@
+# REST Client (VS Code) requests for the Career Research Assistant.
+# Start the server first: npm start   (port 4003)
+
+@baseUrl = http://localhost:4003
+
+### Health
+# @name health
+GET {{baseUrl}}/health
+
+### 1. Frontend role, React skills -> frontend-specific roadmap
+# @name frontendReact
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Frontend Developer",
+  "currentSkills": ["HTML", "CSS", "JavaScript", "React"],
+  "experienceLevel": "Fresher",
+  "location": "India"
+}
+
+### 2. Backend role, Node.js skills -> backend-specific roadmap (the brief example)
+# @name backendNode
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Backend Developer",
+  "currentSkills": ["JavaScript", "Node.js", "Express", "MongoDB"],
+  "experienceLevel": "Fresher",
+  "location": "India"
+}
+
+### 3. AI Engineer with no AI skills -> beginner-friendly plan
+# @name aiEngineerBeginner
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "AI Engineer",
+  "currentSkills": ["HTML", "CSS"],
+  "experienceLevel": "Fresher",
+  "location": "India"
+}
+
+### 3b. AI Engineer with an empty skills array (allowed)
+# @name aiEngineerNoSkills
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "AI Engineer",
+  "currentSkills": [],
+  "experienceLevel": "Fresher",
+  "location": "India"
+}
+
+### 4a. Different location: Bengaluru
+# @name locationBengaluru
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Backend Developer",
+  "currentSkills": ["JavaScript", "Node.js", "Express", "MongoDB"],
+  "experienceLevel": "Fresher",
+  "location": "Bengaluru"
+}
+
+### 4b. Different location: Berlin, Germany (compare the research with 4a)
+# @name locationBerlin
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Backend Developer",
+  "currentSkills": ["JavaScript", "Node.js", "Express", "MongoDB"],
+  "experienceLevel": "Fresher",
+  "location": "Berlin, Germany"
+}
+
+### 5. Missing target role -> HTTP 400
+# @name missingTargetRole
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "currentSkills": ["JavaScript"],
+  "experienceLevel": "Fresher",
+  "location": "India"
+}
+
+### 6. Bonus: weeksAvailable = 6 -> six-week roadmap
+# @name weeksAvailable6
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Backend Developer",
+  "currentSkills": ["JavaScript", "Node.js"],
+  "experienceLevel": "Fresher",
+  "location": "India",
+  "weeksAvailable": 6
+}
+
+### 6b. Bonus validation: weeksAvailable = 13 -> HTTP 400
+# @name weeksAvailableInvalid
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Backend Developer",
+  "currentSkills": ["JavaScript"],
+  "experienceLevel": "Fresher",
+  "location": "India",
+  "weeksAvailable": 13
+}
+
+### 7. currentSkills not an array -> HTTP 400
+# @name skillsNotArray
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Backend Developer",
+  "currentSkills": "Node.js",
+  "experienceLevel": "Fresher",
+  "location": "India"
+}
+
+### 8. Search failure -> HTTP 502, no roadmap
+# HOW TO RUN: stop the server, set SIMULATE_SEARCH_FAILURE=true in .env (or the shell), run npm start again.
+# The server prints a startup warning, and the tavily_search tool then always returns an error.
+# Send the request below (same as #2). Expected: 502 with
+# {"error": "Market research is unavailable: the web search failed or returned no results, so no roadmap was generated. Please try again later."}
+# Set SIMULATE_SEARCH_FAILURE=false and restart to return to normal.
+# @name searchFailure
+POST {{baseUrl}}/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Backend Developer",
+  "currentSkills": ["JavaScript", "Node.js", "Express", "MongoDB"],
+  "experienceLevel": "Fresher",
+  "location": "India"
+}
