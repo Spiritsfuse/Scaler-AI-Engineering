@@ -53,6 +53,7 @@ export function createApp({ model, logger = console }) {
     }
 
     logger.info(`[interview] 200 score=${check.score} difficulty=${parsed.data.difficulty} took ${Date.now() - started} ms`);
+    logger.info(`[interview] 200 response: ${JSON.stringify(text)}`);
     return res.status(200).json({ response: text });
   });
 

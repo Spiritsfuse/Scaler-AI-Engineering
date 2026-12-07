@@ -31,6 +31,7 @@ export function createApp({ generateReply, logger = console }) {
         return res.status(502).json({ error: "The AI service returned an empty answer. Please try again." });
       }
       logger.info(`[support] 200 tone=${parsed.data.tone} model call took ${Date.now() - started} ms`);
+      logger.info(`[support] 200 response: ${JSON.stringify(text.trim())}`);
       return res.status(200).json({ response: text.trim() });
     } catch (err) {
       logger.error(`[support] 502 upstream failure: ${err?.message ?? err}`);

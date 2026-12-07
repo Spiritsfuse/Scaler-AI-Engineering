@@ -35,6 +35,7 @@ export function createApp({ agent, logger = console }) {
       logger.info(
         `[career] 200 searches ok=${evidence.successfulSearches}/${evidence.searchCalls}, retrieved urls=${evidence.urls.size}, links removed=${guarded.removed}${guarded.appended ? ", sources appended" : ""}`
       );
+      logger.info(`[career] 200 response: ${JSON.stringify(guarded.text)}`);
       return res.status(200).json({ response: guarded.text });
     } catch (err) {
       logger.error(`[career] 502 upstream failure: ${String(err?.message ?? err).split("\n")[0]}`);

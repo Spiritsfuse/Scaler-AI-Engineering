@@ -25,6 +25,7 @@ export function createApp({ agent, logger = console }) {
         logger.error("[expenses] 502 agent returned no final text");
         return res.status(502).json({ error: "The AI service returned an empty answer. Please try again." });
       }
+      logger.info(`[expenses] 200 response: ${JSON.stringify(text)}`);
       return res.status(200).json({ response: text });
     } catch (err) {
       logger.error(`[expenses] 502 upstream failure: ${String(err?.message ?? err).split("\n")[0]}`);
