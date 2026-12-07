@@ -1,0 +1,2 @@
+# Fake value inside a test that proves upstream error text is never returned to clients (not a real key)
+49e4a7b63397bb88a7b0004fcb18c79b06c67d65:week-1/02-interview-evaluator/tests/app.test.js:generic-api-key:232

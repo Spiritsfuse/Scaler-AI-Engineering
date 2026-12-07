@@ -229,11 +229,11 @@ describe("format enforcement and failures", () => {
 
   test("model throws gives 502 without leaking the upstream text", async () => {
     const r = await run(async () => {
-      throw new Error("429 RESOURCE_EXHAUSTED key=AIza-secret-123\nstack line");
+      throw new Error("429 RESOURCE_EXHAUSTED token=FAKE_TEST_VALUE\nstack line");
     });
     assert.equal(r.status, 502);
     const raw = JSON.stringify(r.body);
-    assert.ok(!raw.includes("AIza") && !raw.includes("RESOURCE_EXHAUSTED"));
+    assert.ok(!raw.includes("FAKE_TEST_VALUE") && !raw.includes("RESOURCE_EXHAUSTED"));
     assert.ok(r.logs.some((l) => l.startsWith("[interview] 502") && l.includes("RESOURCE_EXHAUSTED")));
     assert.ok(!r.logs.some((l) => l.includes("stack line")), "only the first line is logged");
   });
