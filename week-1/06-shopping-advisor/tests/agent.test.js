@@ -129,7 +129,8 @@ test("note is NOT appended when at least one search succeeded", async () => {
     { text: "Online price found." },
   ]);
   const { text } = await make(model, t).ask("compare");
-  assert.equal(text, "Online price found.");
+  assert.match(text, /^Online price found\.\n\nSources \(retrieved by search\):\n- https?:/);
+  assert.doesNotMatch(text, /search failed/);
 });
 
 test("invalid tool arguments become a short error, not a stack trace", async () => {

@@ -43,6 +43,17 @@ export function applyGuards({ text, toolCalls, logger = console, requestId = "-"
   logger.info(`${tag} guard: removed ${links.removed} link(s) not returned by search (${evidence.urls.length} allowed)`);
   let final = links.text;
 
+  // External claims must carry the real links: if search succeeded but no retrieved URL survived
+  // in the text (e.g. the model wrote "[1]" style citations), append the retrieved sources.
+  if (evidence.succeeded > 0) {
+    const allowed = new Set(evidence.urls.map(normaliseUrl).filter(Boolean));
+    const present = (final.match(URL_PATTERN) ?? []).some((m) => allowed.has(normaliseUrl(m.replace(TRAILING, ""))));
+    if (!present) {
+      final += `\n\nSources (retrieved by search):\n${evidence.urls.slice(0, 5).map((u) => `- ${u}`).join("\n")}`;
+      logger.info(`${tag} guard: appended ${Math.min(5, evidence.urls.length)} retrieved source link(s)`);
+    }
+  }
+
   if (evidence.calls > 0 && evidence.succeeded === 0) {
     final += SEARCH_FAILED_NOTE;
     logger.info(`${tag} guard: all ${evidence.calls} tavily_search call(s) failed; appended search-failure note`);
