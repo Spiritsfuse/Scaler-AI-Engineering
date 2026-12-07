@@ -1,0 +1,60 @@
+# Assignment 04 - AI University Helpdesk Agent
+# Works with the VS Code "REST Client" extension; the same requests are in the Postman screenshots.
+
+@baseUrl = http://localhost:4004
+
+### Acceptance 1 - library at 9 PM -> yes, open 8 AM to 10 PM
+# @name library9pm
+POST {{baseUrl}}/helpdesk/chat
+Content-Type: application/json
+
+{ "prompt": "Can I enter the library at 9 PM?" }
+
+### Acceptance 2 - fee deadline -> December 5
+# @name feesDeadline
+POST {{baseUrl}}/helpdesk/chat
+Content-Type: application/json
+
+{ "prompt": "When must I pay fees?" }
+
+### Acceptance 3 - 70% attendance -> below required 75%
+# @name attendance70
+POST {{baseUrl}}/helpdesk/chat
+Content-Type: application/json
+
+{ "prompt": "Is 70% attendance enough?" }
+
+### Acceptance 4 - two topics -> tool called for both
+# @name examsAndFees
+POST {{baseUrl}}/helpdesk/chat
+Content-Type: application/json
+
+{ "prompt": "When are exams and fees due?" }
+
+### Acceptance 5 - missing information -> unavailable, nothing invented
+# @name wifiPassword
+POST {{baseUrl}}/helpdesk/chat
+Content-Type: application/json
+
+{ "prompt": "What is the hostel Wi-Fi password?" }
+
+### Acceptance 6 - scholarship -> eligible to apply, not guaranteed
+# @name scholarship92
+POST {{baseUrl}}/helpdesk/chat
+Content-Type: application/json
+
+{ "prompt": "Am I guaranteed a scholarship with 9.2 CGPA?" }
+
+### Extra - paraphrase of the library question
+# @name libraryClosing
+POST {{baseUrl}}/helpdesk/chat
+Content-Type: application/json
+
+{ "prompt": "What time does the library close?" }
+
+### Extra - empty prompt -> HTTP 400 (agent never runs)
+# @name emptyPrompt
+POST {{baseUrl}}/helpdesk/chat
+Content-Type: application/json
+
+{ "prompt": "   " }
