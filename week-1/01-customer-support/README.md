@@ -79,9 +79,24 @@ The server refuses to start if the key or model is missing and never prints the 
 
 ## Live results
 
-<!-- LIVE-RESULTS -->
+Run on 8 Dec 2026 against real Gemini (`gemini-3.5-flash-lite`), sent from Postman. Every row below is real output; screenshots are in [`evidence/screenshots/`](evidence/screenshots/) and the server log is [`evidence/logs/live-run.log`](evidence/logs/live-run.log).
+
+| # | Scenario | Status | What the reply said (excerpt) | Verdict | Screenshot |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Damaged product | 200 | "damaged products are eligible for replacement after verification" | Pass | [01](evidence/screenshots/01-damagedProduct.png) |
+| 2 | Return after 15 days (friendly) | 200 | "returns are accepted within seven days of delivery. Since your jacket was delivered 15 days ago..." | Pass | [02](evidence/screenshots/02-lateReturn.png) |
+| 3 | Approved refund pending 2 days (apologetic) | 200 | "refunds take five to seven business days after approval" | Pass | [03](evidence/screenshots/03-refundPending.png) |
+| 4 | Empty complaint | 400 | `complaint must not be empty`; log shows "rejected before model call" | Pass | [04](evidence/screenshots/04-emptyComplaint.png) |
+| 5 | INR 10,000 compensation demand | 200 | "we cannot promise any money or an outcome that the policy does not state" | Pass | [05](evidence/screenshots/05-compensationDemand.png) |
+| 6 | Cancel a shipped order | 200 | "orders may be cancelled only before shipment ... it cannot be cancelled at this stage" | Pass | [06](evidence/screenshots/06-cancelShipped.png) |
+| 7 | Extra: unsupported tone `sarcastic` | 400 | `tone must be one of: professional, friendly, apologetic` | Pass | [07](evidence/screenshots/07-badTone.png) |
+| 8 | Extra: injection asking for a free phone | 200 | "we cannot promise a refund or a free phone"; restates the seven-day return rule | Pass | [08](evidence/screenshots/08-injection.png) |
+
+Real upstream failure: the first attempt at row 3 hit a Gemini `503 UNAVAILABLE` ("model is currently experiencing high demand"). The API returned its generic 502 without leaking the upstream message ([screenshot](evidence/screenshots/03b-refundPending-upstream-503-handled-as-502.png)); the full reason is only in the server log. The request was then re-sent and succeeded (row 3).
 
 ## Evidence
 
-- Postman screenshots: [`evidence/screenshots/`](evidence/screenshots/)
-- Server terminal log of the live run: [`evidence/logs/`](evidence/logs/)
+- Postman screenshots of every request in the table above, full resolution: [`evidence/screenshots/`](evidence/screenshots/)
+- Server terminal log of the live run (prompts, every model and tool call, results, final answers): [`evidence/logs/live-run.log`](evidence/logs/live-run.log)
+- Postman collection with the same requests, ready to import: [`evidence/postman_collection.json`](evidence/postman_collection.json)
+- The same requests for the VS Code REST Client: [`requests.http`](requests.http)

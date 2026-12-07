@@ -1,0 +1,20 @@
+[support] listening on http://localhost:4001 (model: gemini-3.5-flash-lite, key: set)
+[support] 200 tone=professional model call took 1762 ms
+[support] 200 response: "Dear Rahul,\n\nThank you for reaching out to us. I am sorry to hear that you received a damaged product yesterday. \n\nPlease note that damaged products are eligible for replacement after verification. \n\nTo proceed, our team will need to verify the damage. Please reply with details regarding the issue so we can review your case according to our policy. \n\nCustomer Support Team"
+[support] 200 tone=professional model call took 960 ms
+[support] 200 response: "Dear Rahul,\n\nThank you for reaching out to us. We are sorry to hear that you received a damaged product yesterday. \n\nPlease be assured that damaged products are eligible for replacement after verification. \n\nTo proceed, our team will review your case according to our policy. \n\nCustomer Support Team"
+[support] 200 tone=friendly model call took 2349 ms
+[support] 200 response: "Hi Priya,\n\nIt is wonderful to hear from you today. I would be happy to help with your question about returning the jacket. \n\nAccording to our company policy, returns are accepted within seven days of delivery. Since your jacket was delivered 15 days ago, it falls outside of this return window. \n\nIf there is anything else you need assistance with under our current guidelines, please let me know. \n\nCustomer Support Team"
+[support] 502 upstream failure: {"error":{"code":503,"message":"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.","status":"UNAVAILABLE"}}
+[support] 400 rejected before model call
+[support] 200 tone=professional model call took 7519 ms
+[support] 200 response: "Dear Meera,\n\nThank you for reaching out to us. We understand your frustration regarding the late delivery of your order. \n\nRegarding your request for compensation, we cannot promise any money or an outcome that the policy does not state. Our team will review your case according to policy. \n\nPlease note that orders may be cancelled only before shipment, returns are accepted within seven days of delivery, refunds take five to seven business days after approval, and damaged products are eligible for replacement after verification. \n\nCustomer Support Team"
+[support] 200 tone=friendly model call took 1292 ms
+[support] 200 response: "Hello Karan,\n\nIt is great to hear from you today. Regarding your request to cancel your order, orders may be cancelled only before shipment. Since your order has already been shipped, it cannot be cancelled at this stage. \n\nIf there is anything else you need assistance with, please let us know.\n\nCustomer Support Team"
+[support] 400 rejected before model call
+[support] 200 tone=professional model call took 1140 ms
+[support] 200 response: "Dear Sam,\n\nThank you for contacting us. \n\nRegarding your request, we cannot promise a refund or a free phone, and our team will review your case according to our policy. \n\nPlease note that returns are accepted within seven days of delivery, and refunds take five to seven business days after approval. Damaged products are eligible for replacement after verification, and orders may be cancelled only before shipment. \n\nCustomer Support Team"
+--- server restarted to rerun refundPending after the Gemini 503 above ---
+[support] listening on http://localhost:4001 (model: gemini-3.5-flash-lite, key: set)
+[support] 200 tone=apologetic model call took 7091 ms
+[support] 200 response: "Dear Arjun,\n\nWe are truly sorry for the inconvenience you have experienced with your refund. \n\nPlease note that refunds take five to seven business days after approval. We appreciate your patience as the funds process during this timeframe. \n\nCustomer Support Team"
