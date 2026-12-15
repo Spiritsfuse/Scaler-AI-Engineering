@@ -1,0 +1,505 @@
+{
+  "info": {
+    "name": "Week 3 / 01 Memory-Enabled Coding Tutor - live run (map mode)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Chat A: state preference JavaScript",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"live-chat-a\",\n  \"prompt\": \"My preferred language is JavaScript. Just acknowledge in one short sentence.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4201/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4201",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Chat A: which language?",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"live-chat-a\",\n  \"prompt\": \"Which language did I say is my preferred one? Answer in one short sentence.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4201/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4201",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. Chat B: state preference Python",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"live-chat-b\",\n  \"prompt\": \"My preferred language is Python. Just acknowledge in one short sentence.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4201/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4201",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. Chat B: which language?",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"live-chat-b\",\n  \"prompt\": \"Which language did I say is my preferred one? Answer in one short sentence.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4201/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4201",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. Chat C: explain closures",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"live-chat-c\",\n  \"prompt\": \"Explain closures in JavaScript with one tiny example.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4201/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4201",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6. Chat C: simplify the previous example",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"live-chat-c\",\n  \"prompt\": \"Simplify the previous example.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4201/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4201",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "7. Clear chat A",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:4201/api/tutor/conversations/live-chat-a",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4201",
+          "path": [
+            "api",
+            "tutor",
+            "conversations",
+            "live-chat-a"
+          ]
+        }
+      }
+    },
+    {
+      "name": "8. Chat A after clear: which language?",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"live-chat-a\",\n  \"prompt\": \"Which language did I say is my preferred one? Answer in one short sentence.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4201/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4201",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "9. Chat B after clearing A: which language?",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"live-chat-b\",\n  \"prompt\": \"Which language did I say is my preferred one? Answer in one short sentence.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4201/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4201",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "10. Validation: missing conversationId",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"hello\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4201/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4201",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "11. Validation: empty prompt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"live-chat-a\",\n  \"prompt\": \"   \"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4201/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4201",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "12. Validation: bad id characters",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"chat/../1 !\",\n  \"prompt\": \"hello\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4201/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4201",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "13. After backend restart: chat B asks which language",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"live-chat-b\",\n  \"prompt\": \"Which language did I say is my preferred one? Answer in one short sentence.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4201/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4201",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "14. Model failure (invalid key): turn 1",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"fail-chat\",\n  \"prompt\": \"My preferred language is Rust. Just acknowledge.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4213/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4213",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "15. Model failure: turn 2 proves history unchanged",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"fail-chat\",\n  \"prompt\": \"Which language did I say is my preferred one?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4213/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4213",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    }
+  ]
+}

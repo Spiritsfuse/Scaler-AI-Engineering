@@ -1,0 +1,77 @@
+Stage trace captured 2026-12-15T07:17:04.590Z - real Gemini calls, synthetic data, DEBUG_TRACE=true (role + first 80 chars).
+
+====================================================================================================
+STAGE 1 - stateless (system + current prompt only)   [MEMORY_MODE=stateless, port 4201]
+====================================================================================================
+
+--- request 1: conversationId=demo-a  prompt="Explain closures in JavaScript with one tiny example."
+    [trace] model input: 2 message(s)
+    [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+    [trace]   2. user: "Explain closures in JavaScript with one tiny example."
+    [tutor] 200 mode=stateless took 5959 ms
+    -> HTTP 200: A closure is when an inner function remembers and has access to the variables of its outer function, even after the outer function has finished running. Here is a tiny example: function createCounter() { let count = 0; /
+
+--- request 2: conversationId=demo-a  prompt="Explain the previous example again, but simpler."
+    [trace] model input: 2 message(s)
+    [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+    [trace]   2. user: "Explain the previous example again, but simpler."
+    [tutor] 200 mode=stateless took 887 ms
+    -> HTTP 200: We have not talked yet in this conversation, so I do not have a previous example to explain! If you ask a question or share a coding example first, I would be happy to explain it simply for you.
+
+====================================================================================================
+STAGE 2 - ONE shared array (unsafe: cross-conversation leak)   [MEMORY_MODE=array, port 4211]
+====================================================================================================
+
+--- request 1: conversationId=chat-a  prompt="My preferred language is JavaScript. Just acknowledge in one short sentence."
+    [trace] model input: 2 message(s)
+    [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+    [trace]   2. user: "My preferred language is JavaScript. Just acknowledge in one short sentence."
+    [tutor] 200 mode=array took 3173 ms
+    -> HTTP 200: Understood, we will use JavaScript for our examples!
+
+--- request 2: conversationId=chat-b  prompt="My preferred language is Python. Just acknowledge in one short sentence."
+    [trace] model input: 4 message(s)
+    [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+    [trace]   2. user: "My preferred language is JavaScript. Just acknowledge in one short sentence."
+    [trace]   3. assistant: "Understood, we will use JavaScript for our examples!"
+    [trace]   4. user: "My preferred language is Python. Just acknowledge in one short sentence."
+    [tutor] 200 mode=array took 2979 ms
+    -> HTTP 200: Got it, we will switch to using Python for our examples!
+
+--- request 3: conversationId=chat-a  prompt="Which language did I say is my preferred one? Answer in one short sentence."
+    [trace] model input: 6 message(s)
+    [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+    [trace]   2. user: "My preferred language is JavaScript. Just acknowledge in one short sentence."
+    [trace]   3. assistant: "Understood, we will use JavaScript for our examples!"
+    [trace]   4. user: "My preferred language is Python. Just acknowledge in one short sentence."
+    [trace]   5. assistant: "Got it, we will switch to using Python for our examples!"
+    [trace]   6. user: "Which language did I say is my preferred one? Answer in one short sentence."
+    [tutor] 200 mode=array took 928 ms
+    -> HTTP 200: You said your preferred language is Python.
+
+====================================================================================================
+STAGE 3 - Map keyed by conversation id (isolated)   [MEMORY_MODE=map, port 4212]
+====================================================================================================
+
+--- request 1: conversationId=chat-a  prompt="My preferred language is JavaScript. Just acknowledge in one short sentence."
+    [trace] model input: 2 message(s)
+    [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+    [trace]   2. user: "My preferred language is JavaScript. Just acknowledge in one short sentence."
+    [tutor] 200 mode=map took 5455 ms
+    -> HTTP 200: Got it, we will use JavaScript for our examples!
+
+--- request 2: conversationId=chat-b  prompt="My preferred language is Python. Just acknowledge in one short sentence."
+    [trace] model input: 2 message(s)
+    [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+    [trace]   2. user: "My preferred language is Python. Just acknowledge in one short sentence."
+    [tutor] 200 mode=map took 1773 ms
+    -> HTTP 200: Got it, we will use Python for our lessons!
+
+--- request 3: conversationId=chat-a  prompt="Which language did I say is my preferred one? Answer in one short sentence."
+    [trace] model input: 4 message(s)
+    [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+    [trace]   2. user: "My preferred language is JavaScript. Just acknowledge in one short sentence."
+    [trace]   3. assistant: "Got it, we will use JavaScript for our examples!"
+    [trace]   4. user: "Which language did I say is my preferred one? Answer in one short sentence."
+    [tutor] 200 mode=map took 848 ms
+    -> HTTP 200: You said your preferred language is JavaScript.
