@@ -1,0 +1,438 @@
+{
+  "title": "Week 2 / 01 Personalized AI Study Plan: live run",
+  "capturedAt": "2026-12-15T07:23:46.271Z",
+  "items": [
+    {
+      "n": 1,
+      "name": "Preview: goal 4 days ahead, 1.5 h/day",
+      "expect": "200, days 5, availableHours 7.5, goalVersion, generatedPlan; nothing saved",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4101/api/plans/preview",
+        "body": {
+          "goalId": "6b20eaaf492de747732e7ae8"
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 2233,
+        "body": {
+          "goalId": "6b20eaaf492de747732e7ae8",
+          "days": 5,
+          "availableHours": 7.5,
+          "goalVersion": "2026-12-15T07:22:23.242Z",
+          "generatedPlan": "Day 1 (2026-12-15):\n- 0.5 h: Core prerequisites review on JavaScript ES6 basics\n- 0.5 h: Introduction to React Hooks and useState\n- 0.3 h: Practical exercise building a counter component with useState\n- 0.2 h: Review and self-assessment of useState\n\nDay 2 (2026-12-16):\n- 0.5 h: Learning useEffect Hook and side effects\n- 0.5 h: Understanding custom Hooks and useRef\n- 0.3 h: Practical exercise fetching data with useEffect\n- 0.2 h: Review and self-assessment of advanced Hooks\n\nDay 3 (2026-12-17):\n- 0.5 h: Introduction to React Router and setup\n- 0.5 h: Navigation, dynamic routes and URL parameters\n- 0.3 h: Practical exercise implementing multi-page routing\n- 0.2 h: Review and self-assessment of Routing\n\nDay 4 (2026-12-18):\n- 0.5 h: Introduction to Redux state management concepts\n- 0.5 h: Configuring Redux store, actions and reducers\n- 0.3 h: Practical exercise connecting React components to Redux\n- 0.2 h: Review and self-assessment of Redux basics\n\nDay 5 (2026-12-19):\n- 0.5 h: Connecting Redux with Routing and Hooks in a mini app\n- 0.5 h: Comprehensive final revision of Hooks, Routing and Redux\n- 0.3 h: Final practical coding exercise combining all topics\n- 0.2 h: Final self-assessment and summary of learning"
+        }
+      },
+      "note": "Model invocations during this request (server log): 1."
+    },
+    {
+      "n": 2,
+      "name": "Preview: deadline today",
+      "expect": "200, one-day plan (days 1, 1.5 h)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4101/api/plans/preview",
+        "body": {
+          "goalId": "6b20eab61ce974bbbee9973c"
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 1401,
+        "body": {
+          "goalId": "6b20eab61ce974bbbee9973c",
+          "days": 1,
+          "availableHours": 1.5,
+          "goalVersion": "2026-12-15T07:22:30.718Z",
+          "generatedPlan": "Day 1 (2026-12-15):\n- 0.5 h: Learn basics of Hooks and Routing\n- 0.5 h: Learn basics of Redux\n- 0.3 h: Hands-on practice combining Hooks, Routing, and Redux\n- 0.2 h: Final revision and self-assessment"
+        }
+      },
+      "note": "Model invocations during this request (server log): 1."
+    },
+    {
+      "n": 3,
+      "name": "Preview: past deadline",
+      "expect": "400, model not invoked",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4101/api/plans/preview",
+        "body": {
+          "goalId": "6b20eab61ce974bbbee9973e"
+        }
+      },
+      "response": {
+        "status": 400,
+        "ms": 7,
+        "body": {
+          "error": "The study goal deadline has already passed. Update the goal's deadline first."
+        }
+      },
+      "note": "Model invocations during this request (server log): 0."
+    },
+    {
+      "n": 4,
+      "name": "Preview: deadline more than 30 days away",
+      "expect": "400, model not invoked",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4101/api/plans/preview",
+        "body": {
+          "goalId": "6b20eab61ce974bbbee99740"
+        }
+      },
+      "response": {
+        "status": 400,
+        "ms": 6,
+        "body": {
+          "error": "AI plans support at most 30 days; this goal spans 46 days. Choose a nearer deadline."
+        }
+      },
+      "note": "Model invocations during this request (server log): 0."
+    },
+    {
+      "n": 5,
+      "name": "Preview again (regenerate)",
+      "expect": "200, new text, StudyPlan count unchanged",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4101/api/plans/preview",
+        "body": {
+          "goalId": "6b20eaaf492de747732e7ae8"
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 2357,
+        "body": {
+          "goalId": "6b20eaaf492de747732e7ae8",
+          "days": 5,
+          "availableHours": 7.5,
+          "goalVersion": "2026-12-15T07:22:23.242Z",
+          "generatedPlan": "Day 1 (2026-12-15):\n- 0.5 h: Introduction to React Hooks and useState\n- 0.5 h: useEffect and custom hooks practice\n- 0.3 h: Hands-on exercise building a counter and data fetcher\n- 0.2 h: Review and short self-assessment\n\nDay 2 (2026-12-16):\n- 0.5 h: Advanced Hooks (useContext, useReducer)\n- 0.5 h: Practical state management with hooks\n- 0.4 h: Hands-on mini project using hooks\n- 0.1 h: Review and short self-assessment\n\nDay 3 (2026-12-17):\n- 0.5 h: Introduction to React Router and setup\n- 0.5 h: Dynamic routing, parameters, and navigation\n- 0.4 h: Hands-on exercise adding multi-page navigation\n- 0.1 h: Review and short self-assessment\n\nDay 4 (2026-12-18):\n- 0.5 h: Redux core concepts (store, actions, reducers)\n- 0.5 h: Connecting Redux with React components using Toolkit\n- 0.4 h: Hands-on practice implementing a global state feature\n- 0.1 h: Review and short self-assessment\n\nDay 5 (2026-12-19):\n- 0.5 h: Comprehensive integration of Hooks, Routing, and Redux\n- 0.6 h: Final hands-on debugging and polish exercise\n- 0.4 h: Final comprehensive revision and self-assessment"
+        }
+      },
+      "note": "StudyPlan count before: 0. Model invocations during this request (server log): 3. The provider answered 502 first (free-tier throttling); retried 2 time(s) after waiting 20 s each."
+    },
+    {
+      "n": 6,
+      "name": "Preview a third time (regenerate)",
+      "expect": "200, StudyPlan count still unchanged",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4101/api/plans/preview",
+        "body": {
+          "goalId": "6b20eaaf492de747732e7ae8"
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 2453,
+        "body": {
+          "goalId": "6b20eaaf492de747732e7ae8",
+          "days": 5,
+          "availableHours": 7.5,
+          "goalVersion": "2026-12-15T07:22:23.242Z",
+          "generatedPlan": "Day 1 (2026-12-15):\n- 0.5 h: Core React prerequisites review including components and props\n- 0.5 h: Introduction to React Hooks, focusing on useState\n- 0.3 h: Practical exercise building a counter and form input with useState\n- 0.2 h: Daily review and self-assessment\n\nDay 2 (2026-12-16):\n- 0.6 h: Advanced React Hooks, focusing on useEffect for side effects\n- 0.5 h: Custom Hooks basics and best practices\n- 0.3 h: Hands-on practice fetching data with useEffect\n- 0.1 h: Daily review and self-assessment\n\nDay 3 (2026-12-17):\n- 0.5 h: Introduction to React Router and navigation setup\n- 0.6 h: Dynamic routing, URL parameters, and nested routes\n- 0.3 h: Practical exercise creating a multi-page navigation layout\n- 0.1 h: Daily review and self-assessment\n\nDay 4 (2026-12-18):\n- 0.5 h: Redux core concepts, store, and actions\n- 0.6 h: Redux reducers and connecting state to React components\n- 0.3 h: Hands-on practice implementing a simple Redux store\n- 0.1 h: Daily review and self-assessment\n\nDay 5 (2026-12-19):\n- 0.5 h: Redux Toolkit overview and modern state management patterns\n- 0.5 h: Comprehensive integration project combining Hooks, Routing, and Redux\n- 0.4 h: Final revision of all topics\n- 0.1 h: Final self-assessment and summary of learning"
+        }
+      },
+      "note": "StudyPlan count before: 0. Model invocations during this request (server log): 1. StudyPlan count after both regenerations: 0."
+    },
+    {
+      "n": 7,
+      "name": "Confirm the first preview",
+      "expect": "201, source ai, matching goalId, generatedPlan saved, no model call",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4101/api/plans/confirm",
+        "body": {
+          "goalId": "6b20eaaf492de747732e7ae8",
+          "goalVersion": "2026-12-15T07:22:23.242Z",
+          "generatedPlan": "Day 1 (2026-12-15):\n- 0.5 h: Core prerequisites review on JavaScript ES6 basics\n- 0.5 h: Introduction to React Hooks and useState\n- 0.3 h: Practical exercise building a counter component with useState\n- 0.2 h: Review and self-assessment of useState\n\nDay 2 (2026-12-16):\n- 0.5 h: Learning useEffect Hook and side effects\n- 0.5 h: Understanding custom Hooks and useRef\n- 0.3 h: Practical exercise fetching data with useEffect\n- 0.2 h: Review and self-assessment of advanced Hooks\n\nDay 3 (2026-12-17):\n- 0.5 h: Introduction to React Router and setup\n- 0.5 h: Navigation, dynamic routes and URL parameters\n- 0.3 h: Practical exercise implementing multi-page routing\n- 0.2 h: Review and self-assessment of Routing\n\nDay 4 (2026-12-18):\n- 0.5 h: Introduction to Redux state management concepts\n- 0.5 h: Configuring Redux store, actions and reducers\n- 0.3 h: Practical exercise connecting React components to Redux\n- 0.2 h: Review and self-assessment of Redux basics\n\nDay 5 (2026-12-19):\n- 0.5 h: Connecting Redux with Routing and Hooks in a mini app\n- 0.5 h: Comprehensive final revision of Hooks, Routing and Redux\n- 0.3 h: Final practical coding exercise combining all topics\n- 0.2 h: Final self-assessment and summary of learning"
+        }
+      },
+      "response": {
+        "status": 201,
+        "ms": 10,
+        "body": {
+          "goalId": "6b20eaaf492de747732e7ae8",
+          "title": "AI Study Plan: React (synthetic seed)",
+          "generatedPlan": "Day 1 (2026-12-15):\n- 0.5 h: Core prerequisites review on JavaScript ES6 basics\n- 0.5 h: Introduction to React Hooks and useState\n- 0.3 h: Practical exercise building a counter component with useState\n- 0.2 h: Review and self-assessment of useState\n\nDay 2 (2026-12-16):\n- 0.5 h: Learning useEffect Hook and side effects\n- 0.5 h: Understanding custom Hooks and useRef\n- 0.3 h: Practical exercise fetching data with useEffect\n- 0.2 h: Review and self-assessment of advanced Hooks\n\nDay 3 (2026-12-17):\n- 0.5 h: Introduction to React Router and setup\n- 0.5 h: Navigation, dynamic routes and URL parameters\n- 0.3 h: Practical exercise implementing multi-page routing\n- 0.2 h: Review and self-assessment of Routing\n\nDay 4 (2026-12-18):\n- 0.5 h: Introduction to Redux state management concepts\n- 0.5 h: Configuring Redux store, actions and reducers\n- 0.3 h: Practical exercise connecting React components to Redux\n- 0.2 h: Review and self-assessment of Redux basics\n\nDay 5 (2026-12-19):\n- 0.5 h: Connecting Redux with Routing and Hooks in a mini app\n- 0.5 h: Comprehensive final revision of Hooks, Routing and Redux\n- 0.3 h: Final practical coding exercise combining all topics\n- 0.2 h: Final self-assessment and summary of learning",
+          "source": "ai",
+          "tasks": [],
+          "_id": "6b20eaf01ce974bbbee99750",
+          "createdAt": "2026-12-15T07:23:28.785Z",
+          "updatedAt": "2026-12-15T07:23:28.785Z",
+          "__v": 0
+        }
+      },
+      "note": "Model invocations during this request (server log): 0."
+    },
+    {
+      "n": 8,
+      "name": "Duplicate confirm of the same approved draft (bonus)",
+      "expect": "200 replay of the same plan; still one plan",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4101/api/plans/confirm",
+        "body": {
+          "goalId": "6b20eaaf492de747732e7ae8",
+          "goalVersion": "2026-12-15T07:22:23.242Z",
+          "generatedPlan": "Day 1 (2026-12-15):\n- 0.5 h: Core prerequisites review on JavaScript ES6 basics\n- 0.5 h: Introduction to React Hooks and useState\n- 0.3 h: Practical exercise building a counter component with useState\n- 0.2 h: Review and self-assessment of useState\n\nDay 2 (2026-12-16):\n- 0.5 h: Learning useEffect Hook and side effects\n- 0.5 h: Understanding custom Hooks and useRef\n- 0.3 h: Practical exercise fetching data with useEffect\n- 0.2 h: Review and self-assessment of advanced Hooks\n\nDay 3 (2026-12-17):\n- 0.5 h: Introduction to React Router and setup\n- 0.5 h: Navigation, dynamic routes and URL parameters\n- 0.3 h: Practical exercise implementing multi-page routing\n- 0.2 h: Review and self-assessment of Routing\n\nDay 4 (2026-12-18):\n- 0.5 h: Introduction to Redux state management concepts\n- 0.5 h: Configuring Redux store, actions and reducers\n- 0.3 h: Practical exercise connecting React components to Redux\n- 0.2 h: Review and self-assessment of Redux basics\n\nDay 5 (2026-12-19):\n- 0.5 h: Connecting Redux with Routing and Hooks in a mini app\n- 0.5 h: Comprehensive final revision of Hooks, Routing and Redux\n- 0.3 h: Final practical coding exercise combining all topics\n- 0.2 h: Final self-assessment and summary of learning"
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 5,
+        "body": {
+          "_id": "6b20eaf01ce974bbbee99750",
+          "goalId": "6b20eaaf492de747732e7ae8",
+          "title": "AI Study Plan: React (synthetic seed)",
+          "generatedPlan": "Day 1 (2026-12-15):\n- 0.5 h: Core prerequisites review on JavaScript ES6 basics\n- 0.5 h: Introduction to React Hooks and useState\n- 0.3 h: Practical exercise building a counter component with useState\n- 0.2 h: Review and self-assessment of useState\n\nDay 2 (2026-12-16):\n- 0.5 h: Learning useEffect Hook and side effects\n- 0.5 h: Understanding custom Hooks and useRef\n- 0.3 h: Practical exercise fetching data with useEffect\n- 0.2 h: Review and self-assessment of advanced Hooks\n\nDay 3 (2026-12-17):\n- 0.5 h: Introduction to React Router and setup\n- 0.5 h: Navigation, dynamic routes and URL parameters\n- 0.3 h: Practical exercise implementing multi-page routing\n- 0.2 h: Review and self-assessment of Routing\n\nDay 4 (2026-12-18):\n- 0.5 h: Introduction to Redux state management concepts\n- 0.5 h: Configuring Redux store, actions and reducers\n- 0.3 h: Practical exercise connecting React components to Redux\n- 0.2 h: Review and self-assessment of Redux basics\n\nDay 5 (2026-12-19):\n- 0.5 h: Connecting Redux with Routing and Hooks in a mini app\n- 0.5 h: Comprehensive final revision of Hooks, Routing and Redux\n- 0.3 h: Final practical coding exercise combining all topics\n- 0.2 h: Final self-assessment and summary of learning",
+          "source": "ai",
+          "tasks": [],
+          "createdAt": "2026-12-15T07:23:28.785Z",
+          "updatedAt": "2026-12-15T07:23:28.785Z",
+          "__v": 0
+        }
+      },
+      "note": "First confirm saved _id 6b20eaf01ce974bbbee99750. Model invocations during this request (server log): 0. Header Idempotent-Replay: true."
+    },
+    {
+      "n": 9,
+      "name": "Preview before editing the goal",
+      "expect": "200 (version recorded)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4101/api/plans/preview",
+        "body": {
+          "goalId": "6b20eab61ce974bbbee99742"
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 2046,
+        "body": {
+          "goalId": "6b20eab61ce974bbbee99742",
+          "days": 5,
+          "availableHours": 7.5,
+          "goalVersion": "2026-12-15T07:22:30.725Z",
+          "generatedPlan": "Day 1 (2026-12-15):\n- 0.5 h: Introduction to React Router basics and setup\n- 0.5 h: Hands-on practice with Route, Switch, and Link components\n- 0.5 h: Review day concepts and quick self-assessment on navigation\n\nDay 2 (2026-12-16):\n- 0.5 h: Learn advanced routing concepts like nested routes and parameters\n- 0.5 h: Practical exercises building multi-page navigation\n- 0.5 h: Review routing patterns and check understanding\n\nDay 3 (2026-12-17):\n- 0.5 h: Introduction to React Hooks including useState and useEffect\n- 0.5 h: Hands-on practice managing state and side effects with hooks\n- 0.5 h: Review hook rules and conduct a self-assessment\n\nDay 4 (2026-12-18):\n- 0.5 h: Introduction to Redux core concepts store actions and reducers\n- 0.5 h: Practical exercises connecting Redux to a simple component\n- 0.5 h: Review Redux data flow and self-assessment\n\nDay 5 (2026-12-19):\n- 0.5 h: Comprehensive final revision of Hooks Routing and Redux\n- 0.5 h: Integrated practical exercise combining all three topics\n- 0.5 h: Final self-assessment and summary of learning objectives"
+        }
+      },
+      "note": "Next, the goal was edited (PATCH hoursPerDay 1.5 -> 2): HTTP 200, new updatedAt 2026-12-15T07:23:35.391Z."
+    },
+    {
+      "n": 10,
+      "name": "Confirm after the goal was edited",
+      "expect": "409, request a new preview, nothing saved",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4101/api/plans/confirm",
+        "body": {
+          "goalId": "6b20eab61ce974bbbee99742",
+          "goalVersion": "2026-12-15T07:22:30.725Z",
+          "generatedPlan": "Day 1 (2026-12-15):\n- 0.5 h: Introduction to React Router basics and setup\n- 0.5 h: Hands-on practice with Route, Switch, and Link components\n- 0.5 h: Review day concepts and quick self-assessment on navigation\n\nDay 2 (2026-12-16):\n- 0.5 h: Learn advanced routing concepts like nested routes and parameters\n- 0.5 h: Practical exercises building multi-page navigation\n- 0.5 h: Review routing patterns and check understanding\n\nDay 3 (2026-12-17):\n- 0.5 h: Introduction to React Hooks including useState and useEffect\n- 0.5 h: Hands-on practice managing state and side effects with hooks\n- 0.5 h: Review hook rules and conduct a self-assessment\n\nDay 4 (2026-12-18):\n- 0.5 h: Introduction to Redux core concepts store actions and reducers\n- 0.5 h: Practical exercises connecting Redux to a simple component\n- 0.5 h: Review Redux data flow and self-assessment\n\nDay 5 (2026-12-19):\n- 0.5 h: Comprehensive final revision of Hooks Routing and Redux\n- 0.5 h: Integrated practical exercise combining all three topics\n- 0.5 h: Final self-assessment and summary of learning objectives"
+        }
+      },
+      "response": {
+        "status": 409,
+        "ms": 6,
+        "body": {
+          "error": "The study goal was edited after this preview. Request a new preview before saving."
+        }
+      },
+      "note": "Model invocations during this request (server log): 0."
+    },
+    {
+      "n": 11,
+      "name": "Invalid goalId",
+      "expect": "400",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4101/api/plans/preview",
+        "body": {
+          "goalId": "not-an-id"
+        }
+      },
+      "response": {
+        "status": 400,
+        "ms": 3,
+        "body": {
+          "error": "Invalid request",
+          "details": [
+            {
+              "field": "goalId",
+              "message": "goalId must be a valid 24-character id"
+            }
+          ]
+        }
+      },
+      "note": "Model invocations during this request (server log): 0."
+    },
+    {
+      "n": 12,
+      "name": "Unknown (well-formed) goalId",
+      "expect": "404",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4101/api/plans/preview",
+        "body": {
+          "goalId": "64b000000000000000000000"
+        }
+      },
+      "response": {
+        "status": 404,
+        "ms": 3,
+        "body": {
+          "error": "Study goal not found"
+        }
+      },
+      "note": "Model invocations during this request (server log): 0."
+    },
+    {
+      "n": 13,
+      "name": "Confirm with blank generatedPlan",
+      "expect": "400",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4101/api/plans/confirm",
+        "body": {
+          "goalId": "6b20eaaf492de747732e7ae8",
+          "goalVersion": "2026-12-15T07:22:23.242Z",
+          "generatedPlan": "   "
+        }
+      },
+      "response": {
+        "status": 400,
+        "ms": 2,
+        "body": {
+          "error": "Invalid request",
+          "details": [
+            {
+              "field": "generatedPlan",
+              "message": "generatedPlan must not be blank"
+            }
+          ]
+        }
+      },
+      "note": "Model invocations during this request (server log): 0."
+    },
+    {
+      "n": 14,
+      "name": "Confirm with generatedPlan over 50,000 characters",
+      "expect": "400",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4101/api/plans/confirm",
+        "body": {
+          "goalId": "6b20eaaf492de747732e7ae8",
+          "goalVersion": "2026-12-15T07:22:23.242Z",
+          "generatedPlan": "<50001 x characters, abbreviated here>"
+        }
+      },
+      "response": {
+        "status": 400,
+        "ms": 3,
+        "body": {
+          "error": "Invalid request",
+          "details": [
+            {
+              "field": "generatedPlan",
+              "message": "generatedPlan must be at most 50000 characters"
+            }
+          ]
+        }
+      },
+      "note": "Model invocations during this request (server log): 0."
+    },
+    {
+      "n": 15,
+      "name": "Retired coupled route /api/plans/generate",
+      "expect": "410, no model call, nothing saved",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4101/api/plans/generate",
+        "body": {
+          "goalId": "6b20eaaf492de747732e7ae8"
+        }
+      },
+      "response": {
+        "status": 410,
+        "ms": 3,
+        "body": {
+          "error": "POST /api/plans/generate is retired. Use POST /api/plans/preview, then POST /api/plans/confirm."
+        }
+      },
+      "note": "Model invocations during this request (server log): 0."
+    },
+    {
+      "n": 16,
+      "name": "Provider failure (second instance, invalid API key)",
+      "expect": "502 generic message, no plan saved",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4191/api/plans/preview",
+        "body": {
+          "goalId": "6b20eaaf492de747732e7ae8"
+        }
+      },
+      "response": {
+        "status": 502,
+        "ms": 242,
+        "body": {
+          "error": "The AI service is unavailable right now. Please try again later."
+        }
+      },
+      "note": "Server on port 4102 started with GEMINI_API_KEY=invalid-key-for-failure-demo; Gemini really rejects the call. StudyPlan count afterwards: 1."
+    },
+    {
+      "n": 17,
+      "name": "Database unavailable (private mongod stopped)",
+      "expect": "500 generic body, no stack trace, no model call",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4101/api/plans/preview",
+        "body": {
+          "goalId": "6b20eaaf492de747732e7ae8"
+        }
+      },
+      "response": {
+        "status": 500,
+        "ms": 3061,
+        "body": {
+          "error": "Internal server error"
+        }
+      },
+      "note": "The private mongod on port 27111 was stopped while the API stayed up; the driver waited for server selection (3 s limit) and the API returned a controlled 500."
+    },
+    {
+      "n": 18,
+      "name": "Database back (mongod restarted)",
+      "expect": "200, saved plan still there, API recovered without restart",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:4101/api/plans"
+      },
+      "response": {
+        "status": 200,
+        "ms": 52,
+        "body": {
+          "_note": "1 plan(s) returned",
+          "plans": [
+            {
+              "_id": "6b20eaf01ce974bbbee99750",
+              "goalId": {
+                "_id": "6b20eaaf492de747732e7ae8",
+                "subject": "React (synthetic seed)"
+              },
+              "title": "AI Study Plan: React (synthetic seed)",
+              "source": "ai"
+            }
+          ]
+        }
+      },
+      "note": "mongod was started again on the same data directory; the API process was NOT restarted."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# budget check 2026-12-15T07:24:07.295Z (advisory; hoursPerDay=1.5)
+#1 Preview: goal 4 days ahead, 1.5 h/day: API days=5 budget=7.5 h | headings found=5 | per day=[1.5, 1.5, 1.5, 1.5, 1.5] | total=7.5 h | days over limit=0 | total within budget=true
+#2 Preview: deadline today: API days=1 budget=1.5 h | headings found=1 | per day=[1.5] | total=1.5 h | days over limit=0 | total within budget=true
+#5 Preview again (regenerate): API days=5 budget=7.5 h | headings found=5 | per day=[1.5, 1.5, 1.5, 1.5, 1.5] | total=7.5 h | days over limit=0 | total within budget=true
+#6 Preview a third time (regenerate): API days=5 budget=7.5 h | headings found=5 | per day=[1.5, 1.5, 1.5, 1.5, 1.5] | total=7.5 h | days over limit=0 | total within budget=true
+#9 Preview before editing the goal: API days=5 budget=7.5 h | headings found=5 | per day=[1.5, 1.5, 1.5, 1.5, 1.5] | total=7.5 h | days over limit=0 | total within budget=true
+
+# budget check 2026-12-15T07:24:46.331Z (advisory; hoursPerDay=1.5)
+#1 Preview: goal 4 days ahead, 1.5 h/day: API days=5 budget=7.5 h | headings found=5 | per day=[1.5, 1.5, 1.5, 1.5, 1.5] | total=7.5 h | days over limit=0 | total within budget=true
+#2 Preview: deadline today: API days=1 budget=1.5 h | headings found=1 | per day=[1.5] | total=1.5 h | days over limit=0 | total within budget=true
+#5 Preview again (regenerate): API days=5 budget=7.5 h | headings found=5 | per day=[1.5, 1.5, 1.5, 1.5, 1.5] | total=7.5 h | days over limit=0 | total within budget=true
+#6 Preview a third time (regenerate): API days=5 budget=7.5 h | headings found=5 | per day=[1.5, 1.5, 1.5, 1.5, 1.5] | total=7.5 h | days over limit=0 | total within budget=true
+#9 Preview before editing the goal: API days=5 budget=7.5 h | headings found=5 | per day=[1.5, 1.5, 1.5, 1.5, 1.5] | total=7.5 h | days over limit=0 | total within budget=true
+

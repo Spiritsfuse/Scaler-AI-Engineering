@@ -1,0 +1,605 @@
+{
+  "info": {
+    "name": "Week 2 / 01 Personalized AI Study Plan: live run",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Preview: goal 4 days ahead, 1.5 h/day",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"goalId\": \"6b20eaaf492de747732e7ae8\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4101/api/plans/preview",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4101",
+          "path": [
+            "api",
+            "plans",
+            "preview"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Preview: deadline today",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"goalId\": \"6b20eab61ce974bbbee9973c\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4101/api/plans/preview",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4101",
+          "path": [
+            "api",
+            "plans",
+            "preview"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. Preview: past deadline",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"goalId\": \"6b20eab61ce974bbbee9973e\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4101/api/plans/preview",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4101",
+          "path": [
+            "api",
+            "plans",
+            "preview"
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. Preview: deadline more than 30 days away",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"goalId\": \"6b20eab61ce974bbbee99740\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4101/api/plans/preview",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4101",
+          "path": [
+            "api",
+            "plans",
+            "preview"
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. Preview again (regenerate)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"goalId\": \"6b20eaaf492de747732e7ae8\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4101/api/plans/preview",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4101",
+          "path": [
+            "api",
+            "plans",
+            "preview"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6. Preview a third time (regenerate)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"goalId\": \"6b20eaaf492de747732e7ae8\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4101/api/plans/preview",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4101",
+          "path": [
+            "api",
+            "plans",
+            "preview"
+          ]
+        }
+      }
+    },
+    {
+      "name": "7. Confirm the first preview",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"goalId\": \"6b20eaaf492de747732e7ae8\",\n  \"goalVersion\": \"2026-12-15T07:22:23.242Z\",\n  \"generatedPlan\": \"Day 1 (2026-12-15):\\n- 0.5 h: Core prerequisites review on JavaScript ES6 basics\\n- 0.5 h: Introduction to React Hooks and useState\\n- 0.3 h: Practical exercise building a counter component with useState\\n- 0.2 h: Review and self-assessment of useState\\n\\nDay 2 (2026-12-16):\\n- 0.5 h: Learning useEffect Hook and side effects\\n- 0.5 h: Understanding custom Hooks and useRef\\n- 0.3 h: Practical exercise fetching data with useEffect\\n- 0.2 h: Review and self-assessment of advanced Hooks\\n\\nDay 3 (2026-12-17):\\n- 0.5 h: Introduction to React Router and setup\\n- 0.5 h: Navigation, dynamic routes and URL parameters\\n- 0.3 h: Practical exercise implementing multi-page routing\\n- 0.2 h: Review and self-assessment of Routing\\n\\nDay 4 (2026-12-18):\\n- 0.5 h: Introduction to Redux state management concepts\\n- 0.5 h: Configuring Redux store, actions and reducers\\n- 0.3 h: Practical exercise connecting React components to Redux\\n- 0.2 h: Review and self-assessment of Redux basics\\n\\nDay 5 (2026-12-19):\\n- 0.5 h: Connecting Redux with Routing and Hooks in a mini app\\n- 0.5 h: Comprehensive final revision of Hooks, Routing and Redux\\n- 0.3 h: Final practical coding exercise combining all topics\\n- 0.2 h: Final self-assessment and summary of learning\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4101/api/plans/confirm",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4101",
+          "path": [
+            "api",
+            "plans",
+            "confirm"
+          ]
+        }
+      }
+    },
+    {
+      "name": "8. Duplicate confirm of the same approved draft (bonus)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"goalId\": \"6b20eaaf492de747732e7ae8\",\n  \"goalVersion\": \"2026-12-15T07:22:23.242Z\",\n  \"generatedPlan\": \"Day 1 (2026-12-15):\\n- 0.5 h: Core prerequisites review on JavaScript ES6 basics\\n- 0.5 h: Introduction to React Hooks and useState\\n- 0.3 h: Practical exercise building a counter component with useState\\n- 0.2 h: Review and self-assessment of useState\\n\\nDay 2 (2026-12-16):\\n- 0.5 h: Learning useEffect Hook and side effects\\n- 0.5 h: Understanding custom Hooks and useRef\\n- 0.3 h: Practical exercise fetching data with useEffect\\n- 0.2 h: Review and self-assessment of advanced Hooks\\n\\nDay 3 (2026-12-17):\\n- 0.5 h: Introduction to React Router and setup\\n- 0.5 h: Navigation, dynamic routes and URL parameters\\n- 0.3 h: Practical exercise implementing multi-page routing\\n- 0.2 h: Review and self-assessment of Routing\\n\\nDay 4 (2026-12-18):\\n- 0.5 h: Introduction to Redux state management concepts\\n- 0.5 h: Configuring Redux store, actions and reducers\\n- 0.3 h: Practical exercise connecting React components to Redux\\n- 0.2 h: Review and self-assessment of Redux basics\\n\\nDay 5 (2026-12-19):\\n- 0.5 h: Connecting Redux with Routing and Hooks in a mini app\\n- 0.5 h: Comprehensive final revision of Hooks, Routing and Redux\\n- 0.3 h: Final practical coding exercise combining all topics\\n- 0.2 h: Final self-assessment and summary of learning\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4101/api/plans/confirm",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4101",
+          "path": [
+            "api",
+            "plans",
+            "confirm"
+          ]
+        }
+      }
+    },
+    {
+      "name": "9. Preview before editing the goal",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"goalId\": \"6b20eab61ce974bbbee99742\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4101/api/plans/preview",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4101",
+          "path": [
+            "api",
+            "plans",
+            "preview"
+          ]
+        }
+      }
+    },
+    {
+      "name": "10. Confirm after the goal was edited",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"goalId\": \"6b20eab61ce974bbbee99742\",\n  \"goalVersion\": \"2026-12-15T07:22:30.725Z\",\n  \"generatedPlan\": \"Day 1 (2026-12-15):\\n- 0.5 h: Introduction to React Router basics and setup\\n- 0.5 h: Hands-on practice with Route, Switch, and Link components\\n- 0.5 h: Review day concepts and quick self-assessment on navigation\\n\\nDay 2 (2026-12-16):\\n- 0.5 h: Learn advanced routing concepts like nested routes and parameters\\n- 0.5 h: Practical exercises building multi-page navigation\\n- 0.5 h: Review routing patterns and check understanding\\n\\nDay 3 (2026-12-17):\\n- 0.5 h: Introduction to React Hooks including useState and useEffect\\n- 0.5 h: Hands-on practice managing state and side effects with hooks\\n- 0.5 h: Review hook rules and conduct a self-assessment\\n\\nDay 4 (2026-12-18):\\n- 0.5 h: Introduction to Redux core concepts store actions and reducers\\n- 0.5 h: Practical exercises connecting Redux to a simple component\\n- 0.5 h: Review Redux data flow and self-assessment\\n\\nDay 5 (2026-12-19):\\n- 0.5 h: Comprehensive final revision of Hooks Routing and Redux\\n- 0.5 h: Integrated practical exercise combining all three topics\\n- 0.5 h: Final self-assessment and summary of learning objectives\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4101/api/plans/confirm",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4101",
+          "path": [
+            "api",
+            "plans",
+            "confirm"
+          ]
+        }
+      }
+    },
+    {
+      "name": "11. Invalid goalId",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"goalId\": \"not-an-id\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4101/api/plans/preview",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4101",
+          "path": [
+            "api",
+            "plans",
+            "preview"
+          ]
+        }
+      }
+    },
+    {
+      "name": "12. Unknown (well-formed) goalId",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"goalId\": \"64b000000000000000000000\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4101/api/plans/preview",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4101",
+          "path": [
+            "api",
+            "plans",
+            "preview"
+          ]
+        }
+      }
+    },
+    {
+      "name": "13. Confirm with blank generatedPlan",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"goalId\": \"6b20eaaf492de747732e7ae8\",\n  \"goalVersion\": \"2026-12-15T07:22:23.242Z\",\n  \"generatedPlan\": \"   \"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4101/api/plans/confirm",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4101",
+          "path": [
+            "api",
+            "plans",
+            "confirm"
+          ]
+        }
+      }
+    },
+    {
+      "name": "14. Confirm with generatedPlan over 50,000 characters",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"goalId\": \"6b20eaaf492de747732e7ae8\",\n  \"goalVersion\": \"2026-12-15T07:22:23.242Z\",\n  \"generatedPlan\": \"<50001 x characters, abbreviated here>\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4101/api/plans/confirm",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4101",
+          "path": [
+            "api",
+            "plans",
+            "confirm"
+          ]
+        }
+      }
+    },
+    {
+      "name": "15. Retired coupled route /api/plans/generate",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"goalId\": \"6b20eaaf492de747732e7ae8\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4101/api/plans/generate",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4101",
+          "path": [
+            "api",
+            "plans",
+            "generate"
+          ]
+        }
+      }
+    },
+    {
+      "name": "16. Provider failure (second instance, invalid API key)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"goalId\": \"6b20eaaf492de747732e7ae8\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4191/api/plans/preview",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4191",
+          "path": [
+            "api",
+            "plans",
+            "preview"
+          ]
+        }
+      }
+    },
+    {
+      "name": "17. Database unavailable (private mongod stopped)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"goalId\": \"6b20eaaf492de747732e7ae8\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4101/api/plans/preview",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4101",
+          "path": [
+            "api",
+            "plans",
+            "preview"
+          ]
+        }
+      }
+    },
+    {
+      "name": "18. Database back (mongod restarted)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:4101/api/plans",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4101",
+          "path": [
+            "api",
+            "plans"
+          ]
+        }
+      }
+    }
+  ]
+}
