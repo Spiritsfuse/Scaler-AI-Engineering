@@ -1,0 +1,488 @@
+{
+  "info": {
+    "name": "Week 3 / 03 Persistent AI conversation history: live run",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Fresh ID, first turn",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"demo-chat-1\",\n  \"prompt\": \"My preferred language is JavaScript. Please remember it.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4203/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4203",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Second turn, same ID",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"demo-chat-1\",\n  \"prompt\": \"Show me a tiny closure example in my preferred language.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4203/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4203",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. After backend restart, same ID",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"demo-chat-1\",\n  \"prompt\": \"What is my preferred language?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4203/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4203",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. Different ID has no context",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"demo-chat-2\",\n  \"prompt\": \"What is my preferred language?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4203/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4203",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. Second conversation, own context",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"demo-chat-2\",\n  \"prompt\": \"My preferred language is Python. Remember it, and tell me which language I prefer.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4203/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4203",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6. List conversations",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:4203/api/conversations",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4203",
+          "path": [
+            "api",
+            "conversations"
+          ]
+        }
+      }
+    },
+    {
+      "name": "7. Read messages of an existing conversation",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:4203/api/conversations/demo-chat-1/messages",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4203",
+          "path": [
+            "api",
+            "conversations",
+            "demo-chat-1",
+            "messages"
+          ]
+        }
+      }
+    },
+    {
+      "name": "8. Unknown conversation",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:4203/api/conversations/does-not-exist/messages",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4203",
+          "path": [
+            "api",
+            "conversations",
+            "does-not-exist",
+            "messages"
+          ]
+        }
+      }
+    },
+    {
+      "name": "9. Invalid ID on GET",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:4203/api/conversations/bad.id!/messages",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4203",
+          "path": [
+            "api",
+            "conversations",
+            "bad.id!",
+            "messages"
+          ]
+        }
+      }
+    },
+    {
+      "name": "10. Invalid ID on POST",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"bad id!\",\n  \"prompt\": \"hello\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4203/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4203",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "11. Empty prompt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"demo-chat-1\",\n  \"prompt\": \"   \"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4203/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4203",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "12. Provider failure (invalid key)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"demo-chat-1\",\n  \"prompt\": \"This turn must not be stored.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4204/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4204",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "13. Database unavailable: chat",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"demo-chat-1\",\n  \"prompt\": \"Is the database up?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4203/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4203",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "14. Database unavailable: list",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:4203/api/conversations",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4203",
+          "path": [
+            "api",
+            "conversations"
+          ]
+        }
+      }
+    },
+    {
+      "name": "15. Database unavailable: health still ok",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:4203/health",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4203",
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "16. Recovery after mongod restart: read",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:4203/api/conversations/demo-chat-1/messages",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4203",
+          "path": [
+            "api",
+            "conversations",
+            "demo-chat-1",
+            "messages"
+          ]
+        }
+      }
+    },
+    {
+      "name": "17. Recovery after mongod restart: chat",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"demo-chat-1\",\n  \"prompt\": \"Remind me which language I prefer, in five words.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4203/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4203",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    }
+  ]
+}

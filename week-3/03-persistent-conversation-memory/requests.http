@@ -1,0 +1,82 @@
+# VS Code REST Client (humao.rest-client). Start MongoDB and the server first: npm start
+@baseUrl = http://localhost:4203
+
+### 1. Fresh ID, first turn (expect 200; 1 conversation + 2 messages)
+# @name freshFirstTurn
+POST {{baseUrl}}/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "demo-chat-1", "prompt": "My preferred language is JavaScript. Please remember it." }
+
+### 2. Second turn, same ID (expect 200; 4 messages, title unchanged)
+# @name secondTurn
+POST {{baseUrl}}/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "demo-chat-1", "prompt": "Show me a tiny closure example in my preferred language." }
+
+### 3. After restarting the backend, reuse the ID (expect 200; answer uses the stored history)
+# @name afterRestart
+POST {{baseUrl}}/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "demo-chat-1", "prompt": "What is my preferred language?" }
+
+### 4. Different ID (expect 200; model does not know the language)
+# @name differentId
+POST {{baseUrl}}/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "demo-chat-2", "prompt": "What is my preferred language?" }
+
+### 5. Second conversation keeps its own context
+# @name secondConversation
+POST {{baseUrl}}/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "demo-chat-2", "prompt": "My preferred language is Python. Remember it, and tell me which language I prefer." }
+
+### 6. List conversations (expect 200; latest updated first)
+# @name listConversations
+GET {{baseUrl}}/api/conversations
+
+### 7. Read an existing conversation (expect 200; chronological)
+# @name readMessages
+GET {{baseUrl}}/api/conversations/demo-chat-1/messages
+
+### 8. Unknown conversation (expect 404)
+# @name unknownConversation
+GET {{baseUrl}}/api/conversations/does-not-exist/messages
+
+### 9. Invalid ID on GET (expect 400)
+# @name invalidIdGet
+GET {{baseUrl}}/api/conversations/bad.id!/messages
+
+### 10. Invalid ID on POST (expect 400)
+# @name invalidIdPost
+POST {{baseUrl}}/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "bad id!", "prompt": "hello" }
+
+### 11. Empty prompt (expect 400)
+# @name emptyPrompt
+POST {{baseUrl}}/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "demo-chat-1", "prompt": "   " }
+
+### 12. Provider failure (expect 502; DB counts unchanged). Needs a second server:
+###     PowerShell: $env:PORT="4204"; $env:GEMINI_API_KEY="invalid-key-for-failure-demo"; npm start
+# @name providerFailure
+POST http://localhost:4204/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "demo-chat-1", "prompt": "This turn must not be stored." }
+
+### 13. Database unavailable (expect 500): stop mongod while the server runs, then send any of the requests above
+# @name databaseDown
+POST {{baseUrl}}/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "demo-chat-1", "prompt": "Is the database up?" }
