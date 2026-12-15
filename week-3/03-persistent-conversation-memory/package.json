@@ -1,0 +1,25 @@
+{
+  "name": "w3-03-persistent-conversation-memory",
+  "version": "1.0.0",
+  "description": "Week 3 / Assignment 03 - MongoDB-backed AI conversation history (Express + Mongoose + LangChain ChatGoogle)",
+  "type": "module",
+  "main": "src/server.js",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" },
+  "author": "Dhruv Sharma (https://github.com/spiritsfuse)",
+  "license": "MIT",
+  "dependencies": {
+    "@langchain/core": "^1.5.2",
+    "@langchain/google": "^0.2.18",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "langchain": "^1.6.10",
+    "mongoose": "^8.9.0",
+    "zod": "^4.6.7"
+  }
+}

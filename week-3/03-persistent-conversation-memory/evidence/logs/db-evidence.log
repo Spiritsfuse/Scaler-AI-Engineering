@@ -1,0 +1,157 @@
+
+===== 2026-12-15T07:19:50.624Z  BEFORE phase 1 (empty database) =====
+counts: conversations=0 messages=0
+conversations (updatedAt desc):
+messages (conversationId, createdAt, _id):
+
+===== 2026-12-15T07:20:02.863Z  AFTER scenario 1: fresh id demo-chat-1, first turn (expect 1 conversation, 2 messages) =====
+counts: conversations=0 messages=0
+conversations (updatedAt desc):
+messages (conversationId, createdAt, _id):
+
+===== 2026-12-15T07:20:10.720Z  AFTER scenario 2: second turn on demo-chat-1 (expect 1 conversation, 4 messages, title unchanged) =====
+counts: conversations=1 messages=2
+conversations (updatedAt desc):
+  {"_id":"demo-chat-1","createdAt":"2026-12-15T07:20:09.204Z","title":"Show me a tiny closure example in my preferred language.","updatedAt":"2026-12-15T07:20:09.204Z"}
+messages (conversationId, createdAt, _id):
+  {"_id":"6b20ea29653a5ccfadec2bc4","conversationId":"demo-chat-1","role":"user","content":"Show me a tiny closure example in my preferred language.","createdAt":"2026-12-15T07:20:09.204Z","updatedAt":"2026-12-15T07:20:09.204Z"}
+  {"_id":"6b20ea29653a5ccfadec2bc5","conversationId":"demo-chat-1","role":"assistant","content":"You haven't told me your preferred language yet! Please let me know which programming language you would like to use, and I will gladly show you a tiny closure example.","createdAt":"2026-12-15T07:20:09.205Z","updatedAt":"2026-12-15T07:20:09.205Z"}
+=== NOTE: first run of phase 1 hit Gemini free-tier quota (429); database dropped, phase 1 re-run ===
+
+===== 2026-12-15T07:21:33.397Z  BEFORE phase 1 (empty database) =====
+counts: conversations=0 messages=0
+conversations (updatedAt desc):
+messages (conversationId, createdAt, _id):
+
+===== 2026-12-15T07:21:36.507Z  AFTER scenario 1: fresh id demo-chat-1, first turn (expect 1 conversation, 2 messages) =====
+counts: conversations=1 messages=2
+conversations (updatedAt desc):
+  {"_id":"demo-chat-1","createdAt":"2026-12-15T07:21:34.984Z","title":"My preferred language is JavaScript. Please remember it.","updatedAt":"2026-12-15T07:21:34.984Z"}
+messages (conversationId, createdAt, _id):
+  {"_id":"6b20ea7e653a5ccfadec2bcb","conversationId":"demo-chat-1","role":"user","content":"My preferred language is JavaScript. Please remember it.","createdAt":"2026-12-15T07:21:34.984Z","updatedAt":"2026-12-15T07:21:34.984Z"}
+  {"_id":"6b20ea7e653a5ccfadec2bcc","conversationId":"demo-chat-1","role":"assistant","content":"Got it! I have remembered that your preferred language is JavaScript. \n\nWhenever you are ready, just let me know what you would like to learn or practice next!","createdAt":"2026-12-15T07:21:34.985Z","updatedAt":"2026-12-15T07:21:34.985Z"}
+
+===== 2026-12-15T07:21:39.114Z  AFTER scenario 2: second turn on demo-chat-1 (expect 1 conversation, 4 messages, title unchanged) =====
+counts: conversations=1 messages=4
+conversations (updatedAt desc):
+  {"_id":"demo-chat-1","createdAt":"2026-12-15T07:21:34.984Z","title":"My preferred language is JavaScript. Please remember it.","updatedAt":"2026-12-15T07:21:37.608Z"}
+messages (conversationId, createdAt, _id):
+  {"_id":"6b20ea7e653a5ccfadec2bcb","conversationId":"demo-chat-1","role":"user","content":"My preferred language is JavaScript. Please remember it.","createdAt":"2026-12-15T07:21:34.984Z","updatedAt":"2026-12-15T07:21:34.984Z"}
+  {"_id":"6b20ea7e653a5ccfadec2bcc","conversationId":"demo-chat-1","role":"assistant","content":"Got it! I have remembered that your preferred language is JavaScript. \n\nWhenever you are ready, just let me know what you would like to learn or practice next!","createdAt":"2026-12-15T07:21:34.985Z","updatedAt":"2026-12-15T07:21:34.985Z"}
+  {"_id":"6b20ea81653a5ccfadec2bd2","conversationId":"demo-chat-1","role":"user","content":"Show me a tiny closure example in my preferred language.","createdAt":"2026-12-15T07:21:37.608Z","updatedAt":"2026-12-15T07:21:37.608Z"}
+  {"_id":"6b20ea81653a5ccfadec2bd3","conversationId":"demo-chat-1","role":"assistant","content":"Here is a tiny closure example in JavaScript:\n\n```javascript\nfunction createGreeter(name) {\n  return function() {\n    console.log(\"Hello, \" + name);\n  };\n}\n\nconst sayHello = createGreeter(\"Alice\");\nsayHello(); // Prints: Hello, Alice\n```\n\nIn this example, the inner function remembers the `name` variable from the outer `createGreeter` function, even after `createGreeter` has finished running. That memory is what we call a closure!","createdAt":"2026-12-15T07:21:37.609Z","updatedAt":"2026-12-15T07:21:37.609Z"}
+
+===== 2026-12-15T07:21:49.813Z  BEFORE phase 2 (backend was just restarted; database untouched) =====
+counts: conversations=1 messages=4
+conversations (updatedAt desc):
+  {"_id":"demo-chat-1","createdAt":"2026-12-15T07:21:34.984Z","title":"My preferred language is JavaScript. Please remember it.","updatedAt":"2026-12-15T07:21:37.608Z"}
+messages (conversationId, createdAt, _id):
+  {"_id":"6b20ea7e653a5ccfadec2bcb","conversationId":"demo-chat-1","role":"user","content":"My preferred language is JavaScript. Please remember it.","createdAt":"2026-12-15T07:21:34.984Z","updatedAt":"2026-12-15T07:21:34.984Z"}
+  {"_id":"6b20ea7e653a5ccfadec2bcc","conversationId":"demo-chat-1","role":"assistant","content":"Got it! I have remembered that your preferred language is JavaScript. \n\nWhenever you are ready, just let me know what you would like to learn or practice next!","createdAt":"2026-12-15T07:21:34.985Z","updatedAt":"2026-12-15T07:21:34.985Z"}
+  {"_id":"6b20ea81653a5ccfadec2bd2","conversationId":"demo-chat-1","role":"user","content":"Show me a tiny closure example in my preferred language.","createdAt":"2026-12-15T07:21:37.608Z","updatedAt":"2026-12-15T07:21:37.608Z"}
+  {"_id":"6b20ea81653a5ccfadec2bd3","conversationId":"demo-chat-1","role":"assistant","content":"Here is a tiny closure example in JavaScript:\n\n```javascript\nfunction createGreeter(name) {\n  return function() {\n    console.log(\"Hello, \" + name);\n  };\n}\n\nconst sayHello = createGreeter(\"Alice\");\nsayHello(); // Prints: Hello, Alice\n```\n\nIn this example, the inner function remembers the `name` variable from the outer `createGreeter` function, even after `createGreeter` has finished running. That memory is what we call a closure!","createdAt":"2026-12-15T07:21:37.609Z","updatedAt":"2026-12-15T07:21:37.609Z"}
+
+===== 2026-12-15T07:21:57.497Z  AFTER scenarios 3-5: restart reuse, other id, second conversation =====
+counts: conversations=2 messages=10
+conversations (updatedAt desc):
+  {"_id":"demo-chat-2","createdAt":"2026-12-15T07:21:53.659Z","title":"What is my preferred language?","updatedAt":"2026-12-15T07:21:55.987Z"}
+  {"_id":"demo-chat-1","createdAt":"2026-12-15T07:21:34.984Z","title":"My preferred language is JavaScript. Please remember it.","updatedAt":"2026-12-15T07:21:51.261Z"}
+messages (conversationId, createdAt, _id):
+  {"_id":"6b20ea7e653a5ccfadec2bcb","conversationId":"demo-chat-1","role":"user","content":"My preferred language is JavaScript. Please remember it.","createdAt":"2026-12-15T07:21:34.984Z","updatedAt":"2026-12-15T07:21:34.984Z"}
+  {"_id":"6b20ea7e653a5ccfadec2bcc","conversationId":"demo-chat-1","role":"assistant","content":"Got it! I have remembered that your preferred language is JavaScript. \n\nWhenever you are ready, just let me know what you would like to learn or practice next!","createdAt":"2026-12-15T07:21:34.985Z","updatedAt":"2026-12-15T07:21:34.985Z"}
+  {"_id":"6b20ea81653a5ccfadec2bd2","conversationId":"demo-chat-1","role":"user","content":"Show me a tiny closure example in my preferred language.","createdAt":"2026-12-15T07:21:37.608Z","updatedAt":"2026-12-15T07:21:37.608Z"}
+  {"_id":"6b20ea81653a5ccfadec2bd3","conversationId":"demo-chat-1","role":"assistant","content":"Here is a tiny closure example in JavaScript:\n\n```javascript\nfunction createGreeter(name) {\n  return function() {\n    console.log(\"Hello, \" + name);\n  };\n}\n\nconst sayHello = createGreeter(\"Alice\");\nsayHello(); // Prints: Hello, Alice\n```\n\nIn this example, the inner function remembers the `name` variable from the outer `createGreeter` function, even after `createGreeter` has finished running. That memory is what we call a closure!","createdAt":"2026-12-15T07:21:37.609Z","updatedAt":"2026-12-15T07:21:37.609Z"}
+  {"_id":"6b20ea8f33fb43199d169767","conversationId":"demo-chat-1","role":"user","content":"What is my preferred language?","createdAt":"2026-12-15T07:21:51.261Z","updatedAt":"2026-12-15T07:21:51.261Z"}
+  {"_id":"6b20ea8f33fb43199d169768","conversationId":"demo-chat-1","role":"assistant","content":"Your preferred language is JavaScript.","createdAt":"2026-12-15T07:21:51.262Z","updatedAt":"2026-12-15T07:21:51.262Z"}
+  {"_id":"6b20ea9133fb43199d16976e","conversationId":"demo-chat-2","role":"user","content":"What is my preferred language?","createdAt":"2026-12-15T07:21:53.659Z","updatedAt":"2026-12-15T07:21:53.659Z"}
+  {"_id":"6b20ea9133fb43199d16976f","conversationId":"demo-chat-2","role":"assistant","content":"You have not told me your preferred language yet!","createdAt":"2026-12-15T07:21:53.660Z","updatedAt":"2026-12-15T07:21:53.660Z"}
+  {"_id":"6b20ea9333fb43199d169775","conversationId":"demo-chat-2","role":"user","content":"My preferred language is Python. Remember it, and tell me which language I prefer.","createdAt":"2026-12-15T07:21:55.987Z","updatedAt":"2026-12-15T07:21:55.987Z"}
+  {"_id":"6b20ea9333fb43199d169776","conversationId":"demo-chat-2","role":"assistant","content":"Your preferred language is Python!","createdAt":"2026-12-15T07:21:55.988Z","updatedAt":"2026-12-15T07:21:55.988Z"}
+
+===== 2026-12-15T07:22:06.577Z  AFTER the 400 scenarios (counts before: {"conversations":2,"messages":10}, after: {"conversations":2,"messages":10}) =====
+counts: conversations=2 messages=10
+conversations (updatedAt desc):
+  {"_id":"demo-chat-2","createdAt":"2026-12-15T07:21:53.659Z","title":"What is my preferred language?","updatedAt":"2026-12-15T07:21:55.987Z"}
+  {"_id":"demo-chat-1","createdAt":"2026-12-15T07:21:34.984Z","title":"My preferred language is JavaScript. Please remember it.","updatedAt":"2026-12-15T07:21:51.261Z"}
+messages (conversationId, createdAt, _id):
+  {"_id":"6b20ea7e653a5ccfadec2bcb","conversationId":"demo-chat-1","role":"user","content":"My preferred language is JavaScript. Please remember it.","createdAt":"2026-12-15T07:21:34.984Z","updatedAt":"2026-12-15T07:21:34.984Z"}
+  {"_id":"6b20ea7e653a5ccfadec2bcc","conversationId":"demo-chat-1","role":"assistant","content":"Got it! I have remembered that your preferred language is JavaScript. \n\nWhenever you are ready, just let me know what you would like to learn or practice next!","createdAt":"2026-12-15T07:21:34.985Z","updatedAt":"2026-12-15T07:21:34.985Z"}
+  {"_id":"6b20ea81653a5ccfadec2bd2","conversationId":"demo-chat-1","role":"user","content":"Show me a tiny closure example in my preferred language.","createdAt":"2026-12-15T07:21:37.608Z","updatedAt":"2026-12-15T07:21:37.608Z"}
+  {"_id":"6b20ea81653a5ccfadec2bd3","conversationId":"demo-chat-1","role":"assistant","content":"Here is a tiny closure example in JavaScript:\n\n```javascript\nfunction createGreeter(name) {\n  return function() {\n    console.log(\"Hello, \" + name);\n  };\n}\n\nconst sayHello = createGreeter(\"Alice\");\nsayHello(); // Prints: Hello, Alice\n```\n\nIn this example, the inner function remembers the `name` variable from the outer `createGreeter` function, even after `createGreeter` has finished running. That memory is what we call a closure!","createdAt":"2026-12-15T07:21:37.609Z","updatedAt":"2026-12-15T07:21:37.609Z"}
+  {"_id":"6b20ea8f33fb43199d169767","conversationId":"demo-chat-1","role":"user","content":"What is my preferred language?","createdAt":"2026-12-15T07:21:51.261Z","updatedAt":"2026-12-15T07:21:51.261Z"}
+  {"_id":"6b20ea8f33fb43199d169768","conversationId":"demo-chat-1","role":"assistant","content":"Your preferred language is JavaScript.","createdAt":"2026-12-15T07:21:51.262Z","updatedAt":"2026-12-15T07:21:51.262Z"}
+  {"_id":"6b20ea9133fb43199d16976e","conversationId":"demo-chat-2","role":"user","content":"What is my preferred language?","createdAt":"2026-12-15T07:21:53.659Z","updatedAt":"2026-12-15T07:21:53.659Z"}
+  {"_id":"6b20ea9133fb43199d16976f","conversationId":"demo-chat-2","role":"assistant","content":"You have not told me your preferred language yet!","createdAt":"2026-12-15T07:21:53.660Z","updatedAt":"2026-12-15T07:21:53.660Z"}
+  {"_id":"6b20ea9333fb43199d169775","conversationId":"demo-chat-2","role":"user","content":"My preferred language is Python. Remember it, and tell me which language I prefer.","createdAt":"2026-12-15T07:21:55.987Z","updatedAt":"2026-12-15T07:21:55.987Z"}
+  {"_id":"6b20ea9333fb43199d169776","conversationId":"demo-chat-2","role":"assistant","content":"Your preferred language is Python!","createdAt":"2026-12-15T07:21:55.988Z","updatedAt":"2026-12-15T07:21:55.988Z"}
+
+===== 2026-12-15T07:22:14.056Z  BEFORE provider failure (server on 4204 has an invalid API key) =====
+counts: conversations=2 messages=10
+conversations (updatedAt desc):
+  {"_id":"demo-chat-2","createdAt":"2026-12-15T07:21:53.659Z","title":"What is my preferred language?","updatedAt":"2026-12-15T07:21:55.987Z"}
+  {"_id":"demo-chat-1","createdAt":"2026-12-15T07:21:34.984Z","title":"My preferred language is JavaScript. Please remember it.","updatedAt":"2026-12-15T07:21:51.261Z"}
+messages (conversationId, createdAt, _id):
+  {"_id":"6b20ea7e653a5ccfadec2bcb","conversationId":"demo-chat-1","role":"user","content":"My preferred language is JavaScript. Please remember it.","createdAt":"2026-12-15T07:21:34.984Z","updatedAt":"2026-12-15T07:21:34.984Z"}
+  {"_id":"6b20ea7e653a5ccfadec2bcc","conversationId":"demo-chat-1","role":"assistant","content":"Got it! I have remembered that your preferred language is JavaScript. \n\nWhenever you are ready, just let me know what you would like to learn or practice next!","createdAt":"2026-12-15T07:21:34.985Z","updatedAt":"2026-12-15T07:21:34.985Z"}
+  {"_id":"6b20ea81653a5ccfadec2bd2","conversationId":"demo-chat-1","role":"user","content":"Show me a tiny closure example in my preferred language.","createdAt":"2026-12-15T07:21:37.608Z","updatedAt":"2026-12-15T07:21:37.608Z"}
+  {"_id":"6b20ea81653a5ccfadec2bd3","conversationId":"demo-chat-1","role":"assistant","content":"Here is a tiny closure example in JavaScript:\n\n```javascript\nfunction createGreeter(name) {\n  return function() {\n    console.log(\"Hello, \" + name);\n  };\n}\n\nconst sayHello = createGreeter(\"Alice\");\nsayHello(); // Prints: Hello, Alice\n```\n\nIn this example, the inner function remembers the `name` variable from the outer `createGreeter` function, even after `createGreeter` has finished running. That memory is what we call a closure!","createdAt":"2026-12-15T07:21:37.609Z","updatedAt":"2026-12-15T07:21:37.609Z"}
+  {"_id":"6b20ea8f33fb43199d169767","conversationId":"demo-chat-1","role":"user","content":"What is my preferred language?","createdAt":"2026-12-15T07:21:51.261Z","updatedAt":"2026-12-15T07:21:51.261Z"}
+  {"_id":"6b20ea8f33fb43199d169768","conversationId":"demo-chat-1","role":"assistant","content":"Your preferred language is JavaScript.","createdAt":"2026-12-15T07:21:51.262Z","updatedAt":"2026-12-15T07:21:51.262Z"}
+  {"_id":"6b20ea9133fb43199d16976e","conversationId":"demo-chat-2","role":"user","content":"What is my preferred language?","createdAt":"2026-12-15T07:21:53.659Z","updatedAt":"2026-12-15T07:21:53.659Z"}
+  {"_id":"6b20ea9133fb43199d16976f","conversationId":"demo-chat-2","role":"assistant","content":"You have not told me your preferred language yet!","createdAt":"2026-12-15T07:21:53.660Z","updatedAt":"2026-12-15T07:21:53.660Z"}
+  {"_id":"6b20ea9333fb43199d169775","conversationId":"demo-chat-2","role":"user","content":"My preferred language is Python. Remember it, and tell me which language I prefer.","createdAt":"2026-12-15T07:21:55.987Z","updatedAt":"2026-12-15T07:21:55.987Z"}
+  {"_id":"6b20ea9333fb43199d169776","conversationId":"demo-chat-2","role":"assistant","content":"Your preferred language is Python!","createdAt":"2026-12-15T07:21:55.988Z","updatedAt":"2026-12-15T07:21:55.988Z"}
+
+===== 2026-12-15T07:22:16.020Z  AFTER provider failure (counts must equal the BEFORE snapshot) =====
+counts: conversations=2 messages=10
+conversations (updatedAt desc):
+  {"_id":"demo-chat-2","createdAt":"2026-12-15T07:21:53.659Z","title":"What is my preferred language?","updatedAt":"2026-12-15T07:21:55.987Z"}
+  {"_id":"demo-chat-1","createdAt":"2026-12-15T07:21:34.984Z","title":"My preferred language is JavaScript. Please remember it.","updatedAt":"2026-12-15T07:21:51.261Z"}
+messages (conversationId, createdAt, _id):
+  {"_id":"6b20ea7e653a5ccfadec2bcb","conversationId":"demo-chat-1","role":"user","content":"My preferred language is JavaScript. Please remember it.","createdAt":"2026-12-15T07:21:34.984Z","updatedAt":"2026-12-15T07:21:34.984Z"}
+  {"_id":"6b20ea7e653a5ccfadec2bcc","conversationId":"demo-chat-1","role":"assistant","content":"Got it! I have remembered that your preferred language is JavaScript. \n\nWhenever you are ready, just let me know what you would like to learn or practice next!","createdAt":"2026-12-15T07:21:34.985Z","updatedAt":"2026-12-15T07:21:34.985Z"}
+  {"_id":"6b20ea81653a5ccfadec2bd2","conversationId":"demo-chat-1","role":"user","content":"Show me a tiny closure example in my preferred language.","createdAt":"2026-12-15T07:21:37.608Z","updatedAt":"2026-12-15T07:21:37.608Z"}
+  {"_id":"6b20ea81653a5ccfadec2bd3","conversationId":"demo-chat-1","role":"assistant","content":"Here is a tiny closure example in JavaScript:\n\n```javascript\nfunction createGreeter(name) {\n  return function() {\n    console.log(\"Hello, \" + name);\n  };\n}\n\nconst sayHello = createGreeter(\"Alice\");\nsayHello(); // Prints: Hello, Alice\n```\n\nIn this example, the inner function remembers the `name` variable from the outer `createGreeter` function, even after `createGreeter` has finished running. That memory is what we call a closure!","createdAt":"2026-12-15T07:21:37.609Z","updatedAt":"2026-12-15T07:21:37.609Z"}
+  {"_id":"6b20ea8f33fb43199d169767","conversationId":"demo-chat-1","role":"user","content":"What is my preferred language?","createdAt":"2026-12-15T07:21:51.261Z","updatedAt":"2026-12-15T07:21:51.261Z"}
+  {"_id":"6b20ea8f33fb43199d169768","conversationId":"demo-chat-1","role":"assistant","content":"Your preferred language is JavaScript.","createdAt":"2026-12-15T07:21:51.262Z","updatedAt":"2026-12-15T07:21:51.262Z"}
+  {"_id":"6b20ea9133fb43199d16976e","conversationId":"demo-chat-2","role":"user","content":"What is my preferred language?","createdAt":"2026-12-15T07:21:53.659Z","updatedAt":"2026-12-15T07:21:53.659Z"}
+  {"_id":"6b20ea9133fb43199d16976f","conversationId":"demo-chat-2","role":"assistant","content":"You have not told me your preferred language yet!","createdAt":"2026-12-15T07:21:53.660Z","updatedAt":"2026-12-15T07:21:53.660Z"}
+  {"_id":"6b20ea9333fb43199d169775","conversationId":"demo-chat-2","role":"user","content":"My preferred language is Python. Remember it, and tell me which language I prefer.","createdAt":"2026-12-15T07:21:55.987Z","updatedAt":"2026-12-15T07:21:55.987Z"}
+  {"_id":"6b20ea9333fb43199d169776","conversationId":"demo-chat-2","role":"assistant","content":"Your preferred language is Python!","createdAt":"2026-12-15T07:21:55.988Z","updatedAt":"2026-12-15T07:21:55.988Z"}
+
+===== 2026-12-15T07:23:09.218Z  AFTER recovery (server kept running, mongod restarted) =====
+counts: conversations=2 messages=10
+conversations (updatedAt desc):
+  {"_id":"demo-chat-2","createdAt":"2026-12-15T07:21:53.659Z","title":"What is my preferred language?","updatedAt":"2026-12-15T07:21:55.987Z"}
+  {"_id":"demo-chat-1","createdAt":"2026-12-15T07:21:34.984Z","title":"My preferred language is JavaScript. Please remember it.","updatedAt":"2026-12-15T07:21:51.261Z"}
+messages (conversationId, createdAt, _id):
+  {"_id":"6b20ea7e653a5ccfadec2bcb","conversationId":"demo-chat-1","role":"user","content":"My preferred language is JavaScript. Please remember it.","createdAt":"2026-12-15T07:21:34.984Z","updatedAt":"2026-12-15T07:21:34.984Z"}
+  {"_id":"6b20ea7e653a5ccfadec2bcc","conversationId":"demo-chat-1","role":"assistant","content":"Got it! I have remembered that your preferred language is JavaScript. \n\nWhenever you are ready, just let me know what you would like to learn or practice next!","createdAt":"2026-12-15T07:21:34.985Z","updatedAt":"2026-12-15T07:21:34.985Z"}
+  {"_id":"6b20ea81653a5ccfadec2bd2","conversationId":"demo-chat-1","role":"user","content":"Show me a tiny closure example in my preferred language.","createdAt":"2026-12-15T07:21:37.608Z","updatedAt":"2026-12-15T07:21:37.608Z"}
+  {"_id":"6b20ea81653a5ccfadec2bd3","conversationId":"demo-chat-1","role":"assistant","content":"Here is a tiny closure example in JavaScript:\n\n```javascript\nfunction createGreeter(name) {\n  return function() {\n    console.log(\"Hello, \" + name);\n  };\n}\n\nconst sayHello = createGreeter(\"Alice\");\nsayHello(); // Prints: Hello, Alice\n```\n\nIn this example, the inner function remembers the `name` variable from the outer `createGreeter` function, even after `createGreeter` has finished running. That memory is what we call a closure!","createdAt":"2026-12-15T07:21:37.609Z","updatedAt":"2026-12-15T07:21:37.609Z"}
+  {"_id":"6b20ea8f33fb43199d169767","conversationId":"demo-chat-1","role":"user","content":"What is my preferred language?","createdAt":"2026-12-15T07:21:51.261Z","updatedAt":"2026-12-15T07:21:51.261Z"}
+  {"_id":"6b20ea8f33fb43199d169768","conversationId":"demo-chat-1","role":"assistant","content":"Your preferred language is JavaScript.","createdAt":"2026-12-15T07:21:51.262Z","updatedAt":"2026-12-15T07:21:51.262Z"}
+  {"_id":"6b20ea9133fb43199d16976e","conversationId":"demo-chat-2","role":"user","content":"What is my preferred language?","createdAt":"2026-12-15T07:21:53.659Z","updatedAt":"2026-12-15T07:21:53.659Z"}
+  {"_id":"6b20ea9133fb43199d16976f","conversationId":"demo-chat-2","role":"assistant","content":"You have not told me your preferred language yet!","createdAt":"2026-12-15T07:21:53.660Z","updatedAt":"2026-12-15T07:21:53.660Z"}
+  {"_id":"6b20ea9333fb43199d169775","conversationId":"demo-chat-2","role":"user","content":"My preferred language is Python. Remember it, and tell me which language I prefer.","createdAt":"2026-12-15T07:21:55.987Z","updatedAt":"2026-12-15T07:21:55.987Z"}
+  {"_id":"6b20ea9333fb43199d169776","conversationId":"demo-chat-2","role":"assistant","content":"Your preferred language is Python!","createdAt":"2026-12-15T07:21:55.988Z","updatedAt":"2026-12-15T07:21:55.988Z"}
+=== NOTE: phase 5 chat hit Gemini free-tier quota (429 -> 502); items 16-17 discarded from live-run.json, phase 5 re-run below (first attempt kept in this log) ===
+
+===== 2026-12-15T07:24:28.365Z  AFTER recovery (server kept running, mongod restarted) =====
+counts: conversations=2 messages=12
+conversations (updatedAt desc):
+  {"_id":"demo-chat-1","createdAt":"2026-12-15T07:21:34.984Z","title":"My preferred language is JavaScript. Please remember it.","updatedAt":"2026-12-15T07:24:26.814Z"}
+  {"_id":"demo-chat-2","createdAt":"2026-12-15T07:21:53.659Z","title":"What is my preferred language?","updatedAt":"2026-12-15T07:21:55.987Z"}
+messages (conversationId, createdAt, _id):
+  {"_id":"6b20ea7e653a5ccfadec2bcb","conversationId":"demo-chat-1","role":"user","content":"My preferred language is JavaScript. Please remember it.","createdAt":"2026-12-15T07:21:34.984Z","updatedAt":"2026-12-15T07:21:34.984Z"}
+  {"_id":"6b20ea7e653a5ccfadec2bcc","conversationId":"demo-chat-1","role":"assistant","content":"Got it! I have remembered that your preferred language is JavaScript. \n\nWhenever you are ready, just let me know what you would like to learn or practice next!","createdAt":"2026-12-15T07:21:34.985Z","updatedAt":"2026-12-15T07:21:34.985Z"}
+  {"_id":"6b20ea81653a5ccfadec2bd2","conversationId":"demo-chat-1","role":"user","content":"Show me a tiny closure example in my preferred language.","createdAt":"2026-12-15T07:21:37.608Z","updatedAt":"2026-12-15T07:21:37.608Z"}
+  {"_id":"6b20ea81653a5ccfadec2bd3","conversationId":"demo-chat-1","role":"assistant","content":"Here is a tiny closure example in JavaScript:\n\n```javascript\nfunction createGreeter(name) {\n  return function() {\n    console.log(\"Hello, \" + name);\n  };\n}\n\nconst sayHello = createGreeter(\"Alice\");\nsayHello(); // Prints: Hello, Alice\n```\n\nIn this example, the inner function remembers the `name` variable from the outer `createGreeter` function, even after `createGreeter` has finished running. That memory is what we call a closure!","createdAt":"2026-12-15T07:21:37.609Z","updatedAt":"2026-12-15T07:21:37.609Z"}
+  {"_id":"6b20ea8f33fb43199d169767","conversationId":"demo-chat-1","role":"user","content":"What is my preferred language?","createdAt":"2026-12-15T07:21:51.261Z","updatedAt":"2026-12-15T07:21:51.261Z"}
+  {"_id":"6b20ea8f33fb43199d169768","conversationId":"demo-chat-1","role":"assistant","content":"Your preferred language is JavaScript.","createdAt":"2026-12-15T07:21:51.262Z","updatedAt":"2026-12-15T07:21:51.262Z"}
+  {"_id":"6b20eb2a33fb43199d169788","conversationId":"demo-chat-1","role":"user","content":"Remind me which language I prefer, in five words.","createdAt":"2026-12-15T07:24:26.814Z","updatedAt":"2026-12-15T07:24:26.814Z"}
+  {"_id":"6b20eb2a33fb43199d169789","conversationId":"demo-chat-1","role":"assistant","content":"You prefer the JavaScript language.","createdAt":"2026-12-15T07:24:26.815Z","updatedAt":"2026-12-15T07:24:26.815Z"}
+  {"_id":"6b20ea9133fb43199d16976e","conversationId":"demo-chat-2","role":"user","content":"What is my preferred language?","createdAt":"2026-12-15T07:21:53.659Z","updatedAt":"2026-12-15T07:21:53.659Z"}
+  {"_id":"6b20ea9133fb43199d16976f","conversationId":"demo-chat-2","role":"assistant","content":"You have not told me your preferred language yet!","createdAt":"2026-12-15T07:21:53.660Z","updatedAt":"2026-12-15T07:21:53.660Z"}
+  {"_id":"6b20ea9333fb43199d169775","conversationId":"demo-chat-2","role":"user","content":"My preferred language is Python. Remember it, and tell me which language I prefer.","createdAt":"2026-12-15T07:21:55.987Z","updatedAt":"2026-12-15T07:21:55.987Z"}
+  {"_id":"6b20ea9333fb43199d169776","conversationId":"demo-chat-2","role":"assistant","content":"Your preferred language is Python!","createdAt":"2026-12-15T07:21:55.988Z","updatedAt":"2026-12-15T07:21:55.988Z"}

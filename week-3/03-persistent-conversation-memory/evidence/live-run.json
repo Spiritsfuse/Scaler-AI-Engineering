@@ -1,0 +1,407 @@
+{
+  "title": "Week 3 / 03 Persistent AI conversation history: live run",
+  "capturedAt": "2026-12-15T07:21:33.378Z",
+  "items": [
+    {
+      "n": 1,
+      "name": "Fresh ID, first turn",
+      "expect": "200; 1 conversation + 2 messages",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4203/api/tutor/chat",
+        "body": {
+          "conversationId": "demo-chat-1",
+          "prompt": "My preferred language is JavaScript. Please remember it."
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 1575,
+        "body": {
+          "conversationId": "demo-chat-1",
+          "response": "Got it! I have remembered that your preferred language is JavaScript. \n\nWhenever you are ready, just let me know what you would like to learn or practice next!"
+        }
+      }
+    },
+    {
+      "n": 2,
+      "name": "Second turn, same ID",
+      "expect": "200; same conversation, 4 messages",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4203/api/tutor/chat",
+        "body": {
+          "conversationId": "demo-chat-1",
+          "prompt": "Show me a tiny closure example in my preferred language."
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 1100,
+        "body": {
+          "conversationId": "demo-chat-1",
+          "response": "Here is a tiny closure example in JavaScript:\n\n```javascript\nfunction createGreeter(name) {\n  return function() {\n    console.log(\"Hello, \" + name);\n  };\n}\n\nconst sayHello = createGreeter(\"Alice\");\nsayHello(); // Prints: Hello, Alice\n```\n\nIn this example, the inner function remembers the `name` variable from the outer `createGreeter` function, even after `createGreeter` has finished running. That memory is what we call a closure!"
+        }
+      }
+    },
+    {
+      "n": 3,
+      "name": "After backend restart, same ID",
+      "expect": "200; answer uses the stored history (JavaScript)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4203/api/tutor/chat",
+        "body": {
+          "conversationId": "demo-chat-1",
+          "prompt": "What is my preferred language?"
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 1441,
+        "body": {
+          "conversationId": "demo-chat-1",
+          "response": "Your preferred language is JavaScript."
+        }
+      },
+      "note": "Backend process was restarted before this call; its RAM was empty."
+    },
+    {
+      "n": 4,
+      "name": "Different ID has no context",
+      "expect": "200; model does not know the language",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4203/api/tutor/chat",
+        "body": {
+          "conversationId": "demo-chat-2",
+          "prompt": "What is my preferred language?"
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 876,
+        "body": {
+          "conversationId": "demo-chat-2",
+          "response": "You have not told me your preferred language yet!"
+        }
+      }
+    },
+    {
+      "n": 5,
+      "name": "Second conversation, own context",
+      "expect": "200; recalls Python",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4203/api/tutor/chat",
+        "body": {
+          "conversationId": "demo-chat-2",
+          "prompt": "My preferred language is Python. Remember it, and tell me which language I prefer."
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 816,
+        "body": {
+          "conversationId": "demo-chat-2",
+          "response": "Your preferred language is Python!"
+        }
+      }
+    },
+    {
+      "n": 6,
+      "name": "List conversations",
+      "expect": "200; titles, latest updated first (demo-chat-2 first)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:4203/api/conversations"
+      },
+      "response": {
+        "status": 200,
+        "ms": 6,
+        "body": [
+          {
+            "id": "demo-chat-2",
+            "title": "What is my preferred language?",
+            "updatedAt": "2026-12-15T07:21:55.987Z"
+          },
+          {
+            "id": "demo-chat-1",
+            "title": "My preferred language is JavaScript. Please remember it.",
+            "updatedAt": "2026-12-15T07:21:51.261Z"
+          }
+        ]
+      }
+    },
+    {
+      "n": 7,
+      "name": "Read messages of an existing conversation",
+      "expect": "200; ordered role/content",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:4203/api/conversations/demo-chat-1/messages"
+      },
+      "response": {
+        "status": 200,
+        "ms": 7,
+        "body": {
+          "conversationId": "demo-chat-1",
+          "messages": [
+            {
+              "role": "user",
+              "content": "My preferred language is JavaScript. Please remember it."
+            },
+            {
+              "role": "assistant",
+              "content": "Got it! I have remembered that your preferred language is JavaScript. \n\nWhenever you are ready, just let me know what you would like to learn or practice next!"
+            },
+            {
+              "role": "user",
+              "content": "Show me a tiny closure example in my preferred language."
+            },
+            {
+              "role": "assistant",
+              "content": "Here is a tiny closure example in JavaScript:\n\n```javascript\nfunction createGreeter(name) {\n  return function() {\n    console.log(\"Hello, \" + name);\n  };\n}\n\nconst sayHello = createGreeter(\"Alice\");\nsayHello(); // Prints: Hello, Alice\n```\n\nIn this example, the inner function remembers the `name` variable from the outer `createGreeter` function, even after `createGreeter` has finished running. That memory is what we call a closure!"
+            },
+            {
+              "role": "user",
+              "content": "What is my preferred language?"
+            },
+            {
+              "role": "assistant",
+              "content": "Your preferred language is JavaScript."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 8,
+      "name": "Unknown conversation",
+      "expect": "404",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:4203/api/conversations/does-not-exist/messages"
+      },
+      "response": {
+        "status": 404,
+        "ms": 4,
+        "body": {
+          "error": "Conversation not found"
+        }
+      }
+    },
+    {
+      "n": 9,
+      "name": "Invalid ID on GET",
+      "expect": "400",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:4203/api/conversations/bad.id!/messages"
+      },
+      "response": {
+        "status": 400,
+        "ms": 4,
+        "body": {
+          "error": "Invalid request",
+          "details": [
+            {
+              "field": "conversationId",
+              "message": "conversationId must be 1-100 letters, digits, hyphens or underscores"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 10,
+      "name": "Invalid ID on POST",
+      "expect": "400; nothing written",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4203/api/tutor/chat",
+        "body": {
+          "conversationId": "bad id!",
+          "prompt": "hello"
+        }
+      },
+      "response": {
+        "status": 400,
+        "ms": 2,
+        "body": {
+          "error": "Invalid request",
+          "details": [
+            {
+              "field": "conversationId",
+              "message": "conversationId must be 1-100 letters, digits, hyphens or underscores"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 11,
+      "name": "Empty prompt",
+      "expect": "400; nothing written",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4203/api/tutor/chat",
+        "body": {
+          "conversationId": "demo-chat-1",
+          "prompt": "   "
+        }
+      },
+      "response": {
+        "status": 400,
+        "ms": 3,
+        "body": {
+          "error": "Invalid request",
+          "details": [
+            {
+              "field": "prompt",
+              "message": "prompt must not be empty"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 12,
+      "name": "Provider failure (invalid key)",
+      "expect": "502; nothing written",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4204/api/tutor/chat",
+        "body": {
+          "conversationId": "demo-chat-1",
+          "prompt": "This turn must not be stored."
+        }
+      },
+      "response": {
+        "status": 502,
+        "ms": 427,
+        "body": {
+          "error": "The AI service is unavailable right now. Please try again later."
+        }
+      },
+      "note": "Second server instance with GEMINI_API_KEY=invalid-key-for-failure-demo; real Gemini rejection. DB counts before {\"conversations\":2,\"messages\":10} / after {\"conversations\":2,\"messages\":10}."
+    },
+    {
+      "n": 13,
+      "name": "Database unavailable: chat",
+      "expect": "500, no false success",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4203/api/tutor/chat",
+        "body": {
+          "conversationId": "demo-chat-1",
+          "prompt": "Is the database up?"
+        }
+      },
+      "response": {
+        "status": 500,
+        "ms": 3045,
+        "body": {
+          "error": "Internal server error"
+        }
+      },
+      "note": "mongod (port 27116) was stopped while the server stayed up."
+    },
+    {
+      "n": 14,
+      "name": "Database unavailable: list",
+      "expect": "500",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:4203/api/conversations"
+      },
+      "response": {
+        "status": 500,
+        "ms": 3011,
+        "body": {
+          "error": "Internal server error"
+        }
+      }
+    },
+    {
+      "n": 15,
+      "name": "Database unavailable: health still ok",
+      "expect": "200 (process alive)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:4203/health"
+      },
+      "response": {
+        "status": 200,
+        "ms": 2,
+        "body": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "n": 16,
+      "name": "Recovery after mongod restart: read",
+      "expect": "200; data survived",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:4203/api/conversations/demo-chat-1/messages"
+      },
+      "response": {
+        "status": 200,
+        "ms": 39,
+        "body": {
+          "conversationId": "demo-chat-1",
+          "messages": [
+            {
+              "role": "user",
+              "content": "My preferred language is JavaScript. Please remember it."
+            },
+            {
+              "role": "assistant",
+              "content": "Got it! I have remembered that your preferred language is JavaScript. \n\nWhenever you are ready, just let me know what you would like to learn or practice next!"
+            },
+            {
+              "role": "user",
+              "content": "Show me a tiny closure example in my preferred language."
+            },
+            {
+              "role": "assistant",
+              "content": "Here is a tiny closure example in JavaScript:\n\n```javascript\nfunction createGreeter(name) {\n  return function() {\n    console.log(\"Hello, \" + name);\n  };\n}\n\nconst sayHello = createGreeter(\"Alice\");\nsayHello(); // Prints: Hello, Alice\n```\n\nIn this example, the inner function remembers the `name` variable from the outer `createGreeter` function, even after `createGreeter` has finished running. That memory is what we call a closure!"
+            },
+            {
+              "role": "user",
+              "content": "What is my preferred language?"
+            },
+            {
+              "role": "assistant",
+              "content": "Your preferred language is JavaScript."
+            }
+          ]
+        }
+      },
+      "note": "mongod restarted on the same data directory; the server was NOT restarted."
+    },
+    {
+      "n": 17,
+      "name": "Recovery after mongod restart: chat",
+      "expect": "200; history still used",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4203/api/tutor/chat",
+        "body": {
+          "conversationId": "demo-chat-1",
+          "prompt": "Remind me which language I prefer, in five words."
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 1079,
+        "body": {
+          "conversationId": "demo-chat-1",
+          "response": "You prefer the JavaScript language."
+        }
+      }
+    }
+  ]
+}
