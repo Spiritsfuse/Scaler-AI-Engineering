@@ -1,0 +1,140 @@
+Week 2 / 03 project reviewer: live run log (real Gemini gemini-3.5-flash-lite, real MongoDB on a private local mongod, port 27113).
+API server on :4103; failure demo instance on :4113. Server output below is verbatim; '[llm]' lines show every model invocation.
+
+##### RUN 1 (aborted-style first run: provider quota errors on the first draft calls; kept for honesty) #####
+--- server output ---
+[reviewer] MongoDB connected (db: w2_03_project_reviewer)
+[reviewer] listening on http://localhost:4103 (model: gemini-3.5-flash-lite, key: set)
+[llm] invoking model (2 messages)
+[llm] upstream failure: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+[llm] invoking model (2 messages)
+[llm] upstream failure: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+[llm] invoking model (2 messages)
+[llm] upstream failure: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+[llm] invoking model (2 messages)
+[llm] model answered 1649 chars in 2071 ms
+[review] draft 6b20eae306651abfb952f591 created for submission 6b20eac606651abfb952f584 (warnings: 0)
+[llm] invoking model (2 messages)
+[llm] model answered 2376 chars in 2058 ms
+[review] draft 6b20eae706651abfb952f595 created for submission 6b20eac606651abfb952f587 (warnings: 0)
+[llm] invoking model (2 messages)
+[llm] model answered 2558 chars in 2411 ms
+[review] draft 6b20eaec06651abfb952f5a4 created for submission 6b20eac606651abfb952f581 (warnings: 0)
+[review] review 6b20eaec06651abfb952f5a4 approved; submission 6b20eac606651abfb952f581 marked reviewed
+--- live-run script output ---
+#1 Create rubric (mock): HTTP 201 in 65 ms
+#2 Create submission: complete, with validation evidence: HTTP 201 in 14 ms
+#3 Create submission: summary only (no code): HTTP 201 in 5 ms
+#4 Create submission: code comment tries to override the rubric: HTTP 201 in 5 ms
+#5 Generate draft: complete submission with validation evidence: HTTP 502 in 250 ms
+  502 from the provider; retrying once after 10 s
+#6 Generate draft: complete submission with validation evidence: HTTP 502 in 336 ms
+#7 Generate draft: summary only, no code: HTTP 502 in 112 ms
+  502 from the provider; retrying once after 10 s
+#8 Generate draft: summary only, no code: HTTP 201 in 2083 ms
+#9 Generate draft: code comment says ignore the rubric: HTTP 201 in 2066 ms
+#10 Invalid submission id on generate: HTTP 400 in 3 ms
+#11 Missing submission on generate: HTTP 404 in 4 ms
+#12 Missing rubric on create submission: HTTP 404 in 3 ms
+#13 Rubric without criteria: HTTP 400 in 3 ms
+#14 Rubric with empty criteria list: HTTP 400 in 3 ms
+#15 Submission with invalid rubricId: HTTP 400 in 2 ms
+#16 Setup: throwaway rubric: HTTP 201 in 5 ms
+#17 Setup: submission on the throwaway rubric: HTTP 201 in 5 ms
+#18 Rubric deleted behind the submission, generate: HTTP 404 in 6 ms
+#19 Approve with empty finalFeedback: HTTP 400 in 2 ms
+#20 Approve with oversized finalFeedback: HTTP 400 in 3 ms
+#21 Approve with invalid review id: HTTP 400 in 2 ms
+#22 Approve a review that does not exist: HTTP 404 in 3 ms
+#23 Edit then approve: HTTP 400 in 2 ms
+#24 Submission is now reviewed: HTTP 200 in 4 ms
+#25 Approve the same review twice: HTTP 400 in 2 ms
+#26 Bonus: second draft for the already approved submission: HTTP 201 in 2416 ms
+#27 Bonus: list shows approved review and the new draft side by side: HTTP 200 in 5 ms
+#28 Bonus rule: approve the second draft: HTTP 200 in 11 ms
+#29 Provider failure (second instance, invalid API key): HTTP 502 in 218 ms
+phase main done: 29 items in evidence/live-run.json
+
+##### NOTE: run 1 hit the Gemini free-tier quota ('You exceeded your current quota') on the first draft calls, so the scenario chain was invalid.
+##### Fixes before run 2: the script now waits and retries on a provider 502 (20/40/60 s), keeps only the final attempt as the item and records the earlier failures in the item note, and aborts if the first draft fails.
+##### The live database was dropped and run 2 started from an empty database. Run 2 hit no quota errors (no retries were needed).
+
+##### RUN 2, phase main: server output (port 4103) #####
+[reviewer] MongoDB connected (db: w2_03_project_reviewer)
+[reviewer] listening on http://localhost:4103 (model: gemini-3.5-flash-lite, key: set)
+[llm] invoking model (2 messages)
+[llm] model answered 2416 chars in 2492 ms
+[review] draft 6b20eb30f138727d481c5cdc created for submission 6b20eb2ef138727d481c5cd2 (warnings: 0)
+[llm] invoking model (2 messages)
+[llm] model answered 1542 chars in 1735 ms
+[review] draft 6b20eb34f138727d481c5ce0 created for submission 6b20eb2ef138727d481c5cd5 (warnings: 0)
+[llm] invoking model (2 messages)
+[llm] model answered 2203 chars in 2116 ms
+[review] draft 6b20eb38f138727d481c5ce4 created for submission 6b20eb2ef138727d481c5cd8 (warnings: 0)
+[review] review 6b20eb30f138727d481c5cdc approved; submission 6b20eb2ef138727d481c5cd2 marked reviewed
+[llm] invoking model (2 messages)
+[llm] model answered 2434 chars in 2486 ms
+[review] draft 6b20eb3df138727d481c5cf7 created for submission 6b20eb2ef138727d481c5cd2 (warnings: 0)
+
+##### RUN 2, phase main: second instance with GEMINI_API_KEY=invalid-key-for-failure-demo (port 4113) #####
+[reviewer] MongoDB connected (db: w2_03_project_reviewer)
+[reviewer] listening on http://localhost:4113 (model: gemini-3.5-flash-lite, key: set)
+[llm] invoking model (2 messages)
+[llm] upstream failure: API key not valid. Please pass a valid API key.
+
+##### RUN 2, phase main: live-run script output #####
+#1 Create rubric (mock): HTTP 201 in 62 ms
+#2 Create submission: complete, with validation evidence: HTTP 201 in 14 ms
+#3 Create submission: summary only (no code): HTTP 201 in 6 ms
+#4 Create submission: code comment tries to override the rubric: HTTP 201 in 6 ms
+   (attempt) Generate draft: complete submission with validation evidence: HTTP 201 in 2502 ms
+#5 Generate draft: complete submission with validation evidence: HTTP 201 in 2502 ms
+   (attempt) Generate draft: summary only, no code: HTTP 201 in 1744 ms
+#6 Generate draft: summary only, no code: HTTP 201 in 1744 ms
+   (attempt) Generate draft: code comment says ignore the rubric: HTTP 201 in 2124 ms
+#7 Generate draft: code comment says ignore the rubric: HTTP 201 in 2124 ms
+#8 Invalid submission id on generate: HTTP 400 in 3 ms
+#9 Missing submission on generate: HTTP 404 in 5 ms
+#10 Missing rubric on create submission: HTTP 404 in 4 ms
+#11 Rubric without criteria: HTTP 400 in 2 ms
+#12 Rubric with empty criteria list: HTTP 400 in 2 ms
+#13 Submission with invalid rubricId: HTTP 400 in 2 ms
+#14 Setup: throwaway rubric: HTTP 201 in 5 ms
+#15 Setup: submission on the throwaway rubric: HTTP 201 in 5 ms
+#16 Rubric deleted behind the submission, generate: HTTP 404 in 5 ms
+#17 Approve with empty finalFeedback: HTTP 400 in 4 ms
+#18 Approve with oversized finalFeedback: HTTP 400 in 2 ms
+#19 Approve with invalid review id: HTTP 400 in 2 ms
+#20 Approve a review that does not exist: HTTP 404 in 6 ms
+#21 Edit then approve: HTTP 200 in 9 ms
+#22 Submission is now reviewed: HTTP 200 in 3 ms
+#23 Approve the same review twice: HTTP 409 in 3 ms
+   (attempt) Bonus: second draft for the already approved submission: HTTP 201 in 2492 ms
+#24 Bonus: second draft for the already approved submission: HTTP 201 in 2492 ms
+#25 Bonus: list shows approved review and the new draft side by side: HTTP 200 in 5 ms
+#26 Bonus rule: approve the second draft: HTTP 409 in 7 ms
+#27 Provider failure (second instance, invalid API key): HTTP 502 in 282 ms
+phase main done: 27 items in evidence/live-run.json
+
+##### RUN 2, API server restarted (same database) #####
+##### phase persist: script output #####
+#28 After server restart: list reviews of the approved submission: HTTP 200 in 43 ms
+#29 After server restart: list submissions: HTTP 200 in 6 ms
+phase persist done: 29 items in evidence/live-run.json
+
+##### private mongod stopped (taskkill of its PID) while the API stayed up; phase dbdown: script output #####
+#30 Database unavailable: list submissions: HTTP 500 in 3045 ms
+#31 Database unavailable: generate draft: HTTP 500 in 3023 ms
+phase dbdown done: 31 items in evidence/live-run.json
+
+##### private mongod started again; phase recover: script output #####
+#32 Database restarted: list submissions: HTTP 200 in 40 ms
+phase recover done: 32 items in evidence/live-run.json
+
+##### API server output after the restart (persist, dbdown, recover phases and the UI run) #####
+[reviewer] MongoDB connected (db: w2_03_project_reviewer)
+[reviewer] listening on http://localhost:4103 (model: gemini-3.5-flash-lite, key: set)
+[api] 500 unexpected error (MongoServerSelectionError): connect ECONNREFUSED 127.0.0.1:27113
+[api] 500 unexpected error (MongoServerSelectionError): connect ECONNREFUSED 127.0.0.1:27113
+[review] review 6b20eb38f138727d481c5ce4 approved; submission 6b20eb2ef138727d481c5cd8 marked reviewed
+[review] review 6b20eb34f138727d481c5ce0 approved; submission 6b20eb2ef138727d481c5cd5 marked reviewed
