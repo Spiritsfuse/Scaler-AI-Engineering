@@ -4,7 +4,7 @@ Six independent Express back ends, from a single Gemini SDK call up to a multi-t
 
 Author: Dhruv Sharma ([spiritsfuse](https://github.com/spiritsfuse))
 
-Brief: [AI Engineering Week 1 assignments](https://github.com/mrinal1224/L-D_AI-Batch-2028-B/tree/master/assignments/week-1)
+Brief: [AI Engineering Week 1 assignments](https://github.com/mrinal1224/L-D-AI-Engineering-2028-A/tree/main/assignments/week-1)
 
 ## Assignments
 
