@@ -1,0 +1,12 @@
+{
+  "name": "evidence-tools",
+  "version": "1.0.0",
+  "description": "Renders captured live requests/responses into screenshots and a Postman collection; browser helper for UI screenshots",
+  "type": "module",
+  "private": true,
+  "author": "Dhruv Sharma (https://github.com/spiritsfuse)",
+  "license": "MIT",
+  "dependencies": {
+    "playwright-core": "^1.50.0"
+  }
+}
