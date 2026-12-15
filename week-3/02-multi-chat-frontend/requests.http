@@ -1,0 +1,68 @@
+# VS Code REST Client (humao.rest-client). Start the API first: npm start   (port 4202)
+@baseUrl = http://localhost:4202
+@idA = 11111111-1111-4111-8111-111111111111
+@idB = 22222222-2222-4222-8222-222222222222
+
+### 1. Chat A, message 1 (store a fact) - expect 200, conversationId echoed
+# @name chatA1
+POST {{baseUrl}}/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "{{idA}}", "prompt": "For this test remember my secret word: PELICAN-42. Reply with just OK." }
+
+### 2. Chat A, message 2 (same ID) - expect the word back
+# @name chatA2
+POST {{baseUrl}}/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "{{idA}}", "prompt": "What was my secret word? Answer with the word only." }
+
+### 3. Chat B refers only to A - expect an honest "no record"
+# @name chatBIsolation
+POST {{baseUrl}}/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "{{idB}}", "prompt": "What was my secret word? If you have no record of one in this conversation, say so." }
+
+### 4. DELETE chat A on the server - expect 204
+# @name deleteA
+DELETE {{baseUrl}}/api/tutor/conversations/{{idA}}
+
+### 5. Chat A after DELETE - expect "no record"
+# @name chatAAfterDelete
+POST {{baseUrl}}/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "{{idA}}", "prompt": "What was my secret word? If you have no record of one in this conversation, say so." }
+
+### 6. Empty prompt - expect 400
+# @name emptyPrompt
+POST {{baseUrl}}/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "{{idA}}", "prompt": "" }
+
+### 7. Whitespace-only prompt - expect 400
+# @name whitespacePrompt
+POST {{baseUrl}}/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "{{idA}}", "prompt": "   " }
+
+### 8. Bad conversationId (space) - expect 400
+# @name badId
+POST {{baseUrl}}/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "bad id", "prompt": "hello" }
+
+### 9. DELETE with an invalid id (101 characters) - expect 400
+# @name deleteBadId
+DELETE {{baseUrl}}/api/tutor/conversations/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+### 10. Provider failure - start a second API:  GEMINI_API_KEY=invalid-key-for-failure-demo PORT=4212 node src/server.js
+# @name providerFailure
+POST http://localhost:4212/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "{{idB}}", "prompt": "Hello, are you there?" }

@@ -1,0 +1,356 @@
+{
+  "info": {
+    "name": "Week 3 / 02 Multi-chat UI - API scenarios (real Gemini)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Chat A, message 1 (store a fact)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"4a6a30ec-6e5e-4f87-af2b-7be5e198542d\",\n  \"prompt\": \"For this test remember my secret word: PELICAN-42. Reply with just OK.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4202/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4202",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Chat A, message 2 (same ID, recalls it)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"4a6a30ec-6e5e-4f87-af2b-7be5e198542d\",\n  \"prompt\": \"What was my secret word? Answer with the word only.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4202/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4202",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. Chat B, refers only to A (isolation)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"a9dc7692-5374-4a87-b36e-1d896eadc2a0\",\n  \"prompt\": \"What was my secret word? If you have no record of one in this conversation, say so.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4202/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4202",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. DELETE chat A (server forgets A)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:4202/api/tutor/conversations/4a6a30ec-6e5e-4f87-af2b-7be5e198542d",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4202",
+          "path": [
+            "api",
+            "tutor",
+            "conversations",
+            "4a6a30ec-6e5e-4f87-af2b-7be5e198542d"
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. Chat A after DELETE (fresh start)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"4a6a30ec-6e5e-4f87-af2b-7be5e198542d\",\n  \"prompt\": \"What was my secret word? If you have no record of one in this conversation, say so.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4202/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4202",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6. Validation: empty prompt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"4a6a30ec-6e5e-4f87-af2b-7be5e198542d\",\n  \"prompt\": \"\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4202/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4202",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "7. Validation: whitespace-only prompt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"4a6a30ec-6e5e-4f87-af2b-7be5e198542d\",\n  \"prompt\": \"   \"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4202/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4202",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "8. Validation: bad conversationId (space)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"bad id\",\n  \"prompt\": \"hello\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4202/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4202",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "9. Validation: conversationId 101 characters",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n  \"prompt\": \"hello\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4202/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4202",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "10. Validation: DELETE with invalid id",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:4202/api/tutor/conversations/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4202",
+          "path": [
+            "api",
+            "tutor",
+            "conversations",
+            "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          ]
+        }
+      }
+    },
+    {
+      "name": "11. Provider failure (invalid key instance on 4212)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"871482a7-dfb5-4a6b-b9dd-fe622a359f21\",\n  \"prompt\": \"Hello, are you there?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4212/api/tutor/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4212",
+          "path": [
+            "api",
+            "tutor",
+            "chat"
+          ]
+        }
+      }
+    }
+  ]
+}

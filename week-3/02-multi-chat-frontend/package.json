@@ -1,0 +1,29 @@
+{
+  "name": "w3-02-multi-chat-frontend",
+  "version": "1.0.0",
+  "description": "Week 3 / Assignment 02 - Multi-conversation AI chat UI (React + Vite) on a Map-backed Express tutor API",
+  "type": "module",
+  "main": "src/server.js",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/ client/tests/",
+    "client:install": "npm --prefix client install",
+    "client:dev": "npm --prefix client run dev",
+    "client:build": "npm --prefix client run build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "author": "Dhruv Sharma (https://github.com/spiritsfuse)",
+  "license": "MIT",
+  "dependencies": {
+    "@langchain/core": "^1.5.2",
+    "@langchain/google": "^0.2.18",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "langchain": "^1.6.10",
+    "zod": "^4.6.7"
+  }
+}
