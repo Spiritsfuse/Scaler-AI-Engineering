@@ -1,0 +1,115 @@
+# VS Code REST Client (humao.rest-client). Start MongoDB + the server first: npm run seed ; npm start
+# Replace the ids below with the ones printed by `npm run seed` / returned by GET /api/goals.
+@baseUrl = http://localhost:4101
+@seedGoalId = REPLACE_WITH_SEED_GOAL_ID
+@goalVersion = REPLACE_WITH_goalVersion_FROM_PREVIEW
+
+### 0. List goals (find the seeded React goal id)
+GET {{baseUrl}}/api/goals
+
+### 1. Preview: goal 4 days ahead, 1.5 h/day (expect 200, days 5, availableHours 7.5)
+# @name previewSeedGoal
+POST {{baseUrl}}/api/plans/preview
+Content-Type: application/json
+
+{ "goalId": "{{seedGoalId}}" }
+
+### 2. Preview: deadline today (create a goal with today's date as deadline first; expect days 1)
+POST {{baseUrl}}/api/goals
+Content-Type: application/json
+
+{ "subject": "Synthetic goal due today", "topics": ["Hooks", "Routing", "Redux"], "deadline": "2026-12-15", "hoursPerDay": 1.5, "proficiency": "Beginner" }
+
+### 3. Preview: past deadline (expect 400, model not invoked) - use a goal whose deadline is before today
+POST {{baseUrl}}/api/plans/preview
+Content-Type: application/json
+
+{ "goalId": "REPLACE_WITH_PAST_DEADLINE_GOAL_ID" }
+
+### 4. Preview: deadline more than 30 days away (expect 400, model not invoked)
+POST {{baseUrl}}/api/plans/preview
+Content-Type: application/json
+
+{ "goalId": "REPLACE_WITH_FAR_DEADLINE_GOAL_ID" }
+
+### 5. Preview again = regenerate (expect 200, GET /api/plans count unchanged)
+POST {{baseUrl}}/api/plans/preview
+Content-Type: application/json
+
+{ "goalId": "{{seedGoalId}}" }
+
+### 5b. Plans count (before/after previews)
+GET {{baseUrl}}/api/plans
+
+### 6. Confirm the approved draft (expect 201, source ai, goalId matches)
+# @name confirmPlan
+POST {{baseUrl}}/api/plans/confirm
+Content-Type: application/json
+
+{
+  "goalId": "{{seedGoalId}}",
+  "goalVersion": "{{goalVersion}}",
+  "generatedPlan": "Day 1 (2026-12-15):\n- 0.5 h: Hooks intro\n..."
+}
+
+### 7a. Edit the goal after a preview ...
+PATCH {{baseUrl}}/api/goals/{{seedGoalId}}
+Content-Type: application/json
+
+{ "hoursPerDay": 2 }
+
+### 7b. ... then confirm with the OLD goalVersion (expect 409, request a new preview)
+POST {{baseUrl}}/api/plans/confirm
+Content-Type: application/json
+
+{ "goalId": "{{seedGoalId}}", "goalVersion": "{{goalVersion}}", "generatedPlan": "Day 1: ..." }
+
+### 8a. Invalid goalId (expect 400)
+POST {{baseUrl}}/api/plans/preview
+Content-Type: application/json
+
+{ "goalId": "not-an-id" }
+
+### 8b. Unknown but well-formed goalId (expect 404)
+POST {{baseUrl}}/api/plans/preview
+Content-Type: application/json
+
+{ "goalId": "64b000000000000000000000" }
+
+### 9. Provider failure: start a second instance with GEMINI_API_KEY=invalid-key-for-failure-demo PORT=4191, then (expect 502)
+POST http://localhost:4191/api/plans/preview
+Content-Type: application/json
+
+{ "goalId": "{{seedGoalId}}" }
+
+### 10a. Blank generatedPlan (expect 400)
+POST {{baseUrl}}/api/plans/confirm
+Content-Type: application/json
+
+{ "goalId": "{{seedGoalId}}", "goalVersion": "{{goalVersion}}", "generatedPlan": "   " }
+
+### 10b. generatedPlan over 50,000 characters (expect 400; send 50,001 "x" characters)
+POST {{baseUrl}}/api/plans/confirm
+Content-Type: application/json
+
+{ "goalId": "{{seedGoalId}}", "goalVersion": "{{goalVersion}}", "generatedPlan": "<50,001 characters>" }
+
+### 11. Bonus: confirm the SAME approved draft twice (expect 201 then 200 with Idempotent-Replay: true, same _id)
+POST {{baseUrl}}/api/plans/confirm
+Content-Type: application/json
+
+{ "goalId": "{{seedGoalId}}", "goalVersion": "{{goalVersion}}", "generatedPlan": "Day 1 (2026-12-15):\n- 0.5 h: Hooks intro\n..." }
+
+### 12. Retired coupled route (expect 410)
+POST {{baseUrl}}/api/plans/generate
+Content-Type: application/json
+
+{ "goalId": "{{seedGoalId}}" }
+
+### 13. Database unavailable (stop mongod, then send #1: expect 500 Internal server error)
+
+### 14. Stateless assistant
+POST {{baseUrl}}/api/ai/chat
+Content-Type: application/json
+
+{ "prompt": "What is the difference between useState and useReducer?" }

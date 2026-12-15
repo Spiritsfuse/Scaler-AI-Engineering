@@ -1,0 +1,178 @@
+===== 2026-12-15T07:20:57.860Z | S0 before any request: only synthetic goals, no plans | db=w2_01_study_plan =====
+studygoals: 5   studyplans: 0
+  goal 6b20ea4e492de747732e7ae7 "React (synthetic seed)" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:46.123Z
+  goal 6b20ea598e0f42e348029639 "Synthetic goal due today" deadline=2026-12-15 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.807Z
+  goal 6b20ea598e0f42e34802963b "Synthetic goal past deadline" deadline=2026-12-12 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.812Z
+  goal 6b20ea598e0f42e34802963d "Synthetic goal 45 days away" deadline=2027-01-29 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.815Z
+  goal 6b20ea598e0f42e34802963f "Synthetic goal edited after preview" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.817Z
+
+===== 2026-12-15T07:21:10.027Z | S5 before preview + regenerate of the seed goal | db=w2_01_study_plan =====
+studygoals: 5   studyplans: 0
+  goal 6b20ea4e492de747732e7ae7 "React (synthetic seed)" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:46.123Z
+  goal 6b20ea598e0f42e348029639 "Synthetic goal due today" deadline=2026-12-15 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.807Z
+  goal 6b20ea598e0f42e34802963b "Synthetic goal past deadline" deadline=2026-12-12 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.812Z
+  goal 6b20ea598e0f42e34802963d "Synthetic goal 45 days away" deadline=2027-01-29 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.815Z
+  goal 6b20ea598e0f42e34802963f "Synthetic goal edited after preview" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.817Z
+
+===== 2026-12-15T07:21:16.979Z | S5 after preview + 2 regenerations (counts must be unchanged) | db=w2_01_study_plan =====
+studygoals: 5   studyplans: 0
+  goal 6b20ea4e492de747732e7ae7 "React (synthetic seed)" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:46.123Z
+  goal 6b20ea598e0f42e348029639 "Synthetic goal due today" deadline=2026-12-15 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.807Z
+  goal 6b20ea598e0f42e34802963b "Synthetic goal past deadline" deadline=2026-12-12 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.812Z
+  goal 6b20ea598e0f42e34802963d "Synthetic goal 45 days away" deadline=2027-01-29 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.815Z
+  goal 6b20ea598e0f42e34802963f "Synthetic goal edited after preview" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.817Z
+
+===== 2026-12-15T07:21:18.528Z | S6 after confirm: exactly one ai plan for the seed goal | db=w2_01_study_plan =====
+studygoals: 5   studyplans: 1
+  goal 6b20ea4e492de747732e7ae7 "React (synthetic seed)" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:46.123Z
+  goal 6b20ea598e0f42e348029639 "Synthetic goal due today" deadline=2026-12-15 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.807Z
+  goal 6b20ea598e0f42e34802963b "Synthetic goal past deadline" deadline=2026-12-12 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.812Z
+  goal 6b20ea598e0f42e34802963d "Synthetic goal 45 days away" deadline=2027-01-29 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.815Z
+  goal 6b20ea598e0f42e34802963f "Synthetic goal edited after preview" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.817Z
+  plan 6b20ea6d8e0f42e34802964c goalId=6b20ea4e492de747732e7ae7 source=ai title="AI Study Plan: React (synthetic seed)" draftKey=6023fed11c34... generatedPlan="Day 1 (2026-12-15): - 0.5 h: Prerequisites review: understanding JavaScript ES6 arrow functions and array methods - 0.5 h: Introduction to R... [1243 chars]"
+
+===== 2026-12-15T07:21:20.055Z | S11 after duplicate confirm: still one plan | db=w2_01_study_plan =====
+studygoals: 5   studyplans: 1
+  goal 6b20ea4e492de747732e7ae7 "React (synthetic seed)" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:46.123Z
+  goal 6b20ea598e0f42e348029639 "Synthetic goal due today" deadline=2026-12-15 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.807Z
+  goal 6b20ea598e0f42e34802963b "Synthetic goal past deadline" deadline=2026-12-12 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.812Z
+  goal 6b20ea598e0f42e34802963d "Synthetic goal 45 days away" deadline=2027-01-29 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.815Z
+  goal 6b20ea598e0f42e34802963f "Synthetic goal edited after preview" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.817Z
+  plan 6b20ea6d8e0f42e34802964c goalId=6b20ea4e492de747732e7ae7 source=ai title="AI Study Plan: React (synthetic seed)" draftKey=6023fed11c34... generatedPlan="Day 1 (2026-12-15): - 0.5 h: Prerequisites review: understanding JavaScript ES6 arrow functions and array methods - 0.5 h: Introduction to R... [1243 chars]"
+
+===== 2026-12-15T07:21:24.653Z | S7 after the 409: still only the one plan from S6 | db=w2_01_study_plan =====
+studygoals: 5   studyplans: 1
+  goal 6b20ea4e492de747732e7ae7 "React (synthetic seed)" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:46.123Z
+  goal 6b20ea598e0f42e348029639 "Synthetic goal due today" deadline=2026-12-15 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.807Z
+  goal 6b20ea598e0f42e34802963b "Synthetic goal past deadline" deadline=2026-12-12 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.812Z
+  goal 6b20ea598e0f42e34802963d "Synthetic goal 45 days away" deadline=2027-01-29 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.815Z
+  goal 6b20ea598e0f42e34802963f "Synthetic goal edited after preview" deadline=2026-12-19 hoursPerDay=2 updatedAt=2026-12-15T07:21:23.133Z
+  plan 6b20ea6d8e0f42e34802964c goalId=6b20ea4e492de747732e7ae7 source=ai title="AI Study Plan: React (synthetic seed)" draftKey=6023fed11c34... generatedPlan="Day 1 (2026-12-15): - 0.5 h: Prerequisites review: understanding JavaScript ES6 arrow functions and array methods - 0.5 h: Introduction to R... [1243 chars]"
+
+===== 2026-12-15T07:21:32.224Z | S9 before provider failure | db=w2_01_study_plan =====
+studygoals: 5   studyplans: 1
+  goal 6b20ea4e492de747732e7ae7 "React (synthetic seed)" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:46.123Z
+  goal 6b20ea598e0f42e348029639 "Synthetic goal due today" deadline=2026-12-15 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.807Z
+  goal 6b20ea598e0f42e34802963b "Synthetic goal past deadline" deadline=2026-12-12 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.812Z
+  goal 6b20ea598e0f42e34802963d "Synthetic goal 45 days away" deadline=2027-01-29 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.815Z
+  goal 6b20ea598e0f42e34802963f "Synthetic goal edited after preview" deadline=2026-12-19 hoursPerDay=2 updatedAt=2026-12-15T07:21:23.133Z
+  plan 6b20ea6d8e0f42e34802964c goalId=6b20ea4e492de747732e7ae7 source=ai title="AI Study Plan: React (synthetic seed)" draftKey=6023fed11c34... generatedPlan="Day 1 (2026-12-15): - 0.5 h: Prerequisites review: understanding JavaScript ES6 arrow functions and array methods - 0.5 h: Introduction to R... [1243 chars]"
+
+===== 2026-12-15T07:21:33.746Z | S9 after provider failure: counts unchanged | db=w2_01_study_plan =====
+studygoals: 5   studyplans: 1
+  goal 6b20ea4e492de747732e7ae7 "React (synthetic seed)" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:46.123Z
+  goal 6b20ea598e0f42e348029639 "Synthetic goal due today" deadline=2026-12-15 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.807Z
+  goal 6b20ea598e0f42e34802963b "Synthetic goal past deadline" deadline=2026-12-12 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.812Z
+  goal 6b20ea598e0f42e34802963d "Synthetic goal 45 days away" deadline=2027-01-29 hoursPerDay=1.5 updatedAt=2026-12-15T07:20:57.815Z
+  goal 6b20ea598e0f42e34802963f "Synthetic goal edited after preview" deadline=2026-12-19 hoursPerDay=2 updatedAt=2026-12-15T07:21:23.133Z
+  plan 6b20ea6d8e0f42e34802964c goalId=6b20ea4e492de747732e7ae7 source=ai title="AI Study Plan: React (synthetic seed)" draftKey=6023fed11c34... generatedPlan="Day 1 (2026-12-15): - 0.5 h: Prerequisites review: understanding JavaScript ES6 arrow functions and array methods - 0.5 h: Introduction to R... [1243 chars]"
+
+################ RUN 2 ################
+===== 2026-12-15T07:22:30.768Z | S0 before any request: only synthetic goals, no plans | db=w2_01_study_plan =====
+studygoals: 5   studyplans: 0
+  goal 6b20eaaf492de747732e7ae8 "React (synthetic seed)" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:23.242Z
+  goal 6b20eab61ce974bbbee9973c "Synthetic goal due today" deadline=2026-12-15 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.718Z
+  goal 6b20eab61ce974bbbee9973e "Synthetic goal past deadline" deadline=2026-12-12 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.722Z
+  goal 6b20eab61ce974bbbee99740 "Synthetic goal 45 days away" deadline=2027-01-29 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.724Z
+  goal 6b20eab61ce974bbbee99742 "Synthetic goal edited after preview" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.725Z
+
+===== 2026-12-15T07:22:40.458Z | S5 before preview + regenerate of the seed goal | db=w2_01_study_plan =====
+studygoals: 5   studyplans: 0
+  goal 6b20eaaf492de747732e7ae8 "React (synthetic seed)" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:23.242Z
+  goal 6b20eab61ce974bbbee9973c "Synthetic goal due today" deadline=2026-12-15 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.718Z
+  goal 6b20eab61ce974bbbee9973e "Synthetic goal past deadline" deadline=2026-12-12 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.722Z
+  goal 6b20eab61ce974bbbee99740 "Synthetic goal 45 days away" deadline=2027-01-29 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.724Z
+  goal 6b20eab61ce974bbbee99742 "Synthetic goal edited after preview" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.725Z
+
+===== 2026-12-15T07:23:28.763Z | S5 after preview + 2 regenerations (counts must be unchanged) | db=w2_01_study_plan =====
+studygoals: 5   studyplans: 0
+  goal 6b20eaaf492de747732e7ae8 "React (synthetic seed)" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:23.242Z
+  goal 6b20eab61ce974bbbee9973c "Synthetic goal due today" deadline=2026-12-15 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.718Z
+  goal 6b20eab61ce974bbbee9973e "Synthetic goal past deadline" deadline=2026-12-12 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.722Z
+  goal 6b20eab61ce974bbbee99740 "Synthetic goal 45 days away" deadline=2027-01-29 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.724Z
+  goal 6b20eab61ce974bbbee99742 "Synthetic goal edited after preview" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.725Z
+
+===== 2026-12-15T07:23:30.310Z | S6 after confirm: exactly one ai plan for the seed goal | db=w2_01_study_plan =====
+studygoals: 5   studyplans: 1
+  goal 6b20eaaf492de747732e7ae8 "React (synthetic seed)" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:23.242Z
+  goal 6b20eab61ce974bbbee9973c "Synthetic goal due today" deadline=2026-12-15 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.718Z
+  goal 6b20eab61ce974bbbee9973e "Synthetic goal past deadline" deadline=2026-12-12 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.722Z
+  goal 6b20eab61ce974bbbee99740 "Synthetic goal 45 days away" deadline=2027-01-29 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.724Z
+  goal 6b20eab61ce974bbbee99742 "Synthetic goal edited after preview" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.725Z
+  plan 6b20eaf01ce974bbbee99750 goalId=6b20eaaf492de747732e7ae8 source=ai title="AI Study Plan: React (synthetic seed)" draftKey=6f164e7bbd96... generatedPlan="Day 1 (2026-12-15): - 0.5 h: Core prerequisites review on JavaScript ES6 basics - 0.5 h: Introduction to React Hooks and useState - 0.3 h: P... [1221 chars]"
+
+===== 2026-12-15T07:23:31.833Z | S11 after duplicate confirm: still one plan | db=w2_01_study_plan =====
+studygoals: 5   studyplans: 1
+  goal 6b20eaaf492de747732e7ae8 "React (synthetic seed)" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:23.242Z
+  goal 6b20eab61ce974bbbee9973c "Synthetic goal due today" deadline=2026-12-15 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.718Z
+  goal 6b20eab61ce974bbbee9973e "Synthetic goal past deadline" deadline=2026-12-12 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.722Z
+  goal 6b20eab61ce974bbbee99740 "Synthetic goal 45 days away" deadline=2027-01-29 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.724Z
+  goal 6b20eab61ce974bbbee99742 "Synthetic goal edited after preview" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.725Z
+  plan 6b20eaf01ce974bbbee99750 goalId=6b20eaaf492de747732e7ae8 source=ai title="AI Study Plan: React (synthetic seed)" draftKey=6f164e7bbd96... generatedPlan="Day 1 (2026-12-15): - 0.5 h: Core prerequisites review on JavaScript ES6 basics - 0.5 h: Introduction to React Hooks and useState - 0.3 h: P... [1221 chars]"
+
+===== 2026-12-15T07:23:36.913Z | S7 after the 409: still only the one plan from S6 | db=w2_01_study_plan =====
+studygoals: 5   studyplans: 1
+  goal 6b20eaaf492de747732e7ae8 "React (synthetic seed)" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:23.242Z
+  goal 6b20eab61ce974bbbee9973c "Synthetic goal due today" deadline=2026-12-15 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.718Z
+  goal 6b20eab61ce974bbbee9973e "Synthetic goal past deadline" deadline=2026-12-12 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.722Z
+  goal 6b20eab61ce974bbbee99740 "Synthetic goal 45 days away" deadline=2027-01-29 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.724Z
+  goal 6b20eab61ce974bbbee99742 "Synthetic goal edited after preview" deadline=2026-12-19 hoursPerDay=2 updatedAt=2026-12-15T07:23:35.391Z
+  plan 6b20eaf01ce974bbbee99750 goalId=6b20eaaf492de747732e7ae8 source=ai title="AI Study Plan: React (synthetic seed)" draftKey=6f164e7bbd96... generatedPlan="Day 1 (2026-12-15): - 0.5 h: Core prerequisites review on JavaScript ES6 basics - 0.5 h: Introduction to React Hooks and useState - 0.3 h: P... [1221 chars]"
+
+===== 2026-12-15T07:23:44.474Z | S9 before provider failure | db=w2_01_study_plan =====
+studygoals: 5   studyplans: 1
+  goal 6b20eaaf492de747732e7ae8 "React (synthetic seed)" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:23.242Z
+  goal 6b20eab61ce974bbbee9973c "Synthetic goal due today" deadline=2026-12-15 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.718Z
+  goal 6b20eab61ce974bbbee9973e "Synthetic goal past deadline" deadline=2026-12-12 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.722Z
+  goal 6b20eab61ce974bbbee99740 "Synthetic goal 45 days away" deadline=2027-01-29 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.724Z
+  goal 6b20eab61ce974bbbee99742 "Synthetic goal edited after preview" deadline=2026-12-19 hoursPerDay=2 updatedAt=2026-12-15T07:23:35.391Z
+  plan 6b20eaf01ce974bbbee99750 goalId=6b20eaaf492de747732e7ae8 source=ai title="AI Study Plan: React (synthetic seed)" draftKey=6f164e7bbd96... generatedPlan="Day 1 (2026-12-15): - 0.5 h: Core prerequisites review on JavaScript ES6 basics - 0.5 h: Introduction to React Hooks and useState - 0.3 h: P... [1221 chars]"
+
+===== 2026-12-15T07:23:46.256Z | S9 after provider failure: counts unchanged | db=w2_01_study_plan =====
+studygoals: 5   studyplans: 1
+  goal 6b20eaaf492de747732e7ae8 "React (synthetic seed)" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:23.242Z
+  goal 6b20eab61ce974bbbee9973c "Synthetic goal due today" deadline=2026-12-15 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.718Z
+  goal 6b20eab61ce974bbbee9973e "Synthetic goal past deadline" deadline=2026-12-12 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.722Z
+  goal 6b20eab61ce974bbbee99740 "Synthetic goal 45 days away" deadline=2027-01-29 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.724Z
+  goal 6b20eab61ce974bbbee99742 "Synthetic goal edited after preview" deadline=2026-12-19 hoursPerDay=2 updatedAt=2026-12-15T07:23:35.391Z
+  plan 6b20eaf01ce974bbbee99750 goalId=6b20eaaf492de747732e7ae8 source=ai title="AI Study Plan: React (synthetic seed)" draftKey=6f164e7bbd96... generatedPlan="Day 1 (2026-12-15): - 0.5 h: Core prerequisites review on JavaScript ES6 basics - 0.5 h: Introduction to React Hooks and useState - 0.3 h: P... [1221 chars]"
+
+===== 2026-12-15T07:24:12.586Z | S12 just before stopping mongod (db-down scenario) | db=w2_01_study_plan =====
+studygoals: 5   studyplans: 1
+  goal 6b20eaaf492de747732e7ae8 "React (synthetic seed)" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:23.242Z
+  goal 6b20eab61ce974bbbee9973c "Synthetic goal due today" deadline=2026-12-15 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.718Z
+  goal 6b20eab61ce974bbbee9973e "Synthetic goal past deadline" deadline=2026-12-12 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.722Z
+  goal 6b20eab61ce974bbbee99740 "Synthetic goal 45 days away" deadline=2027-01-29 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.724Z
+  goal 6b20eab61ce974bbbee99742 "Synthetic goal edited after preview" deadline=2026-12-19 hoursPerDay=2 updatedAt=2026-12-15T07:23:35.391Z
+  plan 6b20eaf01ce974bbbee99750 goalId=6b20eaaf492de747732e7ae8 source=ai title="AI Study Plan: React (synthetic seed)" draftKey=6f164e7bbd96... generatedPlan="Day 1 (2026-12-15): - 0.5 h: Core prerequisites review on JavaScript ES6 basics - 0.5 h: Introduction to React Hooks and useState - 0.3 h: P... [1221 chars]"
+
+===== 2026-12-15T07:24:31.413Z | S12 after mongod restart (data survived) | db=w2_01_study_plan =====
+studygoals: 5   studyplans: 1
+  goal 6b20eaaf492de747732e7ae8 "React (synthetic seed)" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:23.242Z
+  goal 6b20eab61ce974bbbee9973c "Synthetic goal due today" deadline=2026-12-15 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.718Z
+  goal 6b20eab61ce974bbbee9973e "Synthetic goal past deadline" deadline=2026-12-12 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.722Z
+  goal 6b20eab61ce974bbbee99740 "Synthetic goal 45 days away" deadline=2027-01-29 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.724Z
+  goal 6b20eab61ce974bbbee99742 "Synthetic goal edited after preview" deadline=2026-12-19 hoursPerDay=2 updatedAt=2026-12-15T07:23:35.391Z
+  plan 6b20eaf01ce974bbbee99750 goalId=6b20eaaf492de747732e7ae8 source=ai title="AI Study Plan: React (synthetic seed)" draftKey=6f164e7bbd96... generatedPlan="Day 1 (2026-12-15): - 0.5 h: Core prerequisites review on JavaScript ES6 basics - 0.5 h: Introduction to React Hooks and useState - 0.3 h: P... [1221 chars]"
+
+===== 2026-12-15T07:24:54.592Z | S13 before UI run | db=w2_01_study_plan =====
+studygoals: 5   studyplans: 1
+  goal 6b20eaaf492de747732e7ae8 "React (synthetic seed)" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:23.242Z
+  goal 6b20eab61ce974bbbee9973c "Synthetic goal due today" deadline=2026-12-15 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.718Z
+  goal 6b20eab61ce974bbbee9973e "Synthetic goal past deadline" deadline=2026-12-12 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.722Z
+  goal 6b20eab61ce974bbbee99740 "Synthetic goal 45 days away" deadline=2027-01-29 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.724Z
+  goal 6b20eab61ce974bbbee99742 "Synthetic goal edited after preview" deadline=2026-12-19 hoursPerDay=2 updatedAt=2026-12-15T07:23:35.391Z
+  plan 6b20eaf01ce974bbbee99750 goalId=6b20eaaf492de747732e7ae8 source=ai title="AI Study Plan: React (synthetic seed)" draftKey=6f164e7bbd96... generatedPlan="Day 1 (2026-12-15): - 0.5 h: Core prerequisites review on JavaScript ES6 basics - 0.5 h: Introduction to React Hooks and useState - 0.3 h: P... [1221 chars]"
+
+===== 2026-12-15T07:25:13.700Z | S14 after UI run (UI demo goal plan added by the UI, other UI goals have no plan) | db=w2_01_study_plan =====
+studygoals: 7   studyplans: 2
+  goal 6b20eaaf492de747732e7ae8 "React (synthetic seed)" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:23.242Z
+  goal 6b20eab61ce974bbbee9973c "Synthetic goal due today" deadline=2026-12-15 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.718Z
+  goal 6b20eab61ce974bbbee9973e "Synthetic goal past deadline" deadline=2026-12-12 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.722Z
+  goal 6b20eab61ce974bbbee99740 "Synthetic goal 45 days away" deadline=2027-01-29 hoursPerDay=1.5 updatedAt=2026-12-15T07:22:30.724Z
+  goal 6b20eab61ce974bbbee99742 "Synthetic goal edited after preview" deadline=2026-12-19 hoursPerDay=2 updatedAt=2026-12-15T07:23:35.391Z
+  goal 6b20eb471ce974bbbee9975d "UI demo goal (synthetic)" deadline=2026-12-19 hoursPerDay=1.5 updatedAt=2026-12-15T07:24:55.114Z
+  goal 6b20eb471ce974bbbee9975f "UI stale-preview goal (synthetic)" deadline=2026-12-19 hoursPerDay=2 updatedAt=2026-12-15T07:25:02.961Z
+  plan 6b20eaf01ce974bbbee99750 goalId=6b20eaaf492de747732e7ae8 source=ai title="AI Study Plan: React (synthetic seed)" draftKey=6f164e7bbd96... generatedPlan="Day 1 (2026-12-15): - 0.5 h: Core prerequisites review on JavaScript ES6 basics - 0.5 h: Introduction to React Hooks and useState - 0.3 h: P... [1221 chars]"
+  plan 6b20eb4a1ce974bbbee99768 goalId=6b20eb471ce974bbbee9975d source=ai title="AI Study Plan: UI demo goal (synthetic)" draftKey=bc8da0d88ea7... generatedPlan="Day 1 (2026-12-15): - 0.5 h: Learn basics of Hooks in React - 0.5 h: Practical exercises building a simple state hook component - 0.5 h: Rev... [920 chars]"
+
