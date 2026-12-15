@@ -1,0 +1,341 @@
+{
+  "title": "Week 3 / 01 Memory-Enabled Coding Tutor - live run (map mode)",
+  "capturedAt": "2026-12-15T07:24:55.765Z",
+  "items": [
+    {
+      "n": 1,
+      "name": "Chat A: state preference JavaScript",
+      "expect": "200, acknowledged",
+      "request": {
+        "method": "POST",
+        "body": {
+          "conversationId": "live-chat-a",
+          "prompt": "My preferred language is JavaScript. Just acknowledge in one short sentence."
+        },
+        "url": "http://localhost:4201/api/tutor/chat"
+      },
+      "response": {
+        "status": 200,
+        "ms": 1947,
+        "body": {
+          "conversationId": "live-chat-a",
+          "response": "Got it, we will use JavaScript for our examples!"
+        }
+      },
+      "note": "Model input seen by the server (role + first 80 chars): model input: 2 message(s) |   1. system: \"You are a patient coding tutor for beginners. Explain concepts clearly with shor\" |   2. user: \"My preferred language is JavaScript. Just acknowledge in one short sentence.\""
+    },
+    {
+      "n": 2,
+      "name": "Chat A: which language?",
+      "expect": "Recalls JavaScript",
+      "request": {
+        "method": "POST",
+        "body": {
+          "conversationId": "live-chat-a",
+          "prompt": "Which language did I say is my preferred one? Answer in one short sentence."
+        },
+        "url": "http://localhost:4201/api/tutor/chat"
+      },
+      "response": {
+        "status": 200,
+        "ms": 897,
+        "body": {
+          "conversationId": "live-chat-a",
+          "response": "You said your preferred language is JavaScript."
+        }
+      },
+      "note": "Model input seen by the server (role + first 80 chars): model input: 4 message(s) |   1. system: \"You are a patient coding tutor for beginners. Explain concepts clearly with shor\" |   2. user: \"My preferred language is JavaScript. Just acknowledge in one short sentence.\" |   3. assistant: \"Got it, we will use JavaScript for our examples!\" |   4. user: \"Which language did I say is my preferred one? Answer in one short sentence.\""
+    },
+    {
+      "n": 3,
+      "name": "Chat B: state preference Python",
+      "expect": "200, acknowledged",
+      "request": {
+        "method": "POST",
+        "body": {
+          "conversationId": "live-chat-b",
+          "prompt": "My preferred language is Python. Just acknowledge in one short sentence."
+        },
+        "url": "http://localhost:4201/api/tutor/chat"
+      },
+      "response": {
+        "status": 200,
+        "ms": 1226,
+        "body": {
+          "conversationId": "live-chat-b",
+          "response": "Got it, we will use Python for our coding practice!"
+        }
+      },
+      "note": "Model input seen by the server (role + first 80 chars): model input: 2 message(s) |   1. system: \"You are a patient coding tutor for beginners. Explain concepts clearly with shor\" |   2. user: \"My preferred language is Python. Just acknowledge in one short sentence.\""
+    },
+    {
+      "n": 4,
+      "name": "Chat B: which language?",
+      "expect": "Recalls Python, not A's JavaScript",
+      "request": {
+        "method": "POST",
+        "body": {
+          "conversationId": "live-chat-b",
+          "prompt": "Which language did I say is my preferred one? Answer in one short sentence."
+        },
+        "url": "http://localhost:4201/api/tutor/chat"
+      },
+      "response": {
+        "status": 200,
+        "ms": 1029,
+        "body": {
+          "conversationId": "live-chat-b",
+          "response": "You said your preferred language is Python."
+        }
+      },
+      "note": "Model input seen by the server (role + first 80 chars): model input: 4 message(s) |   1. system: \"You are a patient coding tutor for beginners. Explain concepts clearly with shor\" |   2. user: \"My preferred language is Python. Just acknowledge in one short sentence.\" |   3. assistant: \"Got it, we will use Python for our coding practice!\" |   4. user: \"Which language did I say is my preferred one? Answer in one short sentence.\""
+    },
+    {
+      "n": 5,
+      "name": "Chat C: explain closures",
+      "expect": "200, explanation with example",
+      "request": {
+        "method": "POST",
+        "body": {
+          "conversationId": "live-chat-c",
+          "prompt": "Explain closures in JavaScript with one tiny example."
+        },
+        "url": "http://localhost:4201/api/tutor/chat"
+      },
+      "response": {
+        "status": 200,
+        "ms": 1540,
+        "body": {
+          "conversationId": "live-chat-c",
+          "response": "A closure is a function that remembers and can access variables from its outer scope, even after that outer function has finished running.\n\nHere is a tiny example:\n\nfunction createGreeter(name) {\n  // 'name' is in the outer scope\n  return function() {\n    console.log(\"Hello, \" + name);\n  };\n}\n\nconst sayHello = createGreeter(\"Alice\");\nsayHello(); // Output: Hello, Alice\n\nEven though createGreeter has finished running, the inner function still remembers the variable \"name\"."
+        }
+      },
+      "note": "First attempt returned 502 (provider quota); this is the retry after 45 s. Model input seen by the server (role + first 80 chars): model input: 2 message(s) |   1. system: \"You are a patient coding tutor for beginners. Explain concepts clearly with shor\" |   2. user: \"Explain closures in JavaScript with one tiny example.\""
+    },
+    {
+      "n": 6,
+      "name": "Chat C: simplify the previous example",
+      "expect": "Uses the previous assistant message",
+      "request": {
+        "method": "POST",
+        "body": {
+          "conversationId": "live-chat-c",
+          "prompt": "Simplify the previous example."
+        },
+        "url": "http://localhost:4201/api/tutor/chat"
+      },
+      "response": {
+        "status": 200,
+        "ms": 1763,
+        "body": {
+          "conversationId": "live-chat-c",
+          "response": "Here is an even simpler example:\n\nfunction outer() {\n  let message = \"Hi\";\n  return function() {\n    console.log(message);\n  };\n}\n\nconst run = outer();\nrun(); // Output: Hi\n\nThe inner function closes over the variable `message`, so it can still use it even after `outer()` is done."
+        }
+      },
+      "note": "Model input seen by the server (role + first 80 chars): model input: 4 message(s) |   1. system: \"You are a patient coding tutor for beginners. Explain concepts clearly with shor\" |   2. user: \"Explain closures in JavaScript with one tiny example.\" |   3. assistant: \"A closure is a function that remembers and can access variables from its outer s\" |   4. user: \"Simplify the previous example.\""
+    },
+    {
+      "n": 7,
+      "name": "Clear chat A",
+      "expect": "204, empty body",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:4201/api/tutor/conversations/live-chat-a"
+      },
+      "response": {
+        "status": 204,
+        "ms": 3,
+        "body": ""
+      },
+      "note": ""
+    },
+    {
+      "n": 8,
+      "name": "Chat A after clear: which language?",
+      "expect": "Empty previous history; model does not know",
+      "request": {
+        "method": "POST",
+        "body": {
+          "conversationId": "live-chat-a",
+          "prompt": "Which language did I say is my preferred one? Answer in one short sentence."
+        },
+        "url": "http://localhost:4201/api/tutor/chat"
+      },
+      "response": {
+        "status": 200,
+        "ms": 611,
+        "body": {
+          "conversationId": "live-chat-a",
+          "response": "You did not mention a preferred programming language in our conversation yet."
+        }
+      },
+      "note": "Model input seen by the server (role + first 80 chars): model input: 2 message(s) |   1. system: \"You are a patient coding tutor for beginners. Explain concepts clearly with shor\" |   2. user: \"Which language did I say is my preferred one? Answer in one short sentence.\""
+    },
+    {
+      "n": 9,
+      "name": "Chat B after clearing A: which language?",
+      "expect": "B history unaffected (still Python)",
+      "request": {
+        "method": "POST",
+        "body": {
+          "conversationId": "live-chat-b",
+          "prompt": "Which language did I say is my preferred one? Answer in one short sentence."
+        },
+        "url": "http://localhost:4201/api/tutor/chat"
+      },
+      "response": {
+        "status": 200,
+        "ms": 1174,
+        "body": {
+          "conversationId": "live-chat-b",
+          "response": "You said your preferred language is Python."
+        }
+      },
+      "note": "Model input seen by the server (role + first 80 chars): model input: 6 message(s) |   1. system: \"You are a patient coding tutor for beginners. Explain concepts clearly with shor\" |   2. user: \"My preferred language is Python. Just acknowledge in one short sentence.\" |   3. assistant: \"Got it, we will use Python for our coding practice!\" |   4. user: \"Which language did I say is my preferred one? Answer in one short sentence.\" |   5. assistant: \"You said your preferred language is Python.\" |   6. user: \"Which language did I say is my preferred one? Answer in one short sentence.\""
+    },
+    {
+      "n": 10,
+      "name": "Validation: missing conversationId",
+      "expect": "400, model not called",
+      "request": {
+        "method": "POST",
+        "body": {
+          "prompt": "hello"
+        },
+        "url": "http://localhost:4201/api/tutor/chat"
+      },
+      "response": {
+        "status": 400,
+        "ms": 3,
+        "body": {
+          "error": "Invalid request",
+          "details": [
+            {
+              "field": "conversationId",
+              "message": "conversationId is required"
+            }
+          ]
+        }
+      },
+      "note": ""
+    },
+    {
+      "n": 11,
+      "name": "Validation: empty prompt",
+      "expect": "400, model not called",
+      "request": {
+        "method": "POST",
+        "body": {
+          "conversationId": "live-chat-a",
+          "prompt": "   "
+        },
+        "url": "http://localhost:4201/api/tutor/chat"
+      },
+      "response": {
+        "status": 400,
+        "ms": 3,
+        "body": {
+          "error": "Invalid request",
+          "details": [
+            {
+              "field": "prompt",
+              "message": "prompt must not be empty"
+            }
+          ]
+        }
+      },
+      "note": ""
+    },
+    {
+      "n": 12,
+      "name": "Validation: bad id characters",
+      "expect": "400, model not called",
+      "request": {
+        "method": "POST",
+        "body": {
+          "conversationId": "chat/../1 !",
+          "prompt": "hello"
+        },
+        "url": "http://localhost:4201/api/tutor/chat"
+      },
+      "response": {
+        "status": 400,
+        "ms": 2,
+        "body": {
+          "error": "Invalid request",
+          "details": [
+            {
+              "field": "conversationId",
+              "message": "conversationId may only contain letters, digits, hyphens and underscores"
+            }
+          ]
+        }
+      },
+      "note": ""
+    },
+    {
+      "n": 13,
+      "name": "After backend restart: chat B asks which language",
+      "expect": "History gone; model does not recall Python",
+      "request": {
+        "method": "POST",
+        "body": {
+          "conversationId": "live-chat-b",
+          "prompt": "Which language did I say is my preferred one? Answer in one short sentence."
+        },
+        "url": "http://localhost:4201/api/tutor/chat"
+      },
+      "response": {
+        "status": 200,
+        "ms": 1381,
+        "body": {
+          "conversationId": "live-chat-b",
+          "response": "You did not mention your preferred programming language in our conversation yet."
+        }
+      },
+      "note": "Model input seen by the server (role + first 80 chars): model input: 2 message(s) |   1. system: \"You are a patient coding tutor for beginners. Explain concepts clearly with shor\" |   2. user: \"Which language did I say is my preferred one? Answer in one short sentence.\""
+    },
+    {
+      "n": 14,
+      "name": "Model failure (invalid key): turn 1",
+      "expect": "502, generic error, no upstream text",
+      "request": {
+        "method": "POST",
+        "body": {
+          "conversationId": "fail-chat",
+          "prompt": "My preferred language is Rust. Just acknowledge."
+        },
+        "url": "http://localhost:4213/api/tutor/chat"
+      },
+      "response": {
+        "status": 502,
+        "ms": 220,
+        "body": {
+          "error": "The AI service is unavailable right now. Please try again later."
+        }
+      },
+      "note": "Model input seen by the server (role + first 80 chars): model input: 2 message(s) |   1. system: \"You are a patient coding tutor for beginners. Explain concepts clearly with shor\" |   2. user: \"My preferred language is Rust. Just acknowledge.\""
+    },
+    {
+      "n": 15,
+      "name": "Model failure: turn 2 proves history unchanged",
+      "expect": "502 again; trace shows only system + current prompt (turn 1 was not stored)",
+      "request": {
+        "method": "POST",
+        "body": {
+          "conversationId": "fail-chat",
+          "prompt": "Which language did I say is my preferred one?"
+        },
+        "url": "http://localhost:4213/api/tutor/chat"
+      },
+      "response": {
+        "status": 502,
+        "ms": 86,
+        "body": {
+          "error": "The AI service is unavailable right now. Please try again later."
+        }
+      },
+      "note": "Model input seen by the server (role + first 80 chars): model input: 2 message(s) |   1. system: \"You are a patient coding tutor for beginners. Explain concepts clearly with shor\" |   2. user: \"Which language did I say is my preferred one?\""
+    }
+  ]
+}

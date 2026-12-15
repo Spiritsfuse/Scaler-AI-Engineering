@@ -1,0 +1,163 @@
+NOTES (added by hand; everything after this block is raw script and server output)
+- A very first attempt was discarded and is not kept: its failure instance on port 4202 collided with a process of another job on this machine, so its failure steps were answered by a foreign server and were invalid. The script was fixed (it now trusts /health only after its own child prints the listening line, the failure instance uses port 4213).
+- Run 1 below (07:18) is kept as is: steps 9 and 13 returned 502 because the shared free-tier Gemini quota was exhausted (real provider errors; the server logged them and stored nothing). The script then gained a single 45 s retry for non-failure scenarios.
+- Two further attempts crashed before writing output because of a port clash on the failure instance (4203) and left no log.
+- The LAST block (07:23) is the final run: its evidence/live-run.json and screenshots are the ones cited in the README. Step 5 there needed one retry after a quota 502.
+- The server never prints the API key.
+
+===== live run 2026-12-15T07:18:57.196Z (map mode, DEBUG_TRACE=true, real Gemini) =====
+#1 Chat A: state preference JavaScript: HTTP 200 (995 ms) answer="Got it, we will use JavaScript for our examples!"
+      server> [trace] model input: 2 message(s)
+      server> [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+      server> [trace]   2. user: "My preferred language is JavaScript. Just acknowledge in one short sentence."
+      server> [tutor] 200 mode=map took 976 ms
+#2 Chat A: which language?: HTTP 200 (5636 ms) answer="You said your preferred language is JavaScript."
+      server> [trace] model input: 4 message(s)
+      server> [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+      server> [trace]   2. user: "My preferred language is JavaScript. Just acknowledge in one short sentence."
+      server> [trace]   3. assistant: "Got it, we will use JavaScript for our examples!"
+      server> [trace]   4. user: "Which language did I say is my preferred one? Answer in one short sentence."
+      server> [tutor] 200 mode=map took 5634 ms
+#3 Chat B: state preference Python: HTTP 200 (2861 ms) answer="Got it, we will use Python for our coding sessions!"
+      server> [trace] model input: 2 message(s)
+      server> [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+      server> [trace]   2. user: "My preferred language is Python. Just acknowledge in one short sentence."
+      server> [tutor] 200 mode=map took 2859 ms
+#4 Chat B: which language?: HTTP 200 (1670 ms) answer="You said your preferred language is Python."
+      server> [trace] model input: 4 message(s)
+      server> [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+      server> [trace]   2. user: "My preferred language is Python. Just acknowledge in one short sentence."
+      server> [trace]   3. assistant: "Got it, we will use Python for our coding sessions!"
+      server> [trace]   4. user: "Which language did I say is my preferred one? Answer in one short sentence."
+      server> [tutor] 200 mode=map took 1666 ms
+#5 Chat C: explain closures: HTTP 200 (1187 ms) answer="A closure is a function that remembers and has access to the variables in its outer scope, even after that outer function has finished running. Here is a tiny e"
+      server> [trace] model input: 2 message(s)
+      server> [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+      server> [trace]   2. user: "Explain closures in JavaScript with one tiny example."
+      server> [tutor] 200 mode=map took 1185 ms
+#6 Chat C: simplify the previous example: HTTP 200 (1928 ms) answer="Here is an even simpler example: function outer() { let message = \"Hello!\"; return function() { console.log(message); }; } const sayHello = outer(); sayHello();"
+      server> [trace] model input: 4 message(s)
+      server> [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+      server> [trace]   2. user: "Explain closures in JavaScript with one tiny example."
+      server> [trace]   3. assistant: "A closure is a function that remembers and has access to the variables in its ou"
+      server> [trace]   4. user: "Simplify the previous example."
+      server> [tutor] 200 mode=map took 1926 ms
+#7 Clear chat A: HTTP 204 (2 ms)
+      server> [tutor] 204 conversation cleared
+#8 Chat A after clear: which language?: HTTP 200 (1160 ms) answer="You did not mention your preferred programming language in our conversation yet."
+      server> [trace] model input: 2 message(s)
+      server> [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+      server> [trace]   2. user: "Which language did I say is my preferred one? Answer in one short sentence."
+      server> [tutor] 200 mode=map took 1158 ms
+#9 Chat B after clearing A: which language?: HTTP 502 (148 ms)
+      server> [trace] model input: 6 message(s)
+      server> [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+      server> [trace]   2. user: "My preferred language is Python. Just acknowledge in one short sentence."
+      server> [trace]   3. assistant: "Got it, we will use Python for our coding sessions!"
+      server> [trace]   4. user: "Which language did I say is my preferred one? Answer in one short sentence."
+      server> [trace]   5. assistant: "You said your preferred language is Python."
+      server> [trace]   6. user: "Which language did I say is my preferred one? Answer in one short sentence."
+      server> [tutor] 502 upstream failure: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+#10 Validation: missing conversationId: HTTP 400 (3 ms)
+      server> [tutor] 400 rejected before model call
+#11 Validation: empty prompt: HTTP 400 (2 ms)
+      server> [tutor] 400 rejected before model call
+#12 Validation: bad id characters: HTTP 400 (2 ms)
+      server> [tutor] 400 rejected before model call
+--- restarting the backend (stop + start): all Map histories should disappear
+#13 After backend restart: chat B asks which language: HTTP 502 (309 ms)
+      server> [trace] model input: 2 message(s)
+      server> [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+      server> [trace]   2. user: "Which language did I say is my preferred one? Answer in one short sentence."
+      server> [tutor] 502 upstream failure: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+#14 Model failure (invalid key): turn 1: HTTP 502 (268 ms)
+      server> [trace] model input: 2 message(s)
+      server> [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+      server> [trace]   2. user: "My preferred language is Rust. Just acknowledge."
+      server> [tutor] 502 upstream failure: API key not valid. Please pass a valid API key.
+#15 Model failure: turn 2 proves history unchanged: HTTP 502 (110 ms)
+      server> [trace] model input: 2 message(s)
+      server> [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+      server> [trace]   2. user: "Which language did I say is my preferred one?"
+      server> [tutor] 502 upstream failure: API key not valid. Please pass a valid API key.
+
+===== live run 2026-12-15T07:23:36.505Z (map mode, DEBUG_TRACE=true, real Gemini) =====
+#1 Chat A: state preference JavaScript: HTTP 200 (1947 ms) answer="Got it, we will use JavaScript for our examples!"
+      server> [trace] model input: 2 message(s)
+      server> [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+      server> [trace]   2. user: "My preferred language is JavaScript. Just acknowledge in one short sentence."
+      server> [tutor] 200 mode=map took 1928 ms
+#2 Chat A: which language?: HTTP 200 (897 ms) answer="You said your preferred language is JavaScript."
+      server> [trace] model input: 4 message(s)
+      server> [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+      server> [trace]   2. user: "My preferred language is JavaScript. Just acknowledge in one short sentence."
+      server> [trace]   3. assistant: "Got it, we will use JavaScript for our examples!"
+      server> [trace]   4. user: "Which language did I say is my preferred one? Answer in one short sentence."
+      server> [tutor] 200 mode=map took 893 ms
+#3 Chat B: state preference Python: HTTP 200 (1226 ms) answer="Got it, we will use Python for our coding practice!"
+      server> [trace] model input: 2 message(s)
+      server> [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+      server> [trace]   2. user: "My preferred language is Python. Just acknowledge in one short sentence."
+      server> [tutor] 200 mode=map took 1222 ms
+#4 Chat B: which language?: HTTP 200 (1029 ms) answer="You said your preferred language is Python."
+      server> [trace] model input: 4 message(s)
+      server> [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+      server> [trace]   2. user: "My preferred language is Python. Just acknowledge in one short sentence."
+      server> [trace]   3. assistant: "Got it, we will use Python for our coding practice!"
+      server> [trace]   4. user: "Which language did I say is my preferred one? Answer in one short sentence."
+      server> [tutor] 200 mode=map took 1026 ms
+      (502 on "Chat C: explain closures"; waiting 45 s and retrying once, likely free-tier quota)
+      server> [first attempt] [trace] model input: 2 message(s)
+      server> [first attempt] [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+      server> [first attempt] [trace]   2. user: "Explain closures in JavaScript with one tiny example."
+      server> [first attempt] [tutor] 502 upstream failure: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+#5 Chat C: explain closures: HTTP 200 (1540 ms) answer="A closure is a function that remembers and can access variables from its outer scope, even after that outer function has finished running. Here is a tiny exampl"
+      server> [trace] model input: 2 message(s)
+      server> [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+      server> [trace]   2. user: "Explain closures in JavaScript with one tiny example."
+      server> [tutor] 200 mode=map took 1537 ms
+#6 Chat C: simplify the previous example: HTTP 200 (1763 ms) answer="Here is an even simpler example: function outer() { let message = \"Hi\"; return function() { console.log(message); }; } const run = outer(); run(); // Output: Hi"
+      server> [trace] model input: 4 message(s)
+      server> [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+      server> [trace]   2. user: "Explain closures in JavaScript with one tiny example."
+      server> [trace]   3. assistant: "A closure is a function that remembers and can access variables from its outer s"
+      server> [trace]   4. user: "Simplify the previous example."
+      server> [tutor] 200 mode=map took 1760 ms
+#7 Clear chat A: HTTP 204 (3 ms)
+      server> [tutor] 204 conversation cleared
+#8 Chat A after clear: which language?: HTTP 200 (611 ms) answer="You did not mention a preferred programming language in our conversation yet."
+      server> [trace] model input: 2 message(s)
+      server> [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+      server> [trace]   2. user: "Which language did I say is my preferred one? Answer in one short sentence."
+      server> [tutor] 200 mode=map took 608 ms
+#9 Chat B after clearing A: which language?: HTTP 200 (1174 ms) answer="You said your preferred language is Python."
+      server> [trace] model input: 6 message(s)
+      server> [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+      server> [trace]   2. user: "My preferred language is Python. Just acknowledge in one short sentence."
+      server> [trace]   3. assistant: "Got it, we will use Python for our coding practice!"
+      server> [trace]   4. user: "Which language did I say is my preferred one? Answer in one short sentence."
+      server> [trace]   5. assistant: "You said your preferred language is Python."
+      server> [trace]   6. user: "Which language did I say is my preferred one? Answer in one short sentence."
+      server> [tutor] 200 mode=map took 1171 ms
+#10 Validation: missing conversationId: HTTP 400 (3 ms)
+      server> [tutor] 400 rejected before model call
+#11 Validation: empty prompt: HTTP 400 (3 ms)
+      server> [tutor] 400 rejected before model call
+#12 Validation: bad id characters: HTTP 400 (2 ms)
+      server> [tutor] 400 rejected before model call
+--- restarting the backend (stop + start): all Map histories should disappear
+#13 After backend restart: chat B asks which language: HTTP 200 (1381 ms) answer="You did not mention your preferred programming language in our conversation yet."
+      server> [trace] model input: 2 message(s)
+      server> [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+      server> [trace]   2. user: "Which language did I say is my preferred one? Answer in one short sentence."
+      server> [tutor] 200 mode=map took 1366 ms
+#14 Model failure (invalid key): turn 1: HTTP 502 (220 ms)
+      server> [trace] model input: 2 message(s)
+      server> [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+      server> [trace]   2. user: "My preferred language is Rust. Just acknowledge."
+      server> [tutor] 502 upstream failure: API key not valid. Please pass a valid API key.
+#15 Model failure: turn 2 proves history unchanged: HTTP 502 (86 ms)
+      server> [trace] model input: 2 message(s)
+      server> [trace]   1. system: "You are a patient coding tutor for beginners. Explain concepts clearly with shor"
+      server> [trace]   2. user: "Which language did I say is my preferred one?"
+      server> [tutor] 502 upstream failure: API key not valid. Please pass a valid API key.

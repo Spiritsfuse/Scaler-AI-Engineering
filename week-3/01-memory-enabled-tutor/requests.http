@@ -1,0 +1,97 @@
+# VS Code REST Client (humao.rest-client). Start the server first: npm start
+@baseUrl = http://localhost:4201
+
+### 1. Chat A: state preference (200)
+# @name aState
+POST {{baseUrl}}/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "chat-a", "prompt": "My preferred language is JavaScript. Just acknowledge in one short sentence." }
+
+### 2. Chat A: which language? (200, recalls JavaScript)
+# @name aRecall
+POST {{baseUrl}}/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "chat-a", "prompt": "Which language did I say is my preferred one? Answer in one short sentence." }
+
+### 3. Chat B: state preference (200)
+# @name bState
+POST {{baseUrl}}/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "chat-b", "prompt": "My preferred language is Python. Just acknowledge in one short sentence." }
+
+### 4. Chat B: which language? (200, recalls Python, not A's)
+# @name bRecall
+POST {{baseUrl}}/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "chat-b", "prompt": "Which language did I say is my preferred one? Answer in one short sentence." }
+
+### 5. Chat C: explain closures (200)
+# @name explainClosures
+POST {{baseUrl}}/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "chat-c", "prompt": "I am a beginner learning closures. Explain with a small example." }
+
+### 6. Chat C: simplify the previous example (200, uses the previous assistant message)
+# @name simplifyPrevious
+POST {{baseUrl}}/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "chat-c", "prompt": "Simplify the previous example." }
+
+### 7. Clear chat A (204)
+# @name clearA
+DELETE {{baseUrl}}/api/tutor/conversations/chat-a
+
+### 8. Chat A after clear (200, model does not know the language)
+# @name aAfterClear
+POST {{baseUrl}}/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "chat-a", "prompt": "Which language did I say is my preferred one? Answer in one short sentence." }
+
+### 9. Chat B after clearing A (200, still Python)
+# @name bAfterClear
+POST {{baseUrl}}/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "chat-b", "prompt": "Which language did I say is my preferred one? Answer in one short sentence." }
+
+### 10. Missing conversationId (400)
+# @name missingId
+POST {{baseUrl}}/api/tutor/chat
+Content-Type: application/json
+
+{ "prompt": "hello" }
+
+### 11. Empty prompt (400)
+# @name emptyPrompt
+POST {{baseUrl}}/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "chat-a", "prompt": "   " }
+
+### 12. Bad id characters (400)
+# @name badId
+POST {{baseUrl}}/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "chat/../1 !", "prompt": "hello" }
+
+### 13. Restart the backend (stop and start npm start), then repeat request 4: history is gone
+# @name afterRestart
+POST {{baseUrl}}/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "chat-b", "prompt": "Which language did I say is my preferred one? Answer in one short sentence." }
+
+### 14. Model failure (start a second instance: GEMINI_API_KEY=invalid-key-for-failure-demo PORT=4213 npm start) -> 502
+# @name modelFailure
+POST http://localhost:4213/api/tutor/chat
+Content-Type: application/json
+
+{ "conversationId": "fail-chat", "prompt": "My preferred language is Rust." }
