@@ -1,0 +1,75 @@
+=== API live-run 2026-12-15T07:24:00Z ===
+1. Chat A, message 1 (store a fact): 200 (827 ms) OK.
+2. Chat A, message 2 (same ID, recalls it): 200 (887 ms) PELICAN-42
+3. Chat B, refers only to A (isolation): 200 (615 ms) I have no record of a secret word in this conversation.
+4. DELETE chat A (server forgets A): 204 (2 ms) 
+5. Chat A after DELETE (fresh start): 200 (1136 ms) I have no record of a secret word in this conversation.
+6. Validation: empty prompt: 400 (3 ms) Invalid request
+7. Validation: whitespace-only prompt: 400 (3 ms) Invalid request
+8. Validation: bad conversationId (space): 400 (3 ms) Invalid request
+9. Validation: conversationId 101 characters: 400 (2 ms) Invalid request
+10. Validation: DELETE with invalid id: 400 (2 ms) Invalid request
+11. Provider failure (invalid key instance on 4212): 502 (125 ms) The AI service is unavailable right now. Please try again later.
+wrote evidence/live-run.json
+=== API server console (good key, port 4202), whole session incl. UI runs 1-3 and API live-run ===
+[tutor] listening on http://localhost:4202 (model: gemini-3.5-flash-lite, key: set)
+[tutor] 400 rejected before model call
+[tutor] 200 id=fail-chat historySent=0 messages, now stored=2, took 4054 ms
+[tutor] 200 id=fail-chat historySent=2 messages, now stored=4, took 798 ms
+[tutor] 200 id=9f0a3645-851f-4c15-98df-bd60f3041d98 historySent=0 messages, now stored=2, took 838 ms
+[tutor] 200 id=9f0a3645-851f-4c15-98df-bd60f3041d98 historySent=2 messages, now stored=4, took 2169 ms
+[tutor] 200 id=58d50164-27bb-4621-9a6d-a4d348526cb3 historySent=0 messages, now stored=2, took 880 ms
+[tutor] 200 id=58d50164-27bb-4621-9a6d-a4d348526cb3 historySent=2 messages, now stored=4, took 795 ms
+[tutor] 200 id=9f0a3645-851f-4c15-98df-bd60f3041d98 historySent=4 messages, now stored=6, took 689 ms
+[tutor] 200 id=9f0a3645-851f-4c15-98df-bd60f3041d98 historySent=6 messages, now stored=8, took 4624 ms
+[tutor] 502 id=2808a4ae... upstream failure: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+[tutor] 200 id=cd38018b-a338-4928-a295-bb23e1a56fb9 historySent=0 messages, now stored=2, took 2508 ms
+[tutor] 502 id=cd38018b... upstream failure: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+[tutor] 204 delete id=2808a4ae-edcc-4716-86fb-4ed937aec27f removed=false
+[tutor] 502 id=2808a4ae... upstream failure: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+[tutor] 502 id=a5451fc3... upstream failure: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+[tutor] 200 id=a5451fc3-5655-4233-841f-cec805492edf historySent=0 messages, now stored=2, took 2807 ms
+[tutor] 200 id=a5451fc3-5655-4233-841f-cec805492edf historySent=2 messages, now stored=4, took 2611 ms
+[tutor] 200 id=552da1b3-3e2e-4064-ac47-ff8db3e16ec7 historySent=0 messages, now stored=2, took 1995 ms
+[tutor] 200 id=552da1b3-3e2e-4064-ac47-ff8db3e16ec7 historySent=2 messages, now stored=4, took 817 ms
+[tutor] 200 id=a5451fc3-5655-4233-841f-cec805492edf historySent=4 messages, now stored=6, took 980 ms
+[tutor] 200 id=a5451fc3-5655-4233-841f-cec805492edf historySent=6 messages, now stored=8, took 1388 ms
+[tutor] 200 id=c5c9ec42-840d-46db-84bb-f662384ec272 historySent=0 messages, now stored=2, took 2987 ms
+[tutor] 200 id=9acf3ae9-9455-42d5-b05a-7f4a2556a8a1 historySent=0 messages, now stored=2, took 1369 ms
+[tutor] 200 id=9acf3ae9-9455-42d5-b05a-7f4a2556a8a1 historySent=2 messages, now stored=4, took 1738 ms
+[tutor] 204 delete id=c5c9ec42-840d-46db-84bb-f662384ec272 removed=true
+[tutor] 200 id=c5c9ec42-840d-46db-84bb-f662384ec272 historySent=0 messages, now stored=2, took 5318 ms
+[tutor] 200 id=5fafcf0a-d280-40b1-a5aa-afd93a5f59de historySent=0 messages, now stored=2, took 1243 ms
+[tutor] 200 id=5fafcf0a-d280-40b1-a5aa-afd93a5f59de historySent=2 messages, now stored=4, took 1128 ms
+[tutor] 200 id=abb02e85-e674-4116-9162-788e5c1b7916 historySent=0 messages, now stored=2, took 1250 ms
+[tutor] 200 id=abb02e85-e674-4116-9162-788e5c1b7916 historySent=2 messages, now stored=4, took 1169 ms
+[tutor] 200 id=5fafcf0a-d280-40b1-a5aa-afd93a5f59de historySent=4 messages, now stored=6, took 725 ms
+[tutor] 200 id=5fafcf0a-d280-40b1-a5aa-afd93a5f59de historySent=6 messages, now stored=8, took 1056 ms
+[tutor] 502 id=973233f5... upstream failure: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+[tutor] 502 id=973233f5... upstream failure: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+[tutor] 200 id=973233f5-f791-4d1d-bb03-8ccb65d11b2d historySent=0 messages, now stored=2, took 2001 ms
+[tutor] 200 id=0dc7d89b-e2f7-442e-b20e-6ae0b5e65dd9 historySent=0 messages, now stored=2, took 871 ms
+[tutor] 200 id=0dc7d89b-e2f7-442e-b20e-6ae0b5e65dd9 historySent=2 messages, now stored=4, took 1128 ms
+[tutor] 204 delete id=973233f5-f791-4d1d-bb03-8ccb65d11b2d removed=true
+[tutor] 200 id=973233f5-f791-4d1d-bb03-8ccb65d11b2d historySent=0 messages, now stored=2, took 1832 ms
+[tutor] 200 id=4a6a30ec-6e5e-4f87-af2b-7be5e198542d historySent=0 messages, now stored=2, took 780 ms
+[tutor] 502 id=4a6a30ec... upstream failure: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+[tutor] 200 id=4a6a30ec-6e5e-4f87-af2b-7be5e198542d historySent=2 messages, now stored=4, took 883 ms
+[tutor] 200 id=a9dc7692-5374-4a87-b36e-1d896eadc2a0 historySent=0 messages, now stored=2, took 612 ms
+[tutor] 204 delete id=4a6a30ec-6e5e-4f87-af2b-7be5e198542d removed=true
+[tutor] 200 id=4a6a30ec-6e5e-4f87-af2b-7be5e198542d historySent=0 messages, now stored=2, took 1134 ms
+[tutor] 400 rejected before model call
+[tutor] 400 rejected before model call
+[tutor] 400 rejected before model call
+[tutor] 400 rejected before model call
+
+=== API server console (INVALID key instance, port 4212) ===
+[tutor] listening on http://localhost:4212 (model: gemini-3.5-flash-lite, key: set)
+[tutor] 502 id=42959814... upstream failure: API key not valid. Please pass a valid API key.
+[tutor] 502 id=2f4825db... upstream failure: API key not valid. Please pass a valid API key.
+[tutor] 502 id=4f116c1e... upstream failure: API key not valid. Please pass a valid API key.
+[tutor] 502 id=871482a7... upstream failure: API key not valid. Please pass a valid API key.
+[tutor] 502 id=83516eeb... upstream failure: API key not valid. Please pass a valid API key.
+
+NOTE (author): the two lines with id=fail-chat in the 4202 server console above were NOT sent by this assignment. Another assignment's live-run script
+(week-3/01) happened to call port 4202 while this API was running; it is a real call to this server and is left in the log unedited.

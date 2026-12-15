@@ -1,0 +1,363 @@
+
+==================== UI RUN 2026-12-15T07:19:14.015Z ====================
+Real Edge + real UI (Vite) + real API + real Gemini. Requests below are what page.on('request') saw.
+
+--- 1. Initial page: one blank chat, ID created by the lazy initializer
+    CHECK PASS: initial chat has a UUID (9f0a3645-851f-4c15-98df-bd60f3041d98)
+    CHECK PASS: no requests sent just by loading the page
+    screenshot evidence/screenshots/ui-01-initial-blank-chat.png
+
+--- 2. Empty input is blocked
+    CHECK PASS: Send button is disabled for empty input
+    CHECK PASS: hint shown for blank submit
+    CHECK PASS: no request sent for empty/whitespace input
+    screenshot evidence/screenshots/ui-02-empty-input-blocked.png
+
+--- 3. Chat A: two messages must carry the SAME conversationId
+  [ui] REQUEST  POST /api/tutor/chat conversationId=9f0a3645-851f-4c15-98df-bd60f3041d98 prompt="For this test remember my secret word: PELICAN-42. Now explain a JavaScript closure in one sentence."
+    screenshot evidence/screenshots/ui-03-loading-chat-a.png
+    CHECK PASS: loading indicator shown while the request is pending
+  [ui] RESPONSE 200 POST /api/tutor/chat (841 ms)
+    CHECK PASS: reply to "For this test remember my secret word: P" is an assistant entry
+  [ui] REQUEST  POST /api/tutor/chat conversationId=9f0a3645-851f-4c15-98df-bd60f3041d98 prompt="What was my secret word? Reply with the word and one short closure example."
+  [ui] RESPONSE 200 POST /api/tutor/chat (2172 ms)
+    CHECK PASS: reply to "What was my secret word? Reply with the " is an assistant entry
+    CHECK PASS: two POSTs sent for chat A
+    CHECK PASS: both requests carry the same UUID
+    CHECK PASS: that UUID equals the one shown in the UI
+    CHECK PASS: chat A recalls its own secret word (memory works) (Your secret word is PELICAN-42. 
+
+Here is a short closure example:
+
+```javascrip)
+    CHECK PASS: chat title taken from the first message (no LLM)
+    screenshot evidence/screenshots/ui-04-chat-a-two-messages.png
+
+--- 4. New Chat B: new UUID, blank transcript
+    CHECK PASS: B has a different UUID (58d50164-27bb-4621-9a6d-a4d348526cb3)
+    CHECK PASS: B transcript is blank
+    CHECK PASS: sidebar lists two chats
+    screenshot evidence/screenshots/ui-05-new-chat-b-blank.png
+
+--- 5. Question in B that refers only to A: no A history supplied
+  [ui] REQUEST  POST /api/tutor/chat conversationId=58d50164-27bb-4621-9a6d-a4d348526cb3 prompt="What was the secret word I told you earlier?"
+  [ui] RESPONSE 200 POST /api/tutor/chat (883 ms)
+    CHECK PASS: reply to "What was the secret word I told you earl" is an assistant entry
+    CHECK PASS: request used B's UUID
+    CHECK PASS: B's answer does NOT contain A's secret word (I have no record of a secret word in this conversation.)
+    screenshot evidence/screenshots/ui-06-chat-b-no-access-to-a.png
+
+--- 6. Attempt to switch / New Chat while a request is loading
+  [ui] REQUEST  POST /api/tutor/chat conversationId=58d50164-27bb-4621-9a6d-a4d348526cb3 prompt="In one sentence, what is React state?"
+    CHECK PASS: chat list buttons are disabled while pending
+    CHECK PASS: New Chat button is disabled while pending
+    CHECK PASS: textarea and Send are disabled while pending
+    CHECK PASS: still on chat B after the forced click attempts
+    CHECK PASS: still two chats (no New Chat created)
+    (forced clicks on the disabled controls produced no extra request: 1 request since sending)
+    screenshot evidence/screenshots/ui-07-switch-blocked-while-loading.png
+  [ui] RESPONSE 200 POST /api/tutor/chat (798 ms)
+    CHECK PASS: reply landed in chat B
+
+--- 7. Switch back to A: transcript restored, follow-up uses A's UUID
+    CHECK PASS: active chat is A again
+    CHECK PASS: A transcript restored (4 entries)
+    screenshot evidence/screenshots/ui-08-switched-back-to-a.png
+  [ui] REQUEST  POST /api/tutor/chat conversationId=9f0a3645-851f-4c15-98df-bd60f3041d98 prompt="Reply with only my secret word."
+  [ui] RESPONSE 200 POST /api/tutor/chat (692 ms)
+    CHECK PASS: reply to "Reply with only my secret word." is an assistant entry
+    CHECK PASS: follow-up used A's UUID
+    CHECK PASS: A still remembers PELICAN-42 (PELICAN-42)
+    screenshot evidence/screenshots/ui-09-chat-a-followup.png
+
+--- 8. Refresh: the local chat list disappears (no persistence)
+    CHECK PASS: only one blank chat after refresh
+    CHECK PASS: a brand new UUID was created (2808a4ae-edcc-4716-86fb-4ed937aec27f)
+    CHECK PASS: nothing stored in localStorage/sessionStorage
+    screenshot evidence/screenshots/ui-10-after-refresh-list-gone.png
+  [probe] API PROBE (node fetch, NOT the page) POST /api/tutor/chat conversationId=9f0a3645-851f-4c15-98df-bd60f3041d98 prompt="What was my secret word? If you have no record say so." -> 200 "PELICAN-42"
+    CHECK PASS: server RAM still holds A's history even though the UI forgot it (PELICAN-42)
+
+--- 9. Bonus: local-only removal vs delete on the server
+  [ui] REQUEST  POST /api/tutor/chat conversationId=2808a4ae-edcc-4716-86fb-4ed937aec27f prompt="Remember the word MANGO-7. Just say OK."
+  [ui] RESPONSE 502 POST /api/tutor/chat (167 ms)
+    CHECK FAIL: reply to "Remember the word MANGO-7. Just say OK." is an assistant entry
+  [ui] REQUEST  POST /api/tutor/chat conversationId=cd38018b-a338-4928-a295-bb23e1a56fb9 prompt="Remember the word KIWI-9. Just say OK."
+  [ui] RESPONSE 200 POST /api/tutor/chat (2511 ms)
+    CHECK PASS: reply to "Remember the word KIWI-9. Just say OK." is an assistant entry
+    screenshot evidence/screenshots/ui-11-two-chats-before-delete.png
+    CHECK PASS: Y removed from the list
+    CHECK PASS: local-only removal sent NO request
+  [probe] API PROBE (node fetch, NOT the page) POST /api/tutor/chat conversationId=cd38018b-a338-4928-a295-bb23e1a56fb9 prompt="What word did I ask you to remember? Answer with the word only, or say you have no record." -> 502 {"error":"The AI service is unavailable right now. Please try again later."}
+    CHECK FAIL: server still remembers the locally removed chat Y
+    screenshot evidence/screenshots/ui-12-after-remove-from-list-only.png
+  [ui] REQUEST  DELETE /api/tutor/conversations/2808a4ae-edcc-4716-86fb-4ed937aec27f
+  [ui] RESPONSE 204 DELETE /api/tutor/conversations/2808a4ae-edcc-4716-86fb-4ed937aec27f (2 ms)
+    CHECK PASS: delete sent DELETE for the selected UUID (DELETE /api/tutor/conversations/2808a4ae-edcc-4716-86fb-4ed937aec27f)
+  [probe] API PROBE (node fetch, NOT the page) POST /api/tutor/chat conversationId=2808a4ae-edcc-4716-86fb-4ed937aec27f prompt="What word did I ask you to remember? Answer with the word only, or say you have no record." -> 502 {"error":"The AI service is unavailable right now. Please try again later."}
+    CHECK PASS: server forgot chat X after DELETE
+    screenshot evidence/screenshots/ui-13-after-delete-and-forget.png
+
+--- 10. Backend failure: UI pointed at an API instance with an invalid key (real Gemini rejection -> 502)
+  [ui-bad-api] REQUEST  POST /api/tutor/chat conversationId=42959814-be60-47e7-aaed-82b8c940a87a prompt="Hello, are you there?"
+  [ui-bad-api] RESPONSE 502 POST /api/tutor/chat (292 ms)
+    CHECK PASS: error entry is visible (The AI service is unavailable right now. Please try again later.)
+    CHECK PASS: NO assistant entry was fabricated
+    CHECK PASS: error text does not leak upstream details
+    CHECK PASS: composer usable again after the failure
+    CHECK PASS: one POST was sent
+    screenshot evidence/screenshots/ui-14-backend-502-error-visible.png
+
+SUMMARY: 44/46 checks passed; FAILED: reply to "Remember the word MANGO-7. Just say OK." is an assistant entry | server still remembers the locally removed chat Y
+
+==================== UI RUN 2026-12-15T07:19:42.508Z ====================
+Real Edge + real UI (Vite) + real API + real Gemini. Requests below are what page.on('request') saw.
+
+--- 1. Initial page: one blank chat, ID created by the lazy initializer
+    CHECK PASS: initial chat has a UUID (a5451fc3-5655-4233-841f-cec805492edf)
+    CHECK PASS: no requests sent just by loading the page
+    screenshot evidence/screenshots/ui-01-initial-blank-chat.png
+
+--- 2. Empty input is blocked
+    CHECK PASS: Send button is disabled for empty input
+    CHECK PASS: hint shown for blank submit
+    CHECK PASS: no request sent for empty/whitespace input
+    screenshot evidence/screenshots/ui-02-empty-input-blocked.png
+
+--- 3. Chat A: two messages must carry the SAME conversationId
+  [ui] REQUEST  POST /api/tutor/chat conversationId=a5451fc3-5655-4233-841f-cec805492edf prompt="For this test remember my secret word: PELICAN-42. Now explain a JavaScript closure in one sentence."
+  [ui] RESPONSE 502 POST /api/tutor/chat (175 ms)
+    RETRY 1/3 after an error entry ("The AI service is unavailable right now. Please try again later."); waiting 25 s (provider rate limit)
+    CHECK FAIL: loading indicator shown while the request is pending
+  [ui] REQUEST  POST /api/tutor/chat conversationId=a5451fc3-5655-4233-841f-cec805492edf prompt="For this test remember my secret word: PELICAN-42. Now explain a JavaScript closure in one sentence."
+  [ui] RESPONSE 200 POST /api/tutor/chat (2811 ms)
+    CHECK PASS: reply to "For this test remember my secret word: P" is an assistant entry
+  [ui] REQUEST  POST /api/tutor/chat conversationId=a5451fc3-5655-4233-841f-cec805492edf prompt="What was my secret word? Reply with the word and one short closure example."
+  [ui] RESPONSE 200 POST /api/tutor/chat (2613 ms)
+    CHECK PASS: reply to "What was my secret word? Reply with the " is an assistant entry
+    CHECK FAIL: two POSTs sent for chat A
+    CHECK PASS: both requests carry the same UUID
+    CHECK PASS: that UUID equals the one shown in the UI
+    CHECK PASS: chat A recalls its own secret word (memory works) (Your secret word is PELICAN-42. 
+
+Here is a short closure example:
+
+```javascrip)
+    CHECK PASS: chat title taken from the first message (no LLM)
+    screenshot evidence/screenshots/ui-03-chat-a-two-messages.png
+
+--- 4. New Chat B: new UUID, blank transcript
+    CHECK PASS: B has a different UUID (552da1b3-3e2e-4064-ac47-ff8db3e16ec7)
+    CHECK PASS: B transcript is blank
+    CHECK PASS: sidebar lists two chats
+    screenshot evidence/screenshots/ui-04-new-chat-b-blank.png
+
+--- 5. Question in B that refers only to A: no A history supplied
+  [ui] REQUEST  POST /api/tutor/chat conversationId=552da1b3-3e2e-4064-ac47-ff8db3e16ec7 prompt="What was the secret word I told you earlier?"
+  [ui] RESPONSE 200 POST /api/tutor/chat (1998 ms)
+    CHECK PASS: reply to "What was the secret word I told you earl" is an assistant entry
+    CHECK PASS: request used B's UUID
+    CHECK PASS: B's answer does NOT contain A's secret word (I have no record of a secret word in this conversation.)
+    screenshot evidence/screenshots/ui-05-chat-b-no-access-to-a.png
+
+--- 6. Attempt to switch / New Chat while a request is loading
+  [ui] REQUEST  POST /api/tutor/chat conversationId=552da1b3-3e2e-4064-ac47-ff8db3e16ec7 prompt="In one sentence, what is React state?"
+    CHECK PASS: chat list buttons are disabled while pending
+    CHECK PASS: New Chat button is disabled while pending
+    CHECK PASS: textarea and Send are disabled while pending
+    CHECK PASS: still on chat B after the forced click attempts
+    CHECK PASS: still two chats (no New Chat created)
+    (forced clicks on the disabled controls produced no extra request: 1 request since sending)
+    screenshot evidence/screenshots/ui-06-switch-blocked-while-loading.png
+  [ui] RESPONSE 200 POST /api/tutor/chat (820 ms)
+    CHECK PASS: reply landed in chat B
+
+--- 7. Switch back to A: transcript restored, follow-up uses A's UUID
+    CHECK PASS: active chat is A again
+    CHECK FAIL: A transcript restored (4 entries)
+    screenshot evidence/screenshots/ui-07-switched-back-to-a.png
+  [ui] REQUEST  POST /api/tutor/chat conversationId=a5451fc3-5655-4233-841f-cec805492edf prompt="Reply with only my secret word."
+  [ui] RESPONSE 200 POST /api/tutor/chat (983 ms)
+    CHECK PASS: reply to "Reply with only my secret word." is an assistant entry
+    CHECK PASS: follow-up used A's UUID
+    CHECK PASS: A still remembers PELICAN-42 (PELICAN-42)
+    screenshot evidence/screenshots/ui-08-chat-a-followup.png
+
+--- 8. Refresh: the local chat list disappears (no persistence)
+    CHECK PASS: only one blank chat after refresh
+    CHECK PASS: a brand new UUID was created (c5c9ec42-840d-46db-84bb-f662384ec272)
+    CHECK PASS: nothing stored in localStorage/sessionStorage
+    screenshot evidence/screenshots/ui-09-after-refresh-list-gone.png
+  [probe] API PROBE (node fetch, NOT the page) POST /api/tutor/chat conversationId=a5451fc3-5655-4233-841f-cec805492edf prompt="What was my secret word? If you have no record say so." -> 200 "PELICAN-42"
+    CHECK PASS: server RAM still holds A's history even though the UI forgot it (PELICAN-42)
+
+--- 9. Bonus: local-only removal vs delete on the server
+  [ui] REQUEST  POST /api/tutor/chat conversationId=c5c9ec42-840d-46db-84bb-f662384ec272 prompt="Remember the word MANGO-7. Just say OK."
+  [ui] RESPONSE 200 POST /api/tutor/chat (2989 ms)
+    CHECK PASS: reply to "Remember the word MANGO-7. Just say OK." is an assistant entry
+  [ui] REQUEST  POST /api/tutor/chat conversationId=9acf3ae9-9455-42d5-b05a-7f4a2556a8a1 prompt="Remember the word KIWI-9. Just say OK."
+  [ui] RESPONSE 200 POST /api/tutor/chat (1372 ms)
+    CHECK PASS: reply to "Remember the word KIWI-9. Just say OK." is an assistant entry
+    screenshot evidence/screenshots/ui-10-two-chats-before-delete.png
+    CHECK PASS: Y removed from the list
+    CHECK PASS: local-only removal sent NO request
+  [probe] API PROBE (node fetch, NOT the page) POST /api/tutor/chat conversationId=9acf3ae9-9455-42d5-b05a-7f4a2556a8a1 prompt="What word did I ask you to remember? Answer with the word only, or say you have no record." -> 200 "KIWI-9"
+    CHECK PASS: server still remembers the locally removed chat Y (KIWI-9)
+    screenshot evidence/screenshots/ui-11-after-remove-from-list-only.png
+  [ui] REQUEST  DELETE /api/tutor/conversations/c5c9ec42-840d-46db-84bb-f662384ec272
+  [ui] RESPONSE 204 DELETE /api/tutor/conversations/c5c9ec42-840d-46db-84bb-f662384ec272 (4 ms)
+    CHECK PASS: delete sent DELETE for the selected UUID (DELETE /api/tutor/conversations/c5c9ec42-840d-46db-84bb-f662384ec272)
+  [probe] API PROBE (node fetch, NOT the page) POST /api/tutor/chat conversationId=c5c9ec42-840d-46db-84bb-f662384ec272 prompt="What word did I ask you to remember? Answer with the word only, or say you have no record." -> 200 "I have no record of that in this conversation."
+    CHECK PASS: server forgot chat X after DELETE (I have no record of that in this conversation.)
+    screenshot evidence/screenshots/ui-12-after-delete-and-forget.png
+
+--- 10. Backend failure: UI pointed at an API instance with an invalid key (real Gemini rejection -> 502)
+  [ui-bad-api] REQUEST  POST /api/tutor/chat conversationId=2f4825db-508d-46e8-9615-123c54eb0401 prompt="Hello, are you there?"
+  [ui-bad-api] RESPONSE 502 POST /api/tutor/chat (159 ms)
+    CHECK PASS: error entry is visible (The AI service is unavailable right now. Please try again later.)
+    CHECK PASS: NO assistant entry was fabricated
+    CHECK PASS: error text does not leak upstream details
+    CHECK PASS: composer usable again after the failure
+    CHECK PASS: one POST was sent
+    screenshot evidence/screenshots/ui-13-backend-502-error-visible.png
+
+SUMMARY: 43/46 checks passed; FAILED: loading indicator shown while the request is pending | two POSTs sent for chat A | A transcript restored (4 entries)
+
+==================== UI RUN 2026-12-15T07:22:19.705Z ====================
+Real Edge + real UI (Vite) + real API + real Gemini. Requests below are what page.on('request') saw.
+
+--- 1. Initial page: one blank chat, ID created by the lazy initializer
+    CHECK PASS: initial chat has a UUID (5fafcf0a-d280-40b1-a5aa-afd93a5f59de)
+    CHECK PASS: no requests sent just by loading the page
+    screenshot evidence/screenshots/ui-01-initial-blank-chat.png
+
+--- 2. Empty input is blocked
+    CHECK PASS: Send button is disabled for empty input
+    CHECK PASS: hint shown for blank submit
+    CHECK PASS: no request sent for empty/whitespace input
+    screenshot evidence/screenshots/ui-02-empty-input-blocked.png
+
+--- 3. Chat A: two messages must carry the SAME conversationId
+  [ui] REQUEST  POST /api/tutor/chat conversationId=5fafcf0a-d280-40b1-a5aa-afd93a5f59de prompt="For this test remember my secret word: PELICAN-42. Now explain a JavaScript closure in one sentence."
+    screenshot evidence/screenshots/ui-03-loading-chat-a.png
+    CHECK PASS: loading indicator shown while the request is pending
+  [ui] RESPONSE 200 POST /api/tutor/chat (1245 ms)
+    CHECK PASS: reply to "For this test remember my secret word: P" is an assistant entry
+  [ui] REQUEST  POST /api/tutor/chat conversationId=5fafcf0a-d280-40b1-a5aa-afd93a5f59de prompt="What was my secret word? Reply with the word and one short closure example."
+  [ui] RESPONSE 200 POST /api/tutor/chat (1130 ms)
+    CHECK PASS: reply to "What was my secret word? Reply with the " is an assistant entry
+    CHECK PASS: two POSTs sent for chat A
+    CHECK PASS: both requests carry the same UUID
+    CHECK PASS: that UUID equals the one shown in the UI
+    CHECK PASS: chat A recalls its own secret word (memory works) (Your secret word is PELICAN-42. 
+
+Here is a short closure example:
+
+```javascrip)
+    CHECK PASS: chat title taken from the first message (no LLM)
+    screenshot evidence/screenshots/ui-04-chat-a-two-messages.png
+
+--- 4. New Chat B: new UUID, blank transcript
+    CHECK PASS: B has a different UUID (abb02e85-e674-4116-9162-788e5c1b7916)
+    CHECK PASS: B transcript is blank
+    CHECK PASS: sidebar lists two chats
+    screenshot evidence/screenshots/ui-05-new-chat-b-blank.png
+
+--- 5. Question in B that refers only to A: no A history supplied
+  [ui] REQUEST  POST /api/tutor/chat conversationId=abb02e85-e674-4116-9162-788e5c1b7916 prompt="What was the secret word I told you earlier?"
+  [ui] RESPONSE 200 POST /api/tutor/chat (1254 ms)
+    CHECK PASS: reply to "What was the secret word I told you earl" is an assistant entry
+    CHECK PASS: request used B's UUID
+    CHECK PASS: B's answer does NOT contain A's secret word (I have no record of a secret word in this conversation.)
+    screenshot evidence/screenshots/ui-06-chat-b-no-access-to-a.png
+
+--- 6. Attempt to switch / New Chat while a request is loading
+  [ui] REQUEST  POST /api/tutor/chat conversationId=abb02e85-e674-4116-9162-788e5c1b7916 prompt="In one sentence, what is React state?"
+    CHECK PASS: chat list buttons are disabled while pending
+    CHECK PASS: New Chat button is disabled while pending
+    CHECK PASS: textarea and Send are disabled while pending
+    CHECK PASS: still on chat B after the forced click attempts
+    CHECK PASS: still two chats (no New Chat created)
+    (forced clicks on the disabled controls produced no extra request: 1 request since sending)
+    screenshot evidence/screenshots/ui-07-switch-blocked-while-loading.png
+  [ui] RESPONSE 200 POST /api/tutor/chat (1171 ms)
+    CHECK PASS: reply landed in chat B
+
+--- 7. Switch back to A: transcript restored, follow-up uses A's UUID
+    CHECK PASS: active chat is A again
+    CHECK PASS: A transcript restored (4 entries)
+    screenshot evidence/screenshots/ui-08-switched-back-to-a.png
+  [ui] REQUEST  POST /api/tutor/chat conversationId=5fafcf0a-d280-40b1-a5aa-afd93a5f59de prompt="Reply with only my secret word."
+  [ui] RESPONSE 200 POST /api/tutor/chat (728 ms)
+    CHECK PASS: reply to "Reply with only my secret word." is an assistant entry
+    CHECK PASS: follow-up used A's UUID
+    CHECK PASS: A still remembers PELICAN-42 (PELICAN-42)
+    screenshot evidence/screenshots/ui-09-chat-a-followup.png
+
+--- 8. Refresh: the local chat list disappears (no persistence)
+    CHECK PASS: only one blank chat after refresh
+    CHECK PASS: a brand new UUID was created (973233f5-f791-4d1d-bb03-8ccb65d11b2d)
+    CHECK PASS: nothing stored in localStorage/sessionStorage
+    screenshot evidence/screenshots/ui-10-after-refresh-list-gone.png
+  [probe] API PROBE (node fetch, NOT the page) POST /api/tutor/chat conversationId=5fafcf0a-d280-40b1-a5aa-afd93a5f59de prompt="What was my secret word? If you have no record say so." -> 200 "PELICAN-42"
+    CHECK PASS: server RAM still holds A's history even though the UI forgot it (PELICAN-42)
+
+--- 9. Bonus: local-only removal vs delete on the server
+  [ui] REQUEST  POST /api/tutor/chat conversationId=973233f5-f791-4d1d-bb03-8ccb65d11b2d prompt="Remember the word MANGO-7. Just say OK."
+  [ui] RESPONSE 502 POST /api/tutor/chat (135 ms)
+    RETRY 1/3 after an error entry ("The AI service is unavailable right now. Please try again later."); waiting 25 s (provider rate limit)
+  [ui] REQUEST  POST /api/tutor/chat conversationId=973233f5-f791-4d1d-bb03-8ccb65d11b2d prompt="Remember the word MANGO-7. Just say OK."
+  [ui] RESPONSE 502 POST /api/tutor/chat (174 ms)
+    RETRY 2/3 after an error entry ("The AI service is unavailable right now. Please try again later."); waiting 25 s (provider rate limit)
+  [ui] REQUEST  POST /api/tutor/chat conversationId=973233f5-f791-4d1d-bb03-8ccb65d11b2d prompt="Remember the word MANGO-7. Just say OK."
+  [ui] RESPONSE 200 POST /api/tutor/chat (2003 ms)
+    CHECK PASS: reply to "Remember the word MANGO-7. Just say OK." is an assistant entry
+  [ui] REQUEST  POST /api/tutor/chat conversationId=0dc7d89b-e2f7-442e-b20e-6ae0b5e65dd9 prompt="Remember the word KIWI-9. Just say OK."
+  [ui] RESPONSE 200 POST /api/tutor/chat (874 ms)
+    CHECK PASS: reply to "Remember the word KIWI-9. Just say OK." is an assistant entry
+    screenshot evidence/screenshots/ui-11-two-chats-before-delete.png
+    CHECK PASS: Y removed from the list
+    CHECK PASS: local-only removal sent NO request
+  [probe] API PROBE (node fetch, NOT the page) POST /api/tutor/chat conversationId=0dc7d89b-e2f7-442e-b20e-6ae0b5e65dd9 prompt="What word did I ask you to remember? Answer with the word only, or say you have no record." -> 200 "KIWI-9"
+    CHECK PASS: server still remembers the locally removed chat Y (KIWI-9)
+    screenshot evidence/screenshots/ui-12-after-remove-from-list-only.png
+  [ui] REQUEST  DELETE /api/tutor/conversations/973233f5-f791-4d1d-bb03-8ccb65d11b2d
+  [ui] RESPONSE 204 DELETE /api/tutor/conversations/973233f5-f791-4d1d-bb03-8ccb65d11b2d (3 ms)
+    CHECK PASS: delete sent DELETE for the selected UUID (DELETE /api/tutor/conversations/973233f5-f791-4d1d-bb03-8ccb65d11b2d)
+  [probe] API PROBE (node fetch, NOT the page) POST /api/tutor/chat conversationId=973233f5-f791-4d1d-bb03-8ccb65d11b2d prompt="What word did I ask you to remember? Answer with the word only, or say you have no record." -> 200 "I have no record of you asking me to remember a specific word in this conversation."
+    CHECK PASS: server forgot chat X after DELETE (I have no record of you asking me to remember a specific word in this conversati)
+    screenshot evidence/screenshots/ui-13-after-delete-and-forget.png
+
+--- 10. Backend failure: UI pointed at an API instance with an invalid key (real Gemini rejection -> 502)
+  [ui-bad-api] REQUEST  POST /api/tutor/chat conversationId=4f116c1e-2c14-4cbc-a301-8dd4b1888c97 prompt="Hello, are you there?"
+  [ui-bad-api] RESPONSE 502 POST /api/tutor/chat (138 ms)
+    CHECK PASS: error entry is visible (The AI service is unavailable right now. Please try again later.)
+    CHECK PASS: NO assistant entry was fabricated
+    CHECK PASS: error text does not leak upstream details
+    CHECK PASS: composer usable again after the failure
+    CHECK PASS: one POST was sent
+    screenshot evidence/screenshots/ui-14-backend-502-error-visible.png
+
+SUMMARY: 46/46 checks passed
+
+==================== UI RUN 2026-12-15T07:25:08.732Z ====================
+Real Edge + real UI (Vite) + real API + real Gemini. Requests below are what page.on('request') saw.
+
+--- 10. Backend failure: UI pointed at an API instance with an invalid key (real Gemini rejection -> 502)
+  [ui-bad-api] REQUEST  POST /api/tutor/chat conversationId=83516eeb-954d-43de-bb44-afd14052b24c prompt="Hello, are you there?"
+  [ui-bad-api] RESPONSE 502 POST /api/tutor/chat (171 ms)
+    CHECK PASS: error entry is visible (The AI service is unavailable right now. Please try again later.)
+    CHECK PASS: NO assistant entry was fabricated
+    CHECK PASS: error text does not leak upstream details
+    CHECK PASS: composer usable again after the failure
+    CHECK PASS: one POST was sent
+    screenshot evidence/screenshots/ui-14-backend-502-error-visible.png
+
+SUMMARY: 5/5 checks passed
+
+NOTES (added by the author, not produced by the script):
+- This file holds several appended runs of scripts/ui-run.mjs. Run 1 ended 44/46 and run 2 ended 43/46: both hit the free-tier quota
+  (Gemini 429, shown as 502 by the API) at a bad moment, which the checks reported honestly. Run 3 (the one whose screenshots are saved,
+  46/46) retried two quota 502s inside step 9 (see RETRY lines). The last run (FAILURE_ONLY=1) re-captured only the 502 scenario so that
+  ui-14-backend-502-error-visible.png has its own trace.
+- "API PROBE" lines are node fetch calls made by the script to read server memory; they are NOT requests sent by the page.

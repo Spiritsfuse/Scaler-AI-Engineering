@@ -1,0 +1,251 @@
+{
+  "title": "Week 3 / 02 Multi-chat UI - API scenarios (real Gemini)",
+  "capturedAt": "2026-12-15T07:24:46.250Z",
+  "items": [
+    {
+      "n": 1,
+      "name": "Chat A, message 1 (store a fact)",
+      "expect": "200, conversationId echoed",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4202/api/tutor/chat",
+        "body": {
+          "conversationId": "4a6a30ec-6e5e-4f87-af2b-7be5e198542d",
+          "prompt": "For this test remember my secret word: PELICAN-42. Reply with just OK."
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 827,
+        "body": {
+          "conversationId": "4a6a30ec-6e5e-4f87-af2b-7be5e198542d",
+          "response": "OK."
+        }
+      }
+    },
+    {
+      "n": 2,
+      "name": "Chat A, message 2 (same ID, recalls it)",
+      "expect": "200, answer uses the stored history",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4202/api/tutor/chat",
+        "body": {
+          "conversationId": "4a6a30ec-6e5e-4f87-af2b-7be5e198542d",
+          "prompt": "What was my secret word? Answer with the word only."
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 887,
+        "body": {
+          "conversationId": "4a6a30ec-6e5e-4f87-af2b-7be5e198542d",
+          "response": "PELICAN-42"
+        }
+      },
+      "note": "Retry 1: first attempt returned 502 (provider rate limit); waited 25 s."
+    },
+    {
+      "n": 3,
+      "name": "Chat B, refers only to A (isolation)",
+      "expect": "200, honest 'no record'; A's history not supplied",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4202/api/tutor/chat",
+        "body": {
+          "conversationId": "a9dc7692-5374-4a87-b36e-1d896eadc2a0",
+          "prompt": "What was my secret word? If you have no record of one in this conversation, say so."
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 615,
+        "body": {
+          "conversationId": "a9dc7692-5374-4a87-b36e-1d896eadc2a0",
+          "response": "I have no record of a secret word in this conversation."
+        }
+      }
+    },
+    {
+      "n": 4,
+      "name": "DELETE chat A (server forgets A)",
+      "expect": "204 no body",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:4202/api/tutor/conversations/4a6a30ec-6e5e-4f87-af2b-7be5e198542d"
+      },
+      "response": {
+        "status": 204,
+        "ms": 2,
+        "body": ""
+      }
+    },
+    {
+      "n": 5,
+      "name": "Chat A after DELETE (fresh start)",
+      "expect": "200, no record of the secret word",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4202/api/tutor/chat",
+        "body": {
+          "conversationId": "4a6a30ec-6e5e-4f87-af2b-7be5e198542d",
+          "prompt": "What was my secret word? If you have no record of one in this conversation, say so."
+        }
+      },
+      "response": {
+        "status": 200,
+        "ms": 1136,
+        "body": {
+          "conversationId": "4a6a30ec-6e5e-4f87-af2b-7be5e198542d",
+          "response": "I have no record of a secret word in this conversation."
+        }
+      }
+    },
+    {
+      "n": 6,
+      "name": "Validation: empty prompt",
+      "expect": "400, model not called",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4202/api/tutor/chat",
+        "body": {
+          "conversationId": "4a6a30ec-6e5e-4f87-af2b-7be5e198542d",
+          "prompt": ""
+        }
+      },
+      "response": {
+        "status": 400,
+        "ms": 3,
+        "body": {
+          "error": "Invalid request",
+          "details": [
+            {
+              "field": "prompt",
+              "message": "prompt must not be empty"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 7,
+      "name": "Validation: whitespace-only prompt",
+      "expect": "400",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4202/api/tutor/chat",
+        "body": {
+          "conversationId": "4a6a30ec-6e5e-4f87-af2b-7be5e198542d",
+          "prompt": "   "
+        }
+      },
+      "response": {
+        "status": 400,
+        "ms": 3,
+        "body": {
+          "error": "Invalid request",
+          "details": [
+            {
+              "field": "prompt",
+              "message": "prompt must not be empty"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 8,
+      "name": "Validation: bad conversationId (space)",
+      "expect": "400",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4202/api/tutor/chat",
+        "body": {
+          "conversationId": "bad id",
+          "prompt": "hello"
+        }
+      },
+      "response": {
+        "status": 400,
+        "ms": 3,
+        "body": {
+          "error": "Invalid request",
+          "details": [
+            {
+              "field": "conversationId",
+              "message": "conversationId must be 1-100 letters, digits, hyphens or underscores"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 9,
+      "name": "Validation: conversationId 101 characters",
+      "expect": "400",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4202/api/tutor/chat",
+        "body": {
+          "conversationId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "prompt": "hello"
+        }
+      },
+      "response": {
+        "status": 400,
+        "ms": 2,
+        "body": {
+          "error": "Invalid request",
+          "details": [
+            {
+              "field": "conversationId",
+              "message": "conversationId must be 1-100 letters, digits, hyphens or underscores"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 10,
+      "name": "Validation: DELETE with invalid id",
+      "expect": "400",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:4202/api/tutor/conversations/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "response": {
+        "status": 400,
+        "ms": 2,
+        "body": {
+          "error": "Invalid request",
+          "details": [
+            {
+              "field": "id",
+              "message": "conversationId must be 1-100 letters, digits, hyphens or underscores"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "n": 11,
+      "name": "Provider failure (invalid key instance on 4212)",
+      "expect": "502, safe message, nothing stored",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:4212/api/tutor/chat",
+        "body": {
+          "conversationId": "871482a7-dfb5-4a6b-b9dd-fe622a359f21",
+          "prompt": "Hello, are you there?"
+        }
+      },
+      "response": {
+        "status": 502,
+        "ms": 125,
+        "body": {
+          "error": "The AI service is unavailable right now. Please try again later."
+        }
+      }
+    }
+  ]
+}
